@@ -1,193 +1,175 @@
 {
-  "summary": "本次分析基准为北京时间2026-11-30 10:25:31，实时盘口来自大商所棕榈油连续P0：realtime.price=8944.0、ticktime=10:15:00、change_pct=+0.04%，成交日归属标签为2026-11-30（realtime_label_is_future=false）。该价格较日线最新收盘8508（2026-11-27）出现明显跳升，说明连续合约在周末后出现换月/映射跳空，不能把日线close当作当前入场基准。1小时K线最新仅到2026-11-27 23:00，属于延迟缓存K线，不应描述为刚刚成交；4小时最后一根标记为2026-11-30 11:15但当前才10:25，属于未来时间标签的合成/未完成K线，只能作过渡参考。以realtime.price=8944.0为基准：1小时布林上轨8778.11、中轨8423.15、下轨8068.19，价格在上轨之外，1小时RSI 76.1超买；4小时布林上轨8953.4、中轨8466.95、下轨7980.5，价格位于中轨上方且逼近上轨；日线布林/均线显示价格仍低于MA20=8699.25与MA60=9431.68，日线RSI14=40.03未超卖，日线处于弱反弹但未确认趋势反转。P0当前映射主力P2705，次主力P2701，价差-451，远月贴水，持仓比0.8207，换月状态watch，下单需在交易软件二次确认具体月份。model_validation状态为rejected，历史样本外无优势，不能把28.57%历史胜率包装为未来概率。综合判断：日内偏多但追高风险高，策略以回踩确认后轻仓短多为主，若开盘直接冲高不追；夜盘21:00后若无法站稳8940-8950则转观望。",
-  "bias": "偏多",
+  "summary": "截至北京时间2026-11-30 13:45:42，P0连续合约最新实时价8894元/吨（盘口ticktime 13:41:41，涨跌幅-0.51%），对应主力P2705。实时价处于日线布林中轨下方但1小时/4小时布林上轨附近，多周期共振偏多但短期超买。1小时RSI 76.1超买且价格突破上轨，4小时中轨上方接近上轨，日线仍为空头排列（MA20 8699低于MA60 9432）但MACD低位金叉。舆情多空交织：马棕减产预期与原油反弹提供支撑，但出口疲软及欧盟印尼协议利空。模型验证状态rejected，历史优势未被证实，日内策略应轻仓且严格止损。",
+  "bias": "震荡偏多",
   "analysis": [
-    "实时价与基准：realtime.price=8944.0、ticktime=10:15:00、change_pct=+0.04%，这是本次唯一可称为实时盘口的输入；相对2026-11-27日线close=8508存在连续合约换月跳空，不能把日线close或小时线close替代当前价。",
-    "1小时布林：1小时上轨8778.11、中轨8423.15、下轨8068.19，最新1小时close=8901已突破上轨，当前realtime.price=8944仍在上轨之外，属于强趋势但短线过热；1小时RSI 76.1超买，带宽0.0843较前期扩张，需防回踩中轨上沿。",
-    "4小时布林：4小时上轨8953.4、中轨8466.95、下轨7980.5，realtime.price=8944位于中轨上方并逼近上轨，尚未有效突破上轨；4小时RSI 61.49未超买，ADX 53.25显示趋势强，但最后一根4小时K线时间标签含未来成分，只能过渡参考。",
-    "日线布林/均线：日线close=8508低于MA10=8479附近上方、MA20=8699.25与MA60=9431.68，realtime.price=8944已回到MA20上方但仍远低于MA60，日线RSI14=40.03未超卖，属于弱反弹修复而非趋势反转确认。",
-    "趋势结构：1小时EMA20=8480.24且斜率向上，4小时EMA20=8513.18，短周期趋势偏多；但日线MA20仍下行，日线级别尚未形成多头排列，多周期共振只到1小时与4小时，日线仅提供反弹背景。",
-    "量能与持仓：realtime.volume=193043、open_interest=419867，盘口bid_volume=2、ask_volume=36显示卖盘挂单更厚；1小时volume_ratio20=0.0说明缓存K线量能不完整，不能用它判断真实放量，需以实时成交额与持仓变化二次确认。",
-    "支撑压力：短线支撑参考8940前结算/8941买价区域，其次8880-8900的1小时突破回踩区；上方压力参考4小时上轨8953.4、日内高点8975及P2709报价8980附近，若放量站稳8975才可看更高一线。",
-    "合约映射：P0当前对应主力P2705，次主力P2701，次主力价差-451、价差率-5.04%，远月贴水，次主力持仓比0.8207，roll_state=watch；连续合约不是可直接下单的具体月份，下单软件需人工核对P2705或P2701。",
-    "历史模型校验：model_validation状态rejected、样本外无优势，77笔样本胜率28.57%、expectancy_r=-0.2492，说明日线基准模型未获历史验证；当前日内方案不能借用该命中率作为未来概率，信心应下调。"
+    "1小时布林：上轨8778.11，中轨8423.15，下轨8068.19，带宽8.43%呈扩张；实时价8894已突破上轨（位置：突破上轨），1小时RSI 76.1进入超买区，短期存在回踩中轨需求。",
+    "4小时布林：上轨8953.4，中轨8466.95，下轨7980.5，带宽11.49%走阔；实时价8894位于中轨上方、接近上轨，4小时RSI 61.49未超买，ADX 53.25显示趋势强劲，关注上轨8953压力。",
+    "日线布林/均线：日线未直接提供布林数据，但根据20日高低点（9366/8070）估算上轨约9366、下轨约8070，中轨约8718；实时价8894位于中轨上方但低于MA20（8699），实际价格已站上MA20，MA60（9431.68）仍构成长期压力，均线空头排列未改。",
+    "实时价位置：当前价8894，涨跌幅-0.51%，盘口买价8893卖价8894，价差1个点，流动性正常。较日线收盘8508大幅高开，跳空缺口约386点，需警惕缺口回补。",
+    "趋势与量能：1小时ADX 33.05趋势偏强，4小时ADX 53.25显示强趋势，日线RSI 40.03自低位回升；但1小时成交量仅51手（最新K线），量能不足，需关注夜盘放量情况。",
+    "支撑压力：短线支撑关注1小时布林上轨8778及4小时中轨8467，强支撑日线MA20 8699；上方压力4小时布林上轨8953及日线前高9000-9060区域。",
+    "多周期共振：1小时超买突破上轨，4小时中轨上方运行，日线自低位反弹但未摆脱空头排列，周期信号偏多但1小时超买可能引发回调，等待回踩支撑确认。",
+    "持仓变化：日线持仓量持续下降（356400手），但4小时持仓增加55688手，显示短线资金流入；主力合约P2705持仓430746手，次主力P2701持仓339952手，换月监控中。"
   ],
   "intraday_strategy": {
-    "bias": "偏多但只做回踩确认，不追高",
-    "entry": "8940-8945区域回踩不破且1小时重新站稳时轻仓试多；若开盘直接冲高至8975上方则不追，等回踩8950-8960确认",
-    "stop": "8880下方（跌破1小时突破回踩区及前结算8940下方结构）",
-    "take_profit": "第一目标8975，第二目标9010-9020（参考P2709报价8980与4小时上轨8953上方扩展）",
-    "invalidation": "realtime.price跌破8880且1小时收盘回到布林上轨8778下方，或4小时无法站稳中轨8466上方并放量转弱",
-    "notes": "适用时段：今日午盘13:30-15:00先观察realtime.price在8940-8950的承接；若午盘未给回踩机会，则等今晚夜盘21:00-23:00开盘后30分钟确认。1小时与4小时偏多但1小时RSI 76.1超买，仓位宜轻；连续合约P0需在交易软件核对主力P2705与次主力P2701，mapping_verified=true但仍建议二次确认。若首目标盈亏比低于1.5或开盘跳空过大，按no_trade_condition观望。"
+    "bias": "震荡偏多",
+    "entry": "回踩8778-8830区域轻仓试多（1小时布林上轨附近），或突破8953后回踩确认",
+    "stop": "跌破8699（日线MA20）止损",
+    "take_profit": "第一目标8953（4小时布林上轨），第二目标9060（前高）",
+    "invalidation": "若价格跌破8699且1小时收盘确认，或1小时RSI回落至50以下，多头策略失效",
+    "notes": "适用今晚夜盘21:00-23:00或明日早盘09:00-11:30。当前1小时超买，避免追高，等待回踩支撑。若直接突破8953可轻仓跟进，但需放量确认。严格止损，仓位不超过10%。"
   },
   "decision_frame": {
-    "confidence": 58,
-    "regime": "短周期强反弹、日线弱修复，连续合约换月跳空导致基准失真风险偏高",
-    "edge": "1小时突破布林上轨且4小时逼近上轨，趋势动能存在；但实时价距日线基准跳空过大，追多赔率不佳，边际优势主要在回踩确认后的短多",
-    "no_trade_condition": "1）开盘直接高于8975且不回踩，首目标盈亏比低于1.5；2）realtime.price跌破8880且1小时收盘回到8778下方；3）P0与P2705/P2701映射在交易软件无法人工复核；4）model_validation为rejected，不得据此加仓；5）4小时未来时间标签K线未完成前不重仓",
+    "confidence": 65,
+    "regime": "反弹趋势中的震荡",
+    "edge": "多周期布林突破共振，但1小时超买且模型验证无优势，优势有限",
+    "no_trade_condition": "若首目标盈亏比低于1.5（当前测算约1.2-1.4），或价格直接跳空高开远离入场区，则观望；模型验证rejected，历史优势未被证实，不交易条件包括：1小时RSI>80且价格偏离上轨过远；跌破日线MA20 8699。",
     "long_case": {
-      "trigger": "realtime.price回踩8940-8945不破并重新站稳8950，1小时收盘不低于8900",
-      "entry_zone": "8940-8945",
-      "stop": "8880",
+      "trigger": "价格回踩8778-8830区域企稳，或放量突破8953",
+      "entry_zone": "8778-8830",
+      "stop": "8699",
       "targets": [
-        "8975",
-        "9010"
+        "8953",
+        "9060"
       ],
-      "invalidation": "跌破8880或1小时收盘回到8778下方",
-      "risk_reward": "以8942入场、8880止损、8975首目标计约0.53；以9010第二目标计约1.10，首目标盈亏比低于1.5，仅可轻仓或等回踩更深再评估"
+      "invalidation": "跌破8699且1小时收盘确认",
+      "risk_reward": "1.3"
     },
     "short_case": {
-      "trigger": "realtime.price冲高8975-8980受阻并跌回8950下方，1小时出现上影回落",
-      "entry_zone": "8965-8975",
-      "stop": "9010",
+      "trigger": "价格在8953-9000区域出现明显阻力且1小时RSI背离",
+      "entry_zone": "8953-9000",
+      "stop": "9060",
       "targets": [
-        "8900",
-        "8880"
+        "8778",
+        "8699"
       ],
-      "invalidation": "站稳9010上方",
-      "risk_reward": "以8970入场、9010止损、8900首目标计约1.75；但逆1小时强趋势，仅作短线对冲，不优先"
+      "invalidation": "突破9060且站稳",
+      "risk_reward": "1.4"
     },
     "event_risks": [
-      "马棕减产预期与出口免税政策消息反复，舆情多空并存，可能放大夜盘波动",
-      "国际原油因中东局势反弹，若持续走强对棕榈油生柴需求预期偏多，但原油月报亦显示月度大幅下挫，方向不一致",
-      "欧盟与印尼贸易协议取消大部分关税，中期影响棕榈油出口竞争格局，短线情绪可能摇摆",
-      "连续合约换月与远月贴水结构可能导致P0与具体月份报价偏离，盘口bid_volume仅2、ask_volume36流动性偏薄"
+      "马棕减产预期与出口疲软的博弈",
+      "原油价格反弹持续性存疑",
+      "欧盟印尼贸易协议对棕榈油出口的潜在影响",
+      "移仓换月期间流动性变化"
     ],
     "data_limits": [
-      "1小时K线最新时间为2026-11-27 23:00，距分析时刻超过10分钟，属于延迟缓存K线，不能当作刚刚成交",
-      "4小时最后一根标记2026-11-30 11:15为未来时间标签的未完成/合成K线，仅作过渡参考",
-      "日线最新为2026-11-27 close=8508，与realtime.price=8944存在连续合约换月跳空，日线布林位置判断以实时价为基准但历史K线存在跳空失真",
-      "model_validation为rejected，历史样本外无优势，不构成未来胜率或概率",
-      "舆情发布时间集中在2026-11-23至2026-11-29，部分事件已发生，需区分事实与推断"
+      "1小时/4小时K线最新数据截至2026-11-27 23:00，存在延迟；日线数据截至2026-11-27收盘；实时行情为2026-11-30 13:41:41，但日内K线未更新至当前，分析基于实时价与历史K线结合。模型验证为日线基准，不适用于日内。"
     ]
   },
   "news_impact": [
-    "[利多] 同花顺财经2026-11-27收评称棕榈油日内上涨2.08%、机构称油脂反弹进入第二周，菜油领涨但持续性存疑；这为日线至1小时的反弹提供情绪背景，但‘持续性存疑’意味着追多需谨慎。",
-    "[利多] 华泰期货2026-11-25指出马棕减产预期升温、油脂板块探底回升，减产预期是中期供给收缩逻辑，对棕榈油价格形成下方支撑，但该信息已发布数日，短线已部分计价。",
-    "[利空/中性] 汇通财经2026-11-23称吉隆坡棕榈油连跌五日、豁免再实施已无用，e南洋同日称棕油出口免税错失救市良机、如今落实恐难见效；出口政策利好钝化，对反弹高度构成压制。",
-    "[中性] 欧盟与印尼2026-11-23签署贸易协议、取消大部分关税，中期可能改变棕榈油与菜油等油脂的贸易流向，短线影响有限，但需关注后续出口数据验证。",
-    "[利多] Mitrade与黄金网2026-11-26至11-27报道中东局势升级、WTI原油4连涨重回86美元，原油走强提升棕榈油生柴需求预期，对油脂板块情绪偏多，但传导力度需观察。",
-    "[利空/中性] 新浪财经2026-11-29原油月报称预期与基本面共振、油价月度大幅下挫，与短线原油反弹形成矛盾，说明原油对棕榈油的成本/生柴支撑并不稳固，不宜单边押注。",
-    "[中性] 中印尼商业合作与IEU-CEPA社论属宏观贸易议题，对棕榈油直接影响偏间接，更多影响风险偏好与汇率，短线不构成明确方向。",
-    "[中性] 综合舆情事实与推断：马棕减产预期与原油反弹偏多，出口政策钝化与原油月报偏空，多空交织下更支持‘回踩短多、不追高’的日内思路，而非趋势性重仓。"
+    "[利多] 华泰期货报告指出马棕减产预期升温，油脂板块探底回升。减产预期可能收紧未来供应，对棕榈油价格形成支撑，但需关注实际产量数据验证。",
+    "[利空] 吉隆坡棕榈油连跌五日，出口免税政策落实恐难见效。出口疲软压制需求端，且政策利好出尽，短期对价格构成压力。",
+    "[中性] 欧盟与印度尼西亚签署贸易协议，取消大部分关税。长期可能促进印尼棕榈油出口，但协议具体执行时间和细节未明，短期影响有限。",
+    "[利多] 中东局势升级，WTI原油价格4连涨重回86美元。原油上涨提振生物柴油需求预期，间接利好棕榈油，但反弹持续性存疑。",
+    "[中性] 机构称油脂反弹进入第二周，菜油领涨但持续性存疑。市场情绪转暖但分化明显，棕榈油跟随反弹但基本面支撑不强。"
   ],
   "news_articles": [
     {
       "title": "【收评】棕榈油日内上涨2.08% 机构称油脂反弹进入第二周，菜油领涨但持续性存疑",
       "source": "同花顺财经",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ZeVpGSFNxZmtvMi1pOE9lSXQ1bDJGWkcwZ0l3UzdtMXdOTWpkdTNvV0FWN0xKcmVPQmlUdG1aTlEtSzJBN1VZT2Q0anhEaVBRNnBrclhlcXBpNzR1Rmc?oc=5",
-      "detail": "报道2026-11-27棕榈油日内上涨2.08%，机构称油脂反弹进入第二周，菜油领涨。核心信息是反弹延续但持续性存疑，提示短线情绪偏多而中期信心不足。对P0而言，与11月27日close=8508的反弹一致，但当前realtime.price=8944已跳空高于该收盘，不能把收评价格当作当前价。",
-      "impact": "利多"
+      "detail": "棕榈油日内上涨2.08%，机构认为油脂反弹已进入第二周，菜油领涨但持续性存疑。反弹受马棕减产预期和原油上涨带动，但基本面出口疲软限制涨幅。",
+      "impact": "中性"
     },
     {
       "title": "吉隆坡棕榈油连跌五日，豁免再实施已无用？",
       "source": "汇通财经",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1uTjBCWnl1RWtwbVdKVXRXV3lBYXNkS005bERIVEhmWUVTMnNDdFppOVV1SFdzVzRwb2M5TXNNaTVJN3lpSzFVbTNYWlFZUVYyUy1wU1B0c3hRZw?oc=5",
-      "detail": "报道2026-11-23吉隆坡棕榈油连跌五日，并质疑出口豁免再实施已无用。该信息反映出口政策对价格的边际救市效果减弱，属于偏空需求/政策逻辑。对P0的短线反弹构成上方情绪压制，需与马棕减产预期对冲看待。",
+      "detail": "吉隆坡棕榈油连续五日下跌，市场认为出口免税政策重新实施已难以救市。出口需求疲软和库存压力是主要利空，政策效果有限。",
       "impact": "利空"
     },
     {
       "title": "华泰期货：马棕减产预期升温，油脂板块探底回升",
       "source": "新浪财经",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNdnNHLU1JYW4xS3diMWNOTDNScm1kd3ZCeUVaV2ZqQ21iM2lOOGNPc0hsblhTNHkwQ1ZYbzdzR25UR2RrT0c2NWJLZlVTLXplN1VjQXI3dVp0Z09jZ3JyTXVJSktzb2c1QWlKbmpMT1E0OWE2YmxHcHQ0QmFPWmpuOUZSUTBBOEhNOGlKbg?oc=5",
-      "detail": "华泰期货2026-11-25指出马棕减产预期升温，油脂板块探底回升。减产预期属于供给端收缩逻辑，对棕榈油中期价格偏多，并解释了11月下旬低点8070后的反弹。但该报告已发布，短线部分计价，需结合realtime.price=8944是否站稳8950验证。",
+      "detail": "华泰期货报告称马来西亚棕榈油减产预期升温，推动油脂板块探底回升。减产可能缓解供应过剩压力，但需关注实际产量数据。",
       "impact": "利多"
     },
     {
       "title": "棕油出口免税错失救市良机 业界:如今落实恐难见效",
       "source": "e南洋",
       "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1QZ2ZvWTNXTVZINEpCM1AwaDgtNUthQVA0blMzZ2xDcHRxZ2liM2tFNTFCV0RkT1VxS2lJWjlTQlF0ai1sQWJMcGhB?oc=5",
-      "detail": "e南洋2026-11-23报道棕油出口免税错失救市良机，业界认为如今落实恐难见效。该信息说明出口端政策刺激钝化，需求侧难提供新增利多。对棕榈油反弹高度偏空，与减产预期形成多空对冲。",
+      "detail": "业界认为棕油出口免税政策错失救市良机，如今落实恐难见效。出口竞争力下降和需求疲软是核心问题，政策难以扭转趋势。",
       "impact": "利空"
     },
     {
       "title": "欧盟与印度尼西亚签署贸易协议，取消大部分关税",
       "source": "英为财情 Investing.com",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5mUUxad2NOUHZNNVBvdW1PbW9EYjdoNEVOZE9hTXpoSGtSTGtPQm9zVnNmNkhRd1FGYVJGTjlDUURXSlZmd1Fkd2tRMUcxR1RrRzc5eWRIbnJ1dkFqVWt1X3lNRXBDSnNEWHpFZ09BTVI?oc=5",
-      "detail": "英为财情2026-11-23报道欧盟与印度尼西亚签署贸易协议，取消大部分关税。该事件中期可能促进印尼棕榈油及相关产品对欧出口，改变油脂贸易流向。短线对P0影响偏中性，需等待出口数据验证，不宜直接当作日内方向依据。",
+      "detail": "欧盟与印度尼西亚签署贸易协议，取消大部分关税。长期来看可能促进印尼棕榈油对欧出口，但协议执行时间和具体条款未明，短期影响有限。",
       "impact": "中性"
     },
     {
       "title": "中东局势升级，WTI原油价格4连涨重回86美元！反弹趋势能否持续？",
       "source": "Mitrade",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPaEpTNGl0LVhGQ1FZMkxEbUxNNlJxRktmdmptQk1uQnl4X3hfU1F1M2FrWW11R2JxSlJBZ1hLZFJUYmN3d3J1dUdMb3BzX3l1alFsTmVyWS1yMlE1YmZUWHBNMzZQUVZJZUtDM0oxdFNmTTQ4dG51RVZyRDE4cENLaXFyNA?oc=5",
-      "detail": "Mitrade2026-11-26报道中东局势升级，WTI原油4连涨重回86美元，讨论反弹持续性。原油走强提升棕榈油生柴需求预期，对油脂情绪偏多。但该报道本身亦在追问反弹能否持续，说明利多传导存在不确定性。",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPaEpTNGl0LVhGQ1FZMkxEbUxNNlJxRktmdmptQk1uQnl4X3h4X1NRdTNhS1ltdUdMb3BzX3l1alFsTmVyWS1yMlE1YmZUWHBNMzZQUVZJZUtDM0oxdFNmTTQ4dG51RVZyRDE4cENLaXFyNA?oc=5",
+      "detail": "中东局势升级推动WTI原油价格四连涨，重回86美元/桶。原油上涨提振生物柴油需求预期，间接利好棕榈油，但反弹持续性存疑。",
       "impact": "利多"
-    },
-    {
-      "title": "原油价格预测：海湾紧张局势推动油价探明底部",
-      "source": "黄金网",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBtNklaMllhZklPN0pPRk5oQ3EzSlpOdWUxdl9pT0VvS0tsWG04c3dCS1BEX1BNWGdCbkFrbE1QckRwUnFsamxGUHcwOUFaX0JOSi1yeGJpb3J3Z3FqOVZ0VXlQSi0tMmFVUXFGRw?oc=5",
-      "detail": "黄金网2026-11-27报道海湾紧张局势推动油价探明底部。该观点属于市场预期，认为原油下方支撑增强，对棕榈油生柴需求预期偏多。但‘探明底部’是推断而非事实，不能据此放大棕榈油仓位，仍需盘面确认。",
-      "impact": "利多"
-    },
-    {
-      "title": "原油月报：预期与基本面共振，油价月度大幅下挫",
-      "source": "新浪财经_金融信息服务商",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPcklReGpKUWk5WFJuc2wtQ3JyWVk3Z01GNk9lLWJ0MldEVlBRNUV0QnpsYVV2c3J6dlRYb05fU2Q4VzRjamVhOE0yaUplWk1DUDlHcndTc3VVWUd6N3Q1UDNKZmt5Xy1jb09CNjB5OXh5TlNRcEtoMXZPcjdIOHVGUmRzaGpVYmxtWXVvZnJ5dG9QbXREQjN1aFNfcUQ0Q21ST2hVT3loTVh3U1JKWHViVA?oc=5",
-      "detail": "新浪财经2026-11-29原油月报称预期与基本面共振，油价月度大幅下挫。该信息与短线原油4连涨形成矛盾，说明原油对棕榈油的成本与生柴支撑并不稳固。对油脂偏多情绪构成降温，提示不宜单边押注原油传导逻辑。",
-      "impact": "利空"
-    },
-    {
-      "title": "社论：中印尼商业合作的未来发展趋势",
-      "source": "和平日报",
-      "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxNN1NnbUNnSjlYNjJoMnFRNzFhNVFTNzhhSVJCZEJpNlptbVRUTlZ1SkcyMlZaX213eVJJcFVRZUROeXBnbFREbVlrT0ItTjJsZGtJNURxcnN0TGV1eS1zbVRGeGVDb3RTQzQ1Y1lBSWg5ZU9fZjNNY3ZpYk5yakFES2s3anhwSHhGZW94MG1ITVB5QTBQbXhjSDMwRzhaUXAyMkVRbXVXa2M4aHlSSVU5RGZIalUzVWZyYTZKazBKRW1mMXpHMlprU2tDV0tvaDJwd0ZwQ2VMeUNFM09wcTN5XzRhenRFekQxb0haMVFyTTVSdnhiWmFuMDZ3LXA1MzhwNDdjc0tKTnVBMFZtenZRazRIZHlDM1ZZYVBSOGdQb1JlbmM?oc=5",
-      "detail": "和平日报2026-11-28社论讨论中印尼商业合作的未来发展趋势。该信息偏宏观与贸易合作议题，对棕榈油直接影响间接，更多影响区域风险偏好。短线不构成明确方向，只能作为中期贸易流向的背景参考。",
-      "impact": "中性"
     }
   ],
   "watch_levels": {
-    "support": 8940.0,
-    "resistance": 8975.0
+    "support": 8778.11,
+    "resistance": 8953.4
   },
   "normalization_warnings": [],
-  "risk_note": "本分析仅基于用户给定行情与舆情，不构成投资建议。P0/Y0为连续合约分析口径，不是可直接下单的具体月份合约；P0当前映射主力P2705、次主力P2701，次主力价差-451、远月贴水、持仓比0.8207、roll_state=watch，下单前必须在交易软件人工复核具体月份与流动性。realtime.price=8944.0、ticktime=10:15:00、change_pct=+0.04%为本次实时输入，但1小时K线最新2026-11-27 23:00属延迟缓存，4小时最后一根含未来时间标签，日线与realtime存在换月跳空失真。model_validation为rejected，历史样本外无优势，28.57%历史胜率不代表未来概率。若首目标盈亏比低于1.5或realtime.price跌破8880，应转为观望；盘口bid_volume=2、ask_volume=36显示流动性偏薄，注意滑点与换月风险。",
+  "risk_note": "本分析基于给定数据，不构成投资建议。P0为连续合约，实际交易需在软件中确认主力月份P2705，注意换月价差和流动性。模型验证状态为rejected，历史无优势，日内策略仅供参考，请严格止损。",
   "source": "DeepSeek API",
   "model": "deepseek-v4-flash",
   "thinking_mode": "disabled",
   "reasoning_effort": null,
   "deepseek_mode": "no-thinking",
   "status": "ok",
-  "generated_at_utc": "2026-11-30T02:26:06+00:00",
+  "generated_at_utc": "2026-11-30T05:46:02+00:00",
   "latest_date": "2026-11-27",
-  "realtime_price": 8944.0,
-  "realtime_note": "实时行情截至 2026-11-30 10:15:00，当前价 8944，涨跌 +0.04%",
+  "realtime_price": 8894.0,
+  "realtime_note": "实时行情截至 2026-11-30 13:41:41，当前价 8894，涨跌 -0.51%",
   "realtime_input": {
     "status": "live",
-    "fetched_at_utc": "2026-11-30T02:25:31+00:00",
+    "fetched_at_utc": "2026-11-30T05:45:42+00:00",
     "market_trading_day": "2026-11-30",
-    "market_tick_time": "10:15:00",
+    "market_tick_time": "13:41:41",
     "source": "Sina Market Center live request",
     "cached_quote_used": false
   },
   "news_summary": "[1] 【收评】棕榈油日内上涨2.08% 机构称油脂反弹进入第二周，菜油领涨但持续性存疑 - 同花顺财经\n来源: 同花顺财经\n发布时间UTC: 2026-11-27T07:28:31+00:00\nURL: https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ZeVpGSFNxZmtvMi1pOE9lSXQ1bDJGWkcwZ0l3UzdtMXdOTWpkdTNvV0FWN0xKcmVPQmlUdG1aTlEtSzJBN1VZT2Q0anhEaVBRNnBrclhlcXBpNzR1Rmc?oc=5\n摘要: 【收评】棕榈油日内上涨2.08% 机构称油脂反弹进入第二周，菜油领涨但持续性存疑 同花顺财经\n\n[2] 吉隆坡棕榈油连跌五日，豁免再实施已无用？_外汇动态报道 - 汇通财经\n来源: 汇通财经\n发布时间UTC: 2026-11-23T07:24:01+00:00\nURL: https://news.google.com/rss/articles/CBMiWkFVX3lxTE1uTjBCWnl1RWtwbVdKVXRXV3lBYXNkS005bERIVEhmWUVTMnNDdFppOVV1SFdzVzRwb2M5TXNNaTVJN3lpSzFVbTNYWlFZUVYyUy1wU1B0c3hRZw?oc=5\n摘要: 吉隆坡棕榈油连跌五日，豁免再实施已无用？_外汇动态报道 汇通财经\n\n[3] 华泰期货：马棕减产预期升温，油脂板块探底回升 - 新浪财经\n来源: 新浪财经\n发布时间UTC: 2026-11-25T01:38:56+00:00\nURL: https://news.google.com/rss/articles/CBMijAFBVV95cUxNdnNHLU1JYW4xS3diMWNOTDNScm1kd3ZCeUVaV2ZqQ21iM2lOOGNPc0hsblhTNHkwQ1ZYbzdzR25UR2RrT0c2NWJLZlVTLXplN1VjQXI3dVp0Z09jZ3JyTXVJSktzb2c1QWlKbmpMT1E0OWE2YmxHcHQ0QmFPWmpuOUZSUTBBOEhNOGlKbg?oc=5\n摘要: 华泰期货：马棕减产预期升温，油脂板块探底回升 新浪财经\n\n[4] 棕油出口免税错失救市良机 业界:如今落实恐难见效 - e南洋\n来源: e南洋\n发布时间UTC: 2026-11-23T09:09:20+00:00\nURL: https://news.google.com/rss/articles/CBMiSkFVX3lxTE1QZ2ZvWTNXTVZINEpCM1AwaDgtNUthQVA0blMzZ2xDcHRxZ2liM2tFNTFCV0RkT1VxS2lJWjlTQlF0ai1sQWJMcGhB?oc=5\n摘要: 棕油出口免税错失救市良机 业界:如今落实恐难见效 e南洋\n\n[5] 社论：IEU-CEPA推动市场开放 增强本国产业竞争力契机 - Shangbao Indonesia\n来源: Shangbao Indonesia\n发布时间UTC: 2026-11-23T11:40:00+00:00\nURL: https://news.google.com/rss/articles/CBMiekFVX3lxTE9zdUxRekJMZk9za25HNEs3VFFGN1VwMTdkMkFCbEEtVkNpcUVkRWhSb25nYWNnYmdlRkE2R0dNajhMd2VnOC1GODVFZUpTUnRaNVl0QWdtWnhxTFkzR0xIbnI0NHlJN3lYZ0NHc1ZtUzRNc0xVcFFGYWlB?oc=5\n摘要: 社论：IEU-CEPA推动市场开放 增强本国产业竞争力契机 Shangbao Indonesia\n\n[6] 欧盟与印度尼西亚签署贸易协议，取消大部分关税 提供者 Investing.com - 英为财情 Investing.com\n来源: 英为财情 Investing.com\n发布时间UTC: 2026-11-23T05:58:00+00:00\nURL: https://news.google.com/rss/articles/CBMicEFVX3lxTE5mUUxad2NOUHZNNVBvdW1PbW9EYjdoNEVOZE9hTXpoSGtSTGtPQm9zVnNmNkhRd1FGYVJGTjlDUURXSlZmd1Fkd2tRMUcxR1RrRzc5eWRIbnJ1dkFqVWt1X3lNRXBDSnNEWHpFZ09BTVI?oc=5\n摘要: 欧盟与印度尼西亚签署贸易协议，取消大部分关税 提供者 Investing.com 英为财情 Investing.com\n\n[7] 社论：中印尼商业合作的未来发展趋势 - 和平日报\n来源: 和平日报\n发布时间UTC: 2026-11-28T06:00:15+00:00\nURL: https://news.google.com/rss/articles/CBMiowJBVV95cUxNN1NnbUNnSjlYNjJoMnFRNzFhNVFTNzhhSVJCZEJpNlptbVRUTlZ1SkcyMlZaX213eVJJcFVRZUROeXBnbFREbVlrT0ItTjJsZGtJNURxcnN0TGV1eS1zbVRGeGVDb3RTQzQ1Y1lBSWg5ZU9fZjNNY3ZpYk5yakFES2s3anhwSHhGZW94MG1ITVB5QTBQbXhjSDMwRzhaUXAyMkVRbXVXa2M4aHlSSVU5RGZIalUzVWZyYTZKazBKRW1mMXpHMlprU2tDV0tvaDJwd0ZwQ2VMeUNFM09wcTN5XzRhenRFekQxb0haMVFyTTVSdnhiWmFuMDZ3LXA1MzhwNDdjc0tKTnVBMFZtenZRazRIZHlDM1ZZYVBSOGdQb1JlbmM?oc=5\n摘要: 社论：中印尼商业合作的未来发展趋势 和平日报\n\n[8] 中东局势升级，WTI原油价格4连涨重回86美元！反弹趋势能否持续？ - Mitrade\n来源: Mitrade\n发布时间UTC: 2026-11-26T14:46:00+00:00\nURL: https://news.google.com/rss/articles/CBMigwFBVV95cUxPaEpTNGl0LVhGQ1FZMkxEbUxNNlJxRktmdmptQk1uQnl4X3hfU1F1M2FrWW11R2JxSlJBZ1hLZFJUYmN3d3J1dUdMb3BzX3l1alFsTmVyWS1yMlE1YmZUWHBNMzZQUVZJZUtDM0oxdFNmTTQ4dG51RVZyRDE4cENLaXFyNA?oc=5\n摘要: 中东局势升级，WTI原油价格4连涨重回86美元！反弹趋势能否持续？ Mitrade\n\n[9] 原油价格预测：海湾紧张局势推动油价探明底部_国际原油市场 - 黄金网\n来源: 黄金网\n发布时间UTC: 2026-11-27T00:41:01+00:00\nURL: https://news.google.com/rss/articles/CBMibEFVX3lxTFBtNklaMllhZklPN0pPRk5oQ3EzSlpOdWUxdl9pT0VvS0tsWG04c3dCS1BEX1BNWGdCbkFrbE1QckRwUnFsamxGUHcwOUFaX0JOSi1yeGJpb3J3Z3FqOVZ0VXlQSi0tMmFVUXFGRw?oc=5\n摘要: 原油价格预测：海湾紧张局势推动油价探明底部_国际原油市场 黄金网\n\n[10] 原油月报：预期与基本面共振，油价月度大幅下挫 - 新浪财经_金融信息服务商\n来源: 新浪财经_金融信息服务商\n发布时间UTC: 2026-11-29T23:42:03+00:00\nURL: https://news.google.com/rss/articles/CBMisAFBVV95cUxPcklReGpKUWk5WFJuc2wtQ3JyWVk3Z01GNk9lLWJ0MldEVlBRNUV0QnpsYVV2c3J6dlRYb05fU2Q4VzRjamVhOE0yaUplWk1DUDlHcndTc3VVWUd6N3Q1UDNKZmt5Xy1jb09CNjB5OXh5TlNRcEtoMXZPcjdIOHVGUmRzaGpVYmxtWXVvZnJ5dG9QbXREQjN1aFNfcUQ0Q21ST2hVT3loTVh3U1JKWHViVA?oc=5\n摘要: 原油月报：预期与基本面共振，油价月度大幅下挫 新浪财经_金融信息服务商",
   "symbol": "P0",
   "instrument_name": "棕榈油",
-  "api_latency_seconds": 35.2,
+  "api_latency_seconds": 19.9,
   "token_usage": {
-    "prompt_tokens": 15718,
-    "completion_tokens": 5114,
-    "total_tokens": 20832,
+    "prompt_tokens": 15719,
+    "completion_tokens": 3006,
+    "total_tokens": 18725,
     "prompt_tokens_details": {
       "cached_tokens": 2688
     },
     "prompt_cache_hit_tokens": 2688,
-    "prompt_cache_miss_tokens": 13030
+    "prompt_cache_miss_tokens": 13031
   },
   "integrity": {
     "version": "deterministic-integrity-v2",
-    "checked_at_utc": "2026-11-30T02:26:06+00:00",
-    "score": 100,
-    "status": "passed",
-    "label": "通过",
-    "execution_allowed": true,
-    "evidence_confidence": 58,
-    "issues": [],
+    "checked_at_utc": "2026-11-30T05:46:02+00:00",
+    "score": 35,
+    "status": "blocked",
+    "label": "规则接管",
+    "execution_allowed": false,
+    "evidence_confidence": 65,
+    "issues": [
+      {
+        "code": "false_rsi_overbought",
+        "severity": "high",
+        "message": "文本声称 RSI 超买，但4小时 RSI 为 61.5。"
+      },
+      {
+        "code": "1小时_boll_mismatch",
+        "severity": "high",
+        "message": "文本的1小时布林位置与确定性计算不一致，当前应为上轨上方。"
+      }
+    ],
     "facts": {
-      "realtime_price": 8944.0,
+      "realtime_price": 8894.0,
       "realtime_fetch_status": "live",
-      "realtime_fetched_at_utc": "2026-11-30T02:25:31+00:00",
-      "realtime_market_tick_time": "10:15:00",
+      "realtime_fetched_at_utc": "2026-11-30T05:45:42+00:00",
+      "realtime_market_tick_time": "13:41:41",
       "daily_rsi14": 40.03,
       "one_hour_boll_position": "上轨上方",
       "four_hour_boll_position": "中轨上方",
@@ -198,9 +180,9 @@
   "analysis_pipeline": "live-quote-plus-cached-bars-v2",
   "input_freshness": {
     "realtime_fetch_status": "live",
-    "realtime_fetched_at_utc": "2026-11-30T02:25:31+00:00",
+    "realtime_fetched_at_utc": "2026-11-30T05:45:42+00:00",
     "realtime_market_trading_day": "2026-11-30",
-    "realtime_market_tick_time": "10:15:00",
+    "realtime_market_tick_time": "13:41:41",
     "realtime_source": "Sina Market Center live request",
     "realtime_fetch_error": null,
     "cached_realtime_available_but_not_used": true,

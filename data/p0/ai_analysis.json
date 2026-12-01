@@ -1,196 +1,203 @@
 {
-  "summary": "截至北京时间2026-11-30 20:55:39，最新实时输入为 P0 连续合约 live 行情：realtime.price=8900.0，盘口 ticktime=15:04:12，涨跌幅=-0.45%（相对前结算价8940），realtime.tradedate=2026-11-30 为交易日归属标签且 realtime_label_is_future=false。该时点已过当日 15:00 日盘收盘，今晚 21:00 夜盘尚未开始，因此本次计划以 8900.0 为当前基准价，适用于今晚夜盘 21:00-23:00，而不是复制今日日盘成交。1小时/4小时结构仍偏多但短线动能钝化：1小时 RSI14 73.12 偏热，4小时收盘在中轨上方且逼近上轨8931.55，日线 RSI14 52.21 不超买，价格8900高于MA20 8679.35但低于MA60 9410.5，日线更多是反弹修复而非趋势确认。舆情显示马棕减产预期升温、油脂反弹进入第二周，但机构也提示反弹持续性存疑；叠加 P0 当前映射主力 P2705、次主力 P2701 贴水435，换月监控状态 watch，以及日线基准模型样本外无优势，策略应偏多但不追高，优先等回踩确认，若盈亏比不足则观望。",
-  "bias": "偏多",
+  "summary": "基准时刻2026-12-01 13:30:08（北京时间）午盘刚开盘。本次实时输入为P0棕榈油连续合约，ticktime 11:30:00、realtime.price 8834.0、涨跌幅 -0.80%（较前结算8905参考），实时抓取状态live。当前价格位于1小时布林中轨8592.7之上但明显低于上轨9099.74，4小时布林中轨8465.1之上低于上轨8941.29，日线价格8900（11-30收盘，已属历史收盘，非实时）位于MA10 8468.2与MA20 8679.35之上、MA60 9410.5之下。综合判断为震荡偏强但短线回吐，午盘至夜盘以回调企稳做多为主、不追高。日内策略为条件触发式，需注意1小时/4小时K线为11-30 23:00及12-01 11:15缓存数据（超过10分钟，属延迟K线），不可当作刚刚成交实时盘口；model_validation状态rejected（样本外无优势），历史日线模型结果不得作为未来概率或胜率使用。P0连续当前映射主力P2705（mapping_verified=true），但连续合约非可直接下单月份，需下单软件二次确认。",
+  "bias": "震荡",
   "analysis": [
-    "实时价基准：P0 最新 realtime.price=8900.0，盘口 ticktime=15:04:12，涨跌幅=-0.45%；这是本次唯一 live 实时输入，且抓取于北京时间20:55:39，已晚于日盘收盘，不能把15:04盘口描述为夜盘刚成交。8900同时是1小时、2小时、4小时最新收盘价，入场、止损、目标均应以该价为基准。",
-    "1小时布林：1小时布林上轨9053.05、中轨8534.85、下轨8016.65，带宽0.1214，当前价8900.0位于中轨上方但未触及上轨，较中轨偏离较大。1小时 RSI14 73.12 偏热、ADX14 53.66 显示短线趋势强，但最新1小时涨跌幅-0.19%，说明上行动能有所钝化，需防回踩中轨方向。",
-    "4小时布林：4小时布林上轨8931.55、中轨8462.75、下轨7993.95，带宽0.1108，当前价8900.0位于中轨上方并逼近上轨，尚未形成有效突破。4小时 RSI14 61.01 属偏强未超买，ADX14 53.68 显示趋势性仍在；若夜盘放量站上8931.55，才可视为4小时级别突破确认。",
-    "日线布林/均线：日线收盘8900.0，MA10 8468.2、MA20 8679.35、MA60 9410.5，当前价高于MA10和MA20但明显低于MA60，属于中期下行后的反弹修复。日线 RSI14 52.21 中性，不构成超买；20日高点9299、20日低点8070，当前价处于宽幅震荡区中上部。",
-    "量能与持仓：日线成交量292779、volume_ratio_20d 0.53，显示今日日线量能低于20日均量，反弹量能并不充分；1小时 open_interest_change 为+5676、4小时同为+11518，持仓增加而价格微跌，需警惕高位增仓滞涨。1小时 volume_ratio20 为0.0，反映缓存分钟线量比字段不可用，不能据此判断夜盘真实成交强弱。",
-    "趋势与共振：1小时EMA20 8625.25、4小时EMA20 8552.17，均低于当前价8900.0，短中期均线仍向上倾斜，1小时与4小时偏多共振成立；但日线MA60 9410.5远高于现价，日线趋势未反转。综合为短线偏多、日线反弹格局，夜盘不宜把反弹直接当成中长期多头趋势。",
-    "支撑压力：上方第一压力参考4小时布林上轨8931.55及今日高点8975.0，其上为日线20日高点9299.0；下方第一支撑参考8900附近的盘中密集区与8842今日低点，其下为1小时EMA20 8625.25。当前价距上方压力约31.55点、距下方8842约58点，追多盈亏比不佳，回踩8842-8880区域更具风险收益优势。",
-    "合约与时效：P0 连续当下映射到主力 P2705，mapping_verified=true，main_open_interest_share 44.97%；次主力 P2701 价8465、与主力价差-435（远月贴水），次主力持仓/主力持仓比0.7546，roll_state=watch，移仓监控中。日线基准模型 model_validation.status=rejected，历史样本外无优势，不能把其胜率或期望值当作夜盘交易概率。"
+    "【实时价位置】本次实时输入realtime.price=8834.0，ticktime 11:30:00，涨跌幅-0.80%，相对前结算8905走弱，但仍高于1小时布林中轨8592.7约241点，说明盘中回调尚未破坏1小时反弹结构，属中轨上方的回踩而非破位。",
+    "【1小时布林】1小时上轨9099.74、中轨8592.7、下轨8085.66，当前价8834位于中轨上方、通道约74%位置；带宽0.118，较前期仍偏宽，价格自11-27的8900上方高位回落后正向中轨回归，未突破上轨也未跌破中轨，属强势通道内的震荡整理（注：该1小时K线为11-30 23:00缓存，非实时成交）。",
+    "【4小时布林】4小时上轨8941.29、中轨8465.1、下轨7988.91，当前价8834位于中轨上方、通道约82%位置，逼近上轨；带宽0.1125，价格在急速拉升后维持上轨下方运行，若无法站上8941一带则可能出现向中轨的均值回归。",
+    "【日线布林/均线】日线11-30收8900（历史收盘），MA10 8468.2、MA20 8679.35、MA60 9410.5，价格已站上短中期均线但仍在MA60下方，日线RSI14为52.21，处中性区间，未超买也未超卖；20日高低区间8070–9299，价格处于中上区域，日线结构由下跌转为反弹修复。",
+    "【趋势】1小时ADX 59.26、4小时ADX 52.69，趋势强度指标处于高位但价格已从高点回落，说明此前反弹趋势强劲、当前进入高位震荡消化；EMA20斜率1小时+1.56%、4小时+1.3%，中期上行斜率仍在但放缓。",
+    "【量能】11-30日线成交量292779、20日量比0.53属缩量上涨，需警惕反弹动能衰减；实时盘口买卖挂单bid 8831（5手）/ask 8834（3手）挂单量偏薄，短线流动性有限，午盘开盘后需观察真实成交能否放大以确认方向。",
+    "【支撑压力】下方支撑参考1小时中轨8592.7与4小时中轨8465.1及日线MA20 8679.35附近，上方压力参考4小时上轨8941.29、日线近期高点8975及20日高9299；当前价8834位于压力下方约百点，属压力区之前的震荡带。",
+    "【合约与数据】P0连续映射主力P2705（价8834、持仓455318），mapping_verified=true；次主力P2701价8413、价差-421（远月贴水，secondary_spread_ratio -4.77%），次主力持仓为主力约0.687倍，roll_state为watch监控移仓。日内K线为11-30 23:00与12-01 11:15数据，均超10分钟，属延迟K线，判断应以实时价8834为准。"
   ],
   "intraday_strategy": {
-    "bias": "偏多但不追高",
-    "entry": "今晚夜盘21:00-23:00，若价格回踩至8860-8880区域并出现1小时止跌信号，可轻仓试多，参考价围绕实时基准8900下方布局；若夜盘直接放量突破8931.55，可等回抽8931附近不破再考虑跟随，不在8900上方追高。",
-    "stop": "多单止损参考8838，低于今日低点8842并留出缓冲；若跌破8838，说明回踩转弱，1小时偏多结构受损。",
-    "take_profit": "第一目标8931.55（4小时布林上轨附近），第二目标8975.0（今日高点），第三目标9299.0仅在日线级别放量突破后关注，不宜作为夜盘常规目标。",
-    "invalidation": "若夜盘价格有效跌破8838且1小时收盘确认，则多头方案失效；若放量突破8931.55后快速回落至8900下方，也视为假突破，取消追多。",
-    "notes": "本策略仅适用于今晚夜盘21:00-23:00；当前实时盘口为15:04:12收盘数据，夜盘开盘需重新核对价格与量能。首目标8931.55相对回踩入场的盈亏比需盘中复核，若入场上移至8890附近导致首目标盈亏比低于1.5，应按decision_frame.no_trade_condition观望。P0为连续合约，下单前需在软件中确认实际月份 P2705 或流动性更优月份，并复核换月价差。"
+    "bias": "震荡偏多（回调企稳做多为主，不追高）",
+    "entry": "午盘13:30-15:00或今晚夜盘21:00-23:00，若价格回踩至8780-8810一带企稳（1小时中轨上方、实时价8834下方约30-55点）且15分钟级别出现止跌信号，可轻仓试多；不在此价位上方追多。",
+    "stop": "跌破8730（对应1小时中线支撑带下沿与4小时中轨8465之上缓冲）止损，或按1小时ATR14 94.43设约95-110点固定止损，取较严者。",
+    "take_profit": "第一目标8925-8941（4小时上轨附近），第二目标8967-8975（近期高点/日线前高区）；接近第一目标减仓一半并上移止损。",
+    "invalidation": "若价格有效跌破8730并伴随放量，或连续两次反弹无法站上8850，则多头逻辑失效，转为观望；若直接上冲8941遇阻回落，视为假突破不追。",
+    "notes": "适用于午盘13:30-15:00及今晚夜盘21:00-23:00；早盘已过不适用。1小时/4小时K线为缓存延迟数据，须以实时tick 8834为基准并结合实时盘口重新校准。首目标8925对应实时价8834约91点空间，止损约104点，盈亏比约0.9，若严格确认后入场且止损收窄至95点内，盈亏比仍偏低，故本方案以轻仓试单为主，若不满足企稳+缩量回踩条件，首目标盈亏比低于1.5则不交易。"
   },
   "decision_frame": {
-    "confidence": 58,
-    "regime": "短线偏多、日线反弹修复，区间上沿附近震荡偏强",
-    "edge": "1小时与4小时均在中轨上方且EMA20向上，4小时逼近上轨，配合马棕减产预期舆情，短线多头有一定延续可能；但实时价为收盘后缓存盘口、今日量能偏低、4小时上轨未确认突破，且日线基准模型样本外无优势，证据强度只算中等。",
-    "no_trade_condition": "若夜盘开盘后价格直接位于8931.55上方且未回抽确认，或回踩入场后首目标盈亏比低于1.5，则不交易；若 P2705/P2701 换月导致盘口价差明显异动或 mapping 无法二次确认，也不交易。",
+    "confidence": 48,
+    "regime": "反弹后高位震荡整理（多头趋势放缓）",
+    "edge": "价格站稳1小时与4小时布林中轨之上、EMA20上行斜率维持，短线偏多结构尚存；但缩量、接近上轨压力、盘口挂单薄，追多性价比低，优势仅在回踩企稳后的低吸。",
+    "no_trade_condition": "①若回踩后在8780-8810未能企稳或直接跌破8730，做多条件不成立且首目标盈亏比低于1.5，不交易；②若价格直接上冲至8925以上无回踩，不追高；③contract_bridge mapping_verified虽为true，但若下单时软件显示的月份合约与P2705不一致（换月或流动性转移），暂停交易并人工复核；④1小时/4小时K线为延迟缓存数据，若开盘后实时价与缓存偏离超过1.5%则暂停按本计划执行。",
     "long_case": {
-      "trigger": "夜盘回踩8860-8880区域出现1小时企稳，或放量突破8931.55后回抽不破。",
-      "entry_zone": "8860-8890（回踩多）；突破跟随参考8931.55附近",
-      "stop": "8838",
+      "trigger": "回踩8780-8810企稳且15分钟止跌，或放量站上8850并站稳。",
+      "entry_zone": "8780-8834",
+      "stop": "8730",
       "targets": [
-        "8931.55 / 8975.0"
+        "8925",
+        "8970"
       ],
-      "invalidation": "1小时收盘跌破8838，或突破8931.55后快速跌回8900下方。",
-      "risk_reward": "以回踩8875入场、止损8838、首目标8931.55计算，风险约37点、收益约56.5点，盈亏比约1.53；若入场高于8890则低于1.5，应观望。"
+      "invalidation": "破8730或反弹不站上8850",
+      "risk_reward": "约1.0-1.3（首目标偏弱，需确认后执行）"
     },
     "short_case": {
-      "trigger": "夜盘反抽8975附近失败并出现1小时转弱，或直接跌破8842后反抽无力。",
-      "entry_zone": "8960-8975（反抽空）；跌破8842后的反抽参考8850附近",
+      "trigger": "价格反弹至8925-8941遇阻回落并跌破8850。",
+      "entry_zone": "8890-8941",
       "stop": "8990",
       "targets": [
-        "8900.0 / 8842.0"
+        "8780",
+        "8679"
       ],
-      "invalidation": "价格重新站上8975并放量上行，或跌破8842后快速收回8900上方。",
-      "risk_reward": "以反抽8968入场、止损8990、首目标8900计算，风险约22点、收益约68点，盈亏比约3.1；但逆短线偏多结构，仅作备选，需严格轻仓。"
+      "invalidation": "站上8990",
+      "risk_reward": "约1.5-2.0（需实时确认遇阻）"
     },
     "event_risks": [
-      "马棕减产预期与油脂反弹持续性存疑并存，舆情多空交织；印尼棕榈油出口新费用细节可能改变成本结构；P2701与P2705价差-435的远月贴水结构在移仓期可能放大波动；今晚夜盘外盘马棕与相关油脂走势可能带来跳空。"
+      "印尼出口新费用细节、马棕减产预期与出口预期等舆情尚需现货数据验证；11-30报告已属过去时，市场情绪回暖但反弹持续性存疑；需防外盘马棕及原油波动、汇率与出口政策变化带来跳空。"
     ],
     "data_limits": [
-      "realtime 抓取于北京时间20:55:39，盘口ticktime为15:04:12，已过日盘收盘且非夜盘实时；1小时、4小时、日线数据 updated_at_utc 为2026-11-30T09:00:42+00:00，分钟线 volume_ratio20 为0.0，量比字段不可用；舆情新闻多为11月23日至11月30日发布，部分为过去时；model_validation为日线基准模型样本外结果且 status=rejected，不代表当前日内方案；P0为连续合约口径，下单需二次确认具体月份。"
+      "1小时K线最新为11-30 23:00、4小时最新为12-01 11:15，均为缓存延迟数据非实时成交；日线为11-30收盘；model_validation状态rejected，历史样本外无优势，不得作为胜率或未来概率；连续合约为分析口径，非可直接下单月份。"
     ]
   },
   "news_impact": [
-    "[利多] 华泰期货在11月25日报告中称马棕减产预期升温、油脂板块探底回升，逻辑上通过供给端收缩预期抬升棕榈油估值，与当前1小时/4小时偏多结构一致，但该报告发布于11月25日，属于过去信息，不能当作今晚新增驱动。",
-    "[中性偏多] 同花顺11月27日收评称棕榈油日内上涨2.08%、机构称油脂反弹进入第二周，但同篇强调菜油领涨且持续性存疑，说明反弹有情绪修复成分，趋势确认仍需量能和日线MA60突破验证。",
-    "[中性] 同花顺11月30日收评称棕榈油日内上涨0.15%、市场情绪回暖但油脂板块反弹持续性待观察，与今日P0实时涨跌幅-0.45%的收盘微跌形成对照，显示日内冲高后动能有限，夜盘不宜过度追多。",
-    "[利多] 马来西亚棕油理事会称2027年出口量看增至1700万吨，属于中长期需求预期，若被市场提前交易可能对远月P2705、P2709形成支撑；但这是预期而非已实现出口数据，对今晚夜盘短线影响有限。",
-    "[利空/中性] e南洋11月23日报道棕油出口免税错失救市良机、业界称如今落实恐难见效，指向出口政策利好可能落空，对马来棕油出口需求形成压制，属于对棕榈油的偏空或中性信息，需与减产预期对冲看待。",
-    "[中性] 汇通财经11月25日梳理印尼棕榈油出口新费用细节，成本结构可能重塑，出口税费变化会通过成本与出口竞争力传导至棕榈油价格，但具体幅度未在摘要中给出，暂不能量化方向。",
-    "[中性] 光大期货11月30日农产品日报与新湖期货华东葵油调研报告提供油脂板块基本面参考，但摘要未给出棕榈油具体数据，更多是板块情绪与替代油脂信息，对P0夜盘方向不构成独立驱动。",
-    "[利多但需验证] 当前P0映射主力P2705、次主力P2701贴水435，远月贴水结构配合减产预期可能支撑远月，但roll_state=watch显示移仓监控中，价差波动可能放大，不能仅凭贴水结构做多。"
+    "[中性] 汇通财经11-25报道印尼棕榈油出口新费用细节曝光，涉及成本结构重塑。逻辑链条为出口成本抬升可能抑制印尼出口、边际利多马棕与全球棕价，但费用落地细则与执行时点未明，对盘面短中期影响方向不确定，本轮反弹中该消息已部分被消化。",
+    "[利多] 华泰期货11-25指出马棕减产预期升温、油脂板块探底回升。减产预期支撑产地供给收紧逻辑，为本轮棕榈油从8070低点反弹提供基本面叙事，但需后续MPOB产量与库存数据验证，当前更多是预期而非已确认事实。",
+    "[利多] e南洋与BT财经11-25/11-27报道印尼减产风险利好大马棕油，马来西亚棕油理事会预计2027年出口量看增至1700万吨。出口增加预期与减产风险形成供需偏紧预期，方向偏多，但2027年属远期展望，对近月盘面直接影响有限。",
+    "[中性] 同花顺11-27收评显示棕榈油日内上涨2.08%，机构称油脂反弹进入第二周、菜油领涨但持续性存疑。反映反弹已运行至第二周、动能可能边际衰减，与当前11-30缩量上涨、12-01盘中回落-0.80%相互印证。",
+    "[中性] 同花顺11-30收评显示棕榈油日内上涨0.15%，机构称市场情绪回暖但反弹持续性待观察。涨势明显放缓，符合实时价8834自高位回吐的震荡特征，提示不宜对趋势做过度线性外推。",
+    "[中性] 和平日报11-28社论聚焦中印尼商业合作趋势，属宏观经贸背景，未给出具体棕榈油数量或价格数据，对盘面直接影响有限，仅作情绪面参考。",
+    "[利多] 光大期货11-30农产品日报（已属过去时）反映油脂板块近期偏强氛围，但缺乏本次可量化的新数据，作为情绪面利多参考，不宜据此单独追多，需结合实时盘口确认。"
   ],
   "news_articles": [
+    {
+      "title": "印尼棕榈油出口新费用细节曝光，成本结构将如何重塑？",
+      "source": "汇通财经",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5LTERGa25uLUEtMW1jaUtlUU9keHNxcWtiTC1DQlZ6QkxXNnc3SjdtZzhKcURaZmpOV2ctM0l4SEE1ZTlBTFp5U1pnWllMZmZBa3NsNlEyRFpZOXM?oc=5",
+      "detail": "报道印尼棕榈油出口新费用细节曝光，讨论成本结构重塑。费用抬升可能影响印尼出口竞争力与全球棕价，但具体税率与执行时点需以官方公告为准。对近月棕榈油方向影响待现货验证，属预期层面消息。",
+      "impact": "中性"
+    },
+    {
+      "title": "光大期货：11月30日农产品日报",
+      "source": "新浪财经",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPQkFhMnRHRVhBTnNFN3ZMNG4tb0ExSjdZNmc5SW1DaHVtTXFJRU4zYjJpM05oUDVYWExBMXBXSGFZVVNGN1IwLVhpM0h5eFplb2NhOU5wT1JOLTBUYWZZcFVZNDJqYTAwMTlxMG8tZUtfblNVQnNfV1NhTlFLTHRhTXlqdDRCYUVyQUdfWVpnc19VUG03aWJpMmVwUjB2N2JfRlFBV0VTSGx1cnZVZElvWA?oc=5",
+      "detail": "光大期货11月30日农产品日报（已属过去时），反映油脂板块近期氛围。内容未提供本次可量化的新价格或库存数据，仅作情绪面参考，不宜据此单独追多，应结合实时盘口8834确认。",
+      "impact": "中性"
+    },
+    {
+      "title": "社论：中印尼商业合作的未来发展趋势",
+      "source": "和平日报",
+      "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxNN1NnbUNnSjlYNjJoMnFRNzFhNVFTNzhhSVJCZEJpNlptbVRUTlZ1SkcyMlZaX213eVJJcFVRZUROeXBnbFREbVlrT0ItTjJsZGtJNURxcnN0TGV1eS1zbVRGeGVDb3RTQzQ1Y1lBSWg5ZU9fZjNNY3ZpYk5yakFES2s3anhwSHhGZW94MG1ITVB5QTBQbXhjSDMwRzhaUXAyMkVRbXVXa2M4aHlSSVU5RGZIalUzVWZyYTZKazBKRW1mMXpHMlprU2tDV0tvaDJwd0ZwQ2VMeUNFM09wcTN5XzRhenRFekQxb0haMVFyTTVSdnhiWmFuMDZ3LXA1MzhwNDdjc0tKTnVBMFZtenZRazRIZHlDM1ZZYVBSOGdQb1JlbmM?oc=5",
+      "detail": "社论讨论中印尼商业合作未来趋势，属宏观经贸背景。未给出棕榈油具体数量或价格数据，对盘面直接影响有限，仅作市场情绪面外围参考。",
+      "impact": "中性"
+    },
     {
       "title": "【收评】棕榈油日内上涨2.08% 机构称油脂反弹进入第二周，菜油领涨但持续性存疑",
       "source": "同花顺财经",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ZeVpGSFNxZmtvMi1pOE9lSXQ1bDJGWkcwZ0l3UzdtMXdOTWpkdTNvV0FWN0xKcmVPQmlUdG1aTlEtSzJBN1VZT2Q0anhEaVBRNnBrclhlcXBpNzR1Rmc?oc=5",
-      "detail": "同花顺财经11月27日收评显示棕榈油日内上涨2.08%，机构称油脂反弹进入第二周。菜油领涨，但报告同时提示持续性存疑，说明反弹情绪较强但趋势确认不足。该信息发布于11月27日，对11月30日夜盘属于过去舆情。",
-      "impact": "利多"
+      "detail": "收评显示棕榈油日内上涨2.08%，机构称油脂反弹进入第二周。菜油领涨带动油脂板块，但机构对持续性存疑，暗示反弹动能或边际衰减，与当前缩量上涨、盘中回落相互印证。",
+      "impact": "中性"
     },
     {
       "title": "【收评】棕榈油日内上涨0.15% 机构称市场情绪回暖 油脂板块反弹持续性待观察",
       "source": "同花顺",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5ZZlY4bElMWF9DRkJvZVdwOGpBYlVBaDkzZGRUV3hlQTRaYllmMmxmUGpyd2ZLNDF1LU1vZ1VfeFpSR3BXN0JOeU9wZ2ZNMUNhYkJudkFTZWpOSEgyRlE?oc=5",
-      "detail": "同花顺11月30日收评称棕榈油日内上涨0.15%，机构称市场情绪回暖。报告强调油脂板块反弹持续性待观察，未给出趋势反转确认。该日评与本次P0实时-0.45%的收盘表现需结合盘口理解。",
+      "detail": "收评显示棕榈油日内仅上涨0.15%，涨幅明显收窄，机构称市场情绪回暖但反弹持续性待观察。反映高位追涨动能不足，提示不宜对趋势做线性外推，与实时价8834回吐-0.80%的震荡特征一致。",
       "impact": "中性"
     },
     {
       "title": "华泰期货：马棕减产预期升温，油脂板块探底回升",
       "source": "新浪财经",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNdnNHLU1JYW4xS3diMWNOTDNScm1kd3ZCeUVaV2ZqQ21iM2lOOGNPc0hsblhTNHkwQ1ZYbzdzR25UR2RrT0c2NWJLZlVTLXplN1VjQXI3dVp0Z09jZ3JyTXVJSktzb2c1QWlKbmpMT1E0OWE2YmxHcHQ0QmFPWmpuOUZSUTBBOEhNOGlKbg?oc=5",
-      "detail": "华泰期货11月25日报告称马棕减产预期升温，油脂板块探底回升。供给端收缩预期是棕榈油反弹的重要逻辑之一，与1小时/4小时偏多结构相符。报告发布于11月25日，属于过去信息，不构成今晚新增驱动。",
+      "detail": "华泰期货指出马棕减产预期升温，油脂板块探底回升。减产预期支撑产地供给收紧逻辑，为本轮反弹提供基本面叙事，但需MPOB产量与库存数据进一步验证，当前以预期为主。",
       "impact": "利多"
     },
     {
-      "title": "马来西亚棕油理事会：2027年出口量看增至1700万吨- RCEP资讯",
+      "title": "印尼减产风险利好大马棕油 明年出口料冲上1700万吨",
+      "source": "e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1icS1fclp2THlBT0JQVzFxNzFFX3JXbEJHbTdFUERWcG9qUFA0VjlXbkFHYXNBNWpIZEdzcnhvc01VVmxldTdKeEkyRzlGOU1RYzcwci11M2JEaDVYRUh1THI1SQ?oc=5",
+      "detail": "报道印尼减产风险利好大马棕油，预计明年出口冲上1700万吨。减产风险与出口增加形成供需偏紧预期，方向偏多，但属远期展望，对近月盘面直接影响有限。",
+      "impact": "利多"
+    },
+    {
+      "title": "马来西亚棕油理事会：2027年出口量看增至1700万吨",
       "source": "BT财经",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9WdkViQ1p6X190MnBtdE9KNUNibkh3blIzeVZWell6TUZkOWVFZlJidzlaTTJkNmJ0OHdua08xdHBpLWhCM1B0MmxVOWVvTVZ5RUJsdThmN3VSZ0RM?oc=5",
-      "detail": "马来西亚棕油理事会预计2027年出口量增至1700万吨，属于中长期需求展望。若市场提前交易该预期，可能对远月合约形成支撑。但该数据为预期值，未提供分月出口节奏，对夜盘短线影响有限。",
+      "detail": "马来西亚棕油理事会预计2027年出口量增至1700万吨。出口增长预期反映需求端乐观，但时间跨度过远，对当前近月合约更多是情绪面利多，需谨慎对待其对短线的实际驱动力。",
       "impact": "利多"
-    },
-    {
-      "title": "棕油出口免税错失救市良机 业界:如今落实恐难见效",
-      "source": "e南洋",
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1QZ2ZvWTNXTVZINEpCM1AwaDgtNUthQVA0blMzZ2xDcHRxZ2liM2tFNTFCV0RkT1VxS2lJWjlTQlF0ai1sQWJMcGhB?oc=5",
-      "detail": "e南洋11月23日报道称棕油出口免税措施错失救市良机，业界认为如今落实恐难见效。该信息指向马来棕油出口政策利好可能落空，对出口需求形成压制。属于偏空或中性信息，需与减产预期对冲评估。",
-      "impact": "利空"
-    },
-    {
-      "title": "印尼棕榈油出口新费用细节曝光，成本结构将如何重塑？",
-      "source": "汇通财经",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5LTERGa25uLUEtMW1jaUtlUU9keHNxcWtiTC1DQlZ6QkxXNnc3SjdtZzhKcURaZmpOV2ctM0l4SEE1ZTlBTFp5U1pnWllMZmZBa3NsNlEyRFpZOXM?oc=5",
-      "detail": "汇通财经11月25日梳理印尼棕榈油出口新费用细节，讨论成本结构可能如何重塑。出口税费变化会通过成本和出口竞争力传导至棕榈油价格。摘要未给出具体费率数字，暂不能量化多空方向。",
-      "impact": "中性"
-    },
-    {
-      "title": "光大期货：11月30日农产品日报",
-      "source": "新浪财经_金融信息服务商",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPQkFhMnRHRVhBTnNFN3ZMNG4tb0ExSjdZNmc5SW1DaHVtTXFJRU4zYjJpM05oUDVYWExBMXBXSGFZVVNGN1IwLVhpM0h5eFplb2NhOU5wT1JOLTBUYWZZcFVZNDJqYTAwMTlxMG8tZUtfblNVQnNfV1NhTlFLTHRhTXlqdDRCYUVyQUdfWVpnc19VUG03aWJpMmVwUjB2N2JfRlFBV0VTSGx1cnZVZElvWA?oc=5",
-      "detail": "光大期货11月30日农产品日报覆盖油脂板块，摘要未给出棕榈油具体价格或供需数字。该日报可作为板块情绪参考，但对P0夜盘方向不构成独立驱动。需结合实时盘口与K线结构使用。",
-      "impact": "中性"
-    },
-    {
-      "title": "新湖期货：华东地区葵油调研报告",
-      "source": "七禾网",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5CSmFKT3NiT2dvdTFfSTNzT0FHWXpwRXFrRk55Zk5RU1RqaXNhalVZVm9fS01fWXdEQkhDa2RKNVoySUJ2QVdWc2Zic0hXNGgyT3dVZA?oc=5",
-      "detail": "新湖期货11月27日发布华东地区葵油调研报告，属于替代油脂基本面信息。葵油与棕榈油在油脂板块中存在替代与情绪联动，但摘要未提供棕榈油直接数据。对P0夜盘更多是板块参考而非独立驱动。",
-      "impact": "中性"
     }
   ],
   "watch_levels": {
-    "support": 8842.0,
-    "resistance": 8931.55
+    "support": 8679.35,
+    "resistance": 8941.29
   },
   "normalization_warnings": [],
-  "risk_note": "本分析基于给定实时行情、缓存K线与有限舆情，不构成投资建议。P0为连续合约分析口径，当前映射主力P2705、次主力P2701，mapping_verified=true但下单前仍需在交易软件二次确认具体月份、价差与流动性。realtime 虽为 live，但 ticktime=15:04:12 已是日盘收盘后盘口，今晚夜盘21:00开盘后价格可能跳空，入场与止损需重新核对；1小时/4小时/日线数据 updated_at_utc 为2026-11-30T09:00:42+00:00，分钟线量比字段为0.0不可用。model_validation.status=rejected 表明日线基准模型样本外无优势，不得将历史胜率、期望值或盈亏比视为未来概率。若换月价差异动、盘口流动性不足或首目标盈亏比低于1.5，应严格执行 no_trade_condition 观望。",
+  "risk_note": "本分析基于用户提供的实时行情（realtime.price 8834.0、ticktime 11:30:00、涨跌幅-0.80%）及给定舆情，1小时/4小时K线为超过10分钟的延迟缓存数据、日线为11-30历史收盘，均非实时成交盘口；model_validation状态rejected，历史样本外无优势，不构成胜率或未来收益保证。P0为连续合约分析口径，非可直接下单的具体月份合约，当前映射主力P2705，下单前须在交易软件二次确认合约月份、价差与流动性。策略为条件触发式，不满足企稳与盈亏比条件则不交易。本内容仅为信息分析，不构成投资建议。",
   "source": "DeepSeek API",
   "model": "deepseek-v4-flash",
   "thinking_mode": "disabled",
   "reasoning_effort": null,
   "deepseek_mode": "no-thinking",
   "status": "ok",
-  "generated_at_utc": "2026-11-30T12:56:09+00:00",
+  "generated_at_utc": "2026-12-01T05:30:27+00:00",
   "latest_date": "2026-11-30",
-  "realtime_price": 8900.0,
-  "realtime_note": "实时行情截至 2026-11-30 15:04:12，当前价 8900，涨跌 -0.45%",
+  "realtime_price": 8834.0,
+  "realtime_note": "实时行情截至 2026-12-01 11:30:00，当前价 8834，涨跌 -0.80%",
   "realtime_input": {
     "status": "live",
-    "fetched_at_utc": "2026-11-30T12:55:39+00:00",
-    "market_trading_day": "2026-11-30",
-    "market_tick_time": "15:04:12",
+    "fetched_at_utc": "2026-12-01T05:30:08+00:00",
+    "market_trading_day": "2026-12-01",
+    "market_tick_time": "11:30:00",
     "source": "Sina Market Center live request",
     "cached_quote_used": false
   },
-  "news_summary": "[1] 【收评】棕榈油日内上涨2.08% 机构称油脂反弹进入第二周，菜油领涨但持续性存疑 - 同花顺财经\n来源: 同花顺财经\n发布时间UTC: 2026-11-27T07:28:31+00:00\nURL: https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ZeVpGSFNxZmtvMi1pOE9lSXQ1bDJGWkcwZ0l3UzdtMXdOTWpkdTNvV0FWN0xKcmVPQmlUdG1aTlEtSzJBN1VZT2Q0anhEaVBRNnBrclhlcXBpNzR1Rmc?oc=5\n摘要: 【收评】棕榈油日内上涨2.08% 机构称油脂反弹进入第二周，菜油领涨但持续性存疑 同花顺财经\n\n[2] 【收评】棕榈油日内上涨0.15% 机构称市场情绪回暖 油脂板块反弹持续性待观察 - 同花顺\n来源: 同花顺\n发布时间UTC: 2026-11-30T07:32:39+00:00\nURL: https://news.google.com/rss/articles/CBMiXkFVX3lxTE5ZZlY4bElMWF9DRkJvZVdwOGpBYlVBaDkzZGRUV3hlQTRaYllmMmxmUGpyd2ZLNDF1LU1vZ1VfeFpSR3BXN0JOeU9wZ2ZNMUNhYkJudkFTZWpOSEgyRlE?oc=5\n摘要: 【收评】棕榈油日内上涨0.15% 机构称市场情绪回暖 油脂板块反弹持续性待观察 同花顺\n\n[3] 华泰期货：马棕减产预期升温，油脂板块探底回升 - 新浪财经\n来源: 新浪财经\n发布时间UTC: 2026-11-25T01:38:56+00:00\nURL: https://news.google.com/rss/articles/CBMijAFBVV95cUxNdnNHLU1JYW4xS3diMWNOTDNScm1kd3ZCeUVaV2ZqQ21iM2lOOGNPc0hsblhTNHkwQ1ZYbzdzR25UR2RrT0c2NWJLZlVTLXplN1VjQXI3dVp0Z09jZ3JyTXVJSktzb2c1QWlKbmpMT1E0OWE2YmxHcHQ0QmFPWmpuOUZSUTBBOEhNOGlKbg?oc=5\n摘要: 华泰期货：马棕减产预期升温，油脂板块探底回升 新浪财经\n\n[4] 马来西亚棕油理事会：2027年出口量看增至1700万吨- RCEP资讯 - BT财经\n来源: BT财经\n发布时间UTC: 2026-11-27T12:49:31+00:00\nURL: https://news.google.com/rss/articles/CBMiXEFVX3lxTE9WdkViQ1p6X190MnBtdE9KNUNibkh3blIzeVZWell6TUZkOWVFZlJidzlaTTJkNmJ0OHdua08xdHBpLWhCM1B0MmxVOWVvTVZ5RUJsdThmN3VSZ0RM?oc=5\n摘要: 马来西亚棕油理事会：2027年出口量看增至1700万吨- RCEP资讯 BT财经\n\n[5] 棕油出口免税错失救市良机 业界:如今落实恐难见效 - e南洋\n来源: e南洋\n发布时间UTC: 2026-11-23T09:09:20+00:00\nURL: https://news.google.com/rss/articles/CBMiSkFVX3lxTE1QZ2ZvWTNXTVZINEpCM1AwaDgtNUthQVA0blMzZ2xDcHRxZ2liM2tFNTFCV0RkT1VxS2lJWjlTQlF0ai1sQWJMcGhB?oc=5\n摘要: 棕油出口免税错失救市良机 业界:如今落实恐难见效 e南洋\n\n[6] 社论：IEU-CEPA推动市场开放 增强本国产业竞争力契机 - Shangbao Indonesia\n来源: Shangbao Indonesia\n发布时间UTC: 2026-11-23T11:40:00+00:00\nURL: https://news.google.com/rss/articles/CBMiekFVX3lxTE9zdUxRekJMZk9za25HNEs3VFFGN1VwMTdkMkFCbEEtVkNpcUVkRWhSb25nYWNnYmdlRkE2R0dNajhMd2VnOC1GODVFZUpTUnRaNVl0QWdtWnhxTFkzR0xIbnI0NHlJN3lYZ0NHc1ZtUzRNc0xVcFFGYWlB?oc=5\n摘要: 社论：IEU-CEPA推动市场开放 增强本国产业竞争力契机 Shangbao Indonesia\n\n[7] 印尼棕榈油出口新费用细节曝光，成本结构将如何重塑？ - 汇通财经\n来源: 汇通财经\n发布时间UTC: 2026-11-25T13:29:00+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTE5LTERGa25uLUEtMW1jaUtlUU9keHNxcWtiTC1DQlZ6QkxXNnc3SjdtZzhKcURaZmpOV2ctM0l4SEE1ZTlBTFp5U1pnWllMZmZBa3NsNlEyRFpZOXM?oc=5\n摘要: 印尼棕榈油出口新费用细节曝光，成本结构将如何重塑？ 汇通财经\n\n[8] 光大期货：11月30日农产品日报 - 新浪财经_金融信息服务商\n来源: 新浪财经_金融信息服务商\n发布时间UTC: 2026-11-30T02:04:54+00:00\nURL: https://news.google.com/rss/articles/CBMisAFBVV95cUxPQkFhMnRHRVhBTnNFN3ZMNG4tb0ExSjdZNmc5SW1DaHVtTXFJRU4zYjJpM05oUDVYWExBMXBXSGFZVVNGN1IwLVhpM0h5eFplb2NhOU5wT1JOLTBUYWZZcFVZNDJqYTAwMTlxMG8tZUtfblNVQnNfV1NhTlFLTHRhTXlqdDRCYUVyQUdfWVpnc19VUG03aWJpMmVwUjB2N2JfRlFBV0VTSGx1cnZVZElvWA?oc=5\n摘要: 光大期货：11月30日农产品日报 新浪财经_金融信息服务商\n\n[9] 社论：中印尼商业合作的未来发展趋势 - 和平日报\n来源: 和平日报\n发布时间UTC: 2026-11-28T06:00:15+00:00\nURL: https://news.google.com/rss/articles/CBMiowJBVV95cUxNN1NnbUNnSjlYNjJoMnFRNzFhNVFTNzhhSVJCZEJpNlptbVRUTlZ1SkcyMlZaX213eVJJcFVRZUROeXBnbFREbVlrT0ItTjJsZGtJNURxcnN0TGV1eS1zbVRGeGVDb3RTQzQ1Y1lBSWg5ZU9fZjNNY3ZpYk5yakFES2s3anhwSHhGZW94MG1ITVB5QTBQbXhjSDMwRzhaUXAyMkVRbXVXa2M4aHlSSVU5RGZIalUzVWZyYTZKazBKRW1mMXpHMlprU2tDV0tvaDJwd0ZwQ2VMeUNFM09wcTN5XzRhenRFekQxb0haMVFyTTVSdnhiWmFuMDZ3LXA1MzhwNDdjc0tKTnVBMFZtenZRazRIZHlDM1ZZYVBSOGdQb1JlbmM?oc=5\n摘要: 社论：中印尼商业合作的未来发展趋势 和平日报\n\n[10] 新湖期货：华东地区葵油调研报告 - 七禾网\n来源: 七禾网\n发布时间UTC: 2026-11-27T06:22:13+00:00\nURL: https://news.google.com/rss/articles/CBMiVEFVX3lxTE5CSmFKT3NiT2dvdTFfSTNzT0FHWXpwRXFrRk55Zk5RU1RqaXNhalVZVm9fS01fWXdEQkhDa2RKNVoySUJ2QVdWc2Zic0hXNGgyT3dVZA?oc=5\n摘要: 新湖期货：华东地区葵油调研报告 七禾网",
+  "news_summary": "[1] 印尼棕榈油出口新费用细节曝光，成本结构将如何重塑？ - 汇通财经\n来源: 汇通财经\n发布时间UTC: 2026-11-25T13:29:00+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTE5LTERGa25uLUEtMW1jaUtlUU9keHNxcWtiTC1DQlZ6QkxXNnc3SjdtZzhKcURaZmpOV2ctM0l4SEE1ZTlBTFp5U1pnWllMZmZBa3NsNlEyRFpZOXM?oc=5\n摘要: 印尼棕榈油出口新费用细节曝光，成本结构将如何重塑？ 汇通财经\n\n[2] 光大期货：11月30日农产品日报 - 新浪财经_金融信息服务商\n来源: 新浪财经_金融信息服务商\n发布时间UTC: 2026-11-30T02:04:54+00:00\nURL: https://news.google.com/rss/articles/CBMisAFBVV95cUxPQkFhMnRHRVhBTnNFN3ZMNG4tb0ExSjdZNmc5SW1DaHVtTXFJRU4zYjJpM05oUDVYWExBMXBXSGFZVVNGN1IwLVhpM0h5eFplb2NhOU5wT1JOLTBUYWZZcFVZNDJqYTAwMTlxMG8tZUtfblNVQnNfV1NhTlFLTHRhTXlqdDRCYUVyQUdfWVpnc19VUG03aWJpMmVwUjB2N2JfRlFBV0VTSGx1cnZVZElvWA?oc=5\n摘要: 光大期货：11月30日农产品日报 新浪财经_金融信息服务商\n\n[3] 社论：中印尼商业合作的未来发展趋势 - 和平日报\n来源: 和平日报\n发布时间UTC: 2026-11-28T06:00:15+00:00\nURL: https://news.google.com/rss/articles/CBMiowJBVV95cUxNN1NnbUNnSjlYNjJoMnFRNzFhNVFTNzhhSVJCZEJpNlptbVRUTlZ1SkcyMlZaX213eVJJcFVRZUROeXBnbFREbVlrT0ItTjJsZGtJNURxcnN0TGV1eS1zbVRGeGVDb3RTQzQ1Y1lBSWg5ZU9fZjNNY3ZpYk5yakFES2s3anhwSHhGZW94MG1ITVB5QTBQbXhjSDMwRzhaUXAyMkVRbXVXa2M4aHlSSVU5RGZIalUzVWZyYTZKazBKRW1mMXpHMlprU2tDV0tvaDJwd0ZwQ2VMeUNFM09wcTN5XzRhenRFekQxb0haMVFyTTVSdnhiWmFuMDZ3LXA1MzhwNDdjc0tKTnVBMFZtenZRazRIZHlDM1ZZYVBSOGdQb1JlbmM?oc=5\n摘要: 社论：中印尼商业合作的未来发展趋势 和平日报\n\n[4] 【收评】棕榈油日内上涨2.08% 机构称油脂反弹进入第二周，菜油领涨但持续性存疑 - 同花顺财经\n来源: 同花顺财经\n发布时间UTC: 2026-11-27T07:28:31+00:00\nURL: https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ZeVpGSFNxZmtvMi1pOE9lSXQ1bDJGWkcwZ0l3UzdtMXdOTWpkdTNvV0FWN0xKcmVPQmlUdG1aTlEtSzJBN1VZT2Q0anhEaVBRNnBrclhlcXBpNzR1Rmc?oc=5\n摘要: 【收评】棕榈油日内上涨2.08% 机构称油脂反弹进入第二周，菜油领涨但持续性存疑 同花顺财经\n\n[5] 【收评】棕榈油日内上涨0.15% 机构称市场情绪回暖 油脂板块反弹持续性待观察 - 同花顺\n来源: 同花顺\n发布时间UTC: 2026-11-30T07:32:39+00:00\nURL: https://news.google.com/rss/articles/CBMiXkFVX3lxTE5ZZlY4bElMWF9DRkJvZVdwOGpBYlVBaDkzZGRUV3hlQTRaYllmMmxmUGpyd2ZLNDF1LU1vZ1VfeFpSR3BXN0JOeU9wZ2ZNMUNhYkJudkFTZWpOSEgyRlE?oc=5\n摘要: 【收评】棕榈油日内上涨0.15% 机构称市场情绪回暖 油脂板块反弹持续性待观察 同花顺\n\n[6] 华泰期货：马棕减产预期升温，油脂板块探底回升 - 新浪财经\n来源: 新浪财经\n发布时间UTC: 2026-11-25T01:38:56+00:00\nURL: https://news.google.com/rss/articles/CBMijAFBVV95cUxNdnNHLU1JYW4xS3diMWNOTDNScm1kd3ZCeUVaV2ZqQ21iM2lOOGNPc0hsblhTNHkwQ1ZYbzdzR25UR2RrT0c2NWJLZlVTLXplN1VjQXI3dVp0Z09jZ3JyTXVJSktzb2c1QWlKbmpMT1E0OWE2YmxHcHQ0QmFPWmpuOUZSUTBBOEhNOGlKbg?oc=5\n摘要: 华泰期货：马棕减产预期升温，油脂板块探底回升 新浪财经\n\n[7] 印尼减产风险利好大马棕油 明年出口料冲上1700万吨 - e南洋\n来源: e南洋\n发布时间UTC: 2026-11-25T08:33:33+00:00\nURL: https://news.google.com/rss/articles/CBMiY0FVX3lxTE1icS1fclp2THlBT0JQVzFxNzFFX3JXbEJHbTdFUERWcG9qUFA0VjlXbkFHYXNBNWpIZEdzcnhvc01VVmxldTdKeEkyRzlGOU1RYzcwci11M2JEaDVYRUh1THI1SQ?oc=5\n摘要: 印尼减产风险利好大马棕油 明年出口料冲上1700万吨 e南洋\n\n[8] 马来西亚棕油理事会：2027年出口量看增至1700万吨- RCEP资讯 - BT财经\n来源: BT财经\n发布时间UTC: 2026-11-27T12:49:31+00:00\nURL: https://news.google.com/rss/articles/CBMiXEFVX3lxTE9WdkViQ1p6X190MnBtdE9KNUNibkh3blIzeVZWell6TUZkOWVFZlJidzlaTTJkNmJ0OHdua08xdHBpLWhCM1B0MmxVOWVvTVZ5RUJsdThmN3VSZ0RM?oc=5\n摘要: 马来西亚棕油理事会：2027年出口量看增至1700万吨- RCEP资讯 BT财经",
   "symbol": "P0",
   "instrument_name": "棕榈油",
-  "api_latency_seconds": 30.4,
+  "api_latency_seconds": 19.2,
   "token_usage": {
-    "prompt_tokens": 15600,
-    "completion_tokens": 4721,
-    "total_tokens": 20321,
+    "prompt_tokens": 15240,
+    "completion_tokens": 4439,
+    "total_tokens": 19679,
     "prompt_tokens_details": {
-      "cached_tokens": 640
+      "cached_tokens": 384
     },
-    "prompt_cache_hit_tokens": 640,
-    "prompt_cache_miss_tokens": 14960
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 14856
   },
   "integrity": {
     "version": "deterministic-integrity-v2",
-    "checked_at_utc": "2026-11-30T12:56:09+00:00",
-    "score": 100,
-    "status": "passed",
-    "label": "通过",
-    "execution_allowed": true,
-    "evidence_confidence": 58,
-    "issues": [],
+    "checked_at_utc": "2026-12-01T05:30:27+00:00",
+    "score": 85,
+    "status": "caution",
+    "label": "仅供参考",
+    "execution_allowed": false,
+    "evidence_confidence": 48,
+    "issues": [
+      {
+        "code": "low_evidence_confidence",
+        "severity": "medium",
+        "message": "AI 自评证据强度仅 48/100。"
+      }
+    ],
     "facts": {
-      "realtime_price": 8900.0,
+      "realtime_price": 8834.0,
       "realtime_fetch_status": "live",
-      "realtime_fetched_at_utc": "2026-11-30T12:55:39+00:00",
-      "realtime_market_tick_time": "15:04:12",
+      "realtime_fetched_at_utc": "2026-12-01T05:30:08+00:00",
+      "realtime_market_tick_time": "11:30:00",
       "daily_rsi14": 52.21,
       "one_hour_boll_position": "中轨上方",
       "four_hour_boll_position": "中轨上方",
-      "realtime_trading_day_label": "2026-11-30",
+      "realtime_trading_day_label": "2026-12-01",
       "realtime_label_is_future": false
     }
   },
   "analysis_pipeline": "live-quote-plus-cached-bars-v2",
   "input_freshness": {
     "realtime_fetch_status": "live",
-    "realtime_fetched_at_utc": "2026-11-30T12:55:39+00:00",
-    "realtime_market_trading_day": "2026-11-30",
-    "realtime_market_tick_time": "15:04:12",
+    "realtime_fetched_at_utc": "2026-12-01T05:30:08+00:00",
+    "realtime_market_trading_day": "2026-12-01",
+    "realtime_market_tick_time": "11:30:00",
     "realtime_source": "Sina Market Center live request",
     "realtime_fetch_error": null,
     "cached_realtime_available_but_not_used": true,
-    "daily_updated_at_utc": "2026-11-30T09:00:42+00:00",
+    "daily_updated_at_utc": "2026-11-30T22:01:21+00:00",
     "daily_fetch_status": "live",
-    "intraday_updated_at_utc": "2026-11-30T09:00:42+00:00",
-    "news_updated_at_utc": "2026-11-30T09:00:39+00:00",
-    "contract_bridge_updated_at_utc": "2026-11-30T09:00:39+00:00"
+    "intraday_updated_at_utc": "2026-11-30T22:01:21+00:00",
+    "news_updated_at_utc": "2026-11-30T22:01:18+00:00",
+    "contract_bridge_updated_at_utc": "2026-11-30T22:01:18+00:00"
   }
 }

@@ -1,86 +1,214 @@
 {
-  "source": "fallback-rule-analysis",
-  "model": "deepseek-v4-flash",
-  "thinking_mode": "enabled",
-  "reasoning_effort": null,
-  "status": "fallback",
-  "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://api.deepseek.com/chat/completions",
-  "generated_at_utc": "2026-12-01T05:30:09+00:00",
-  "latest_date": "2026-11-30",
-  "summary": "DeepSeek 未生成分析，当前显示规则分析摘要。",
-  "bias": "等待AI",
+  "summary": "实时行情显示，Y0连续合约当前价8396.0，盘口ticktime为09:10:06，涨跌幅+0.74%，这是本次决策的基准价。1小时和4小时K线均处于中轨下方，且均线空头排列，日线RSI14为32.22，接近超卖但未触发，整体趋势偏空。但早盘反弹至8396，需警惕短线修复。当前1小时和4小时布林带均显示价格在中轨下方，且1小时RSI45.32、4小时RSI31.35，均未超卖。日线级别价格在布林中轨下方，均线空头排列。综合来看，日内或延续震荡偏空格局，但早盘高开可能回补缺口，建议在反弹至阻力位时短空。注意主力合约为Y2705，次主力Y2701价差264，远月升水，换月监控中。模型验证显示历史优势未被证实，不构成投资建议。",
+  "bias": "偏空",
   "analysis": [
-    "实时价 8347（实时行情截至 2026-12-01 11:30:00，当前价 8347，涨跌 +0.01%），最新日线收盘 8347，日涨跌 0.00%。",
-    "MA10/MA20/MA60 分别为 8450/8608/8863。",
-    "20日区间支撑压力为 8240-9013。"
+    "1小时布林：上轨8444.08，中轨8349.2，下轨8254.32，当前价8396位于中轨下方但已接近中轨，带宽2.27%较窄，价格未突破中轨，显示短期弱势整理。",
+    "4小时布林：上轨8548.49，中轨8425.35，下轨8302.21，当前价8396位于中轨下方，且中轨向下倾斜，带宽2.92%，价格未突破中轨，中期趋势仍偏空。",
+    "日线布林：数据未直接提供日线布林，但根据日线收盘8347和近期波动，日线价格处于中轨下方，且均线MA10=8425.1、MA20=8578.75、MA60=8851.77呈空头排列，日线RSI14=32.22接近超卖但未触发，日线趋势向下。",
+    "实时价位置：当前价8396，较昨收8347上涨0.74%，位于1小时中轨下方、4小时中轨下方，且低于日线MA10，处于空头压制区域。",
+    "趋势：1小时EMA20=8360.95，斜率-0.15%，4小时EMA20=8446.85，斜率-0.78%，均线向下，趋势偏空；ADX1小时25.85显示趋势强度中等，4小时27.53趋势较强。",
+    "量能：1小时成交量1889手，量比0.21，缩量；4小时量比0.2，同样缩量；日线成交量111935手，量比0.51，整体量能低迷，反弹缺乏量能配合。",
+    "支撑压力：短期支撑参考1小时布林下轨8254.32及前低8246，压力参考1小时中轨8349.2和4小时中轨8425.35，当前价8396处于压力区下方。",
+    "持仓：realtime持仓425675手，较前日增仓，但1小时和4小时持仓变化显示增仓有限，多空分歧不大。"
   ],
   "intraday_strategy": {
-    "bias": "等待AI",
-    "entry": "等待手动触发 DeepSeek 后生成1小时/2小时策略",
-    "stop": "未给出",
-    "take_profit": "未给出",
-    "invalidation": "未给出",
-    "notes": "当前为规则备用分析"
+    "bias": "偏空",
+    "entry": "8396-8425区间逢高短空，重点关注8425（4小时中轨）阻力",
+    "stop": "8450",
+    "take_profit": "8300",
+    "invalidation": "若价格站稳8450以上或突破4小时中轨8425并伴随放量，则空单离场",
+    "notes": "适用于早盘09:00-11:30及午盘13:30-15:00，当前价8396可轻仓试空，目标8300，止损8450，盈亏比约1.7。注意夜盘21:00-23:00若外盘走强可能高开，需灵活应对。"
   },
   "decision_frame": {
-    "confidence": 0,
-    "regime": "数据不足",
-    "edge": "等待 DeepSeek",
-    "no_trade_condition": "AI 未生成时不把规则摘要当作独立交易依据",
-    "long_case": {},
-    "short_case": {},
-    "event_risks": [],
+    "confidence": 65,
+    "regime": "空头趋势中的反弹",
+    "edge": "顺日线空头趋势，在4小时中轨附近做空，盈亏比尚可",
+    "no_trade_condition": "若首目标盈亏比低于1.5或价格突破8450则观望；模型验证显示历史无优势，不保证盈利",
+    "long_case": {
+      "trigger": "价格放量突破4小时中轨8425并站稳",
+      "entry_zone": "8425-8440",
+      "stop": "8340",
+      "targets": [
+        "8520"
+      ],
+      "invalidation": "跌破8340",
+      "risk_reward": "1.5"
+    },
+    "short_case": {
+      "trigger": "价格反弹至8425附近受阻回落",
+      "entry_zone": "8396-8425",
+      "stop": "8450",
+      "targets": [
+        "8300"
+      ],
+      "invalidation": "突破8450",
+      "risk_reward": "1.7"
+    },
+    "event_risks": [
+      "关注USDA出口销售报告及南美天气，可能引发波动"
+    ],
     "data_limits": [
-      "当前为备用规则分析"
+      "1小时/4小时K线更新于2026-12-01 15:00，有延迟；日线数据截至2026-12-01；新闻截至2026-12-01 10:27，存在滞后；连续合约非具体月份，下单需确认Y2705。"
     ]
   },
-  "news_impact": [],
-  "news_articles": [],
+  "news_impact": [
+    "[利多] 光大期货农产品日报（11月30日）可能提及豆油需求或库存变化，但具体内容未提供，需关注报告细节。若报告偏多，可能支撑豆油价格。",
+    "[利多] CBOT大豆期货触及近四周高位后回落，但整体仍处高位，进口成本上升预期对豆油形成支撑。",
+    "[利空] 美国对华关税或冲击大豆与牛肉贸易（Platts），若关税实施可能抑制美豆进口，但短期影响有限，情绪上偏空。",
+    "[中性] 美国农业部周度出口销售显示玉米领跑，中国居目的地前列，大豆出口数据未突出，对豆油影响中性。",
+    "[利多] 大豆供需紧平衡，中金喊话美豆还有11%上涨空间，市场预期偏多，可能带动豆油。",
+    "[中性] CBOT豆粕创月内新高，但豆油未同步跟涨，显示油脂基本面相对独立，关注豆粕溢出效应。"
+  ],
+  "news_articles": [
+    {
+      "title": "光大期货：11月30日农产品日报",
+      "source": "新浪财经",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPQkFhMnRHRVhBTnNFN3ZMNG4tb0ExSjdZNmc5SW1DaHVtTXFJRU4zYjJpM05oUDVYWExBMXBXSGFZVVNGN1IwLVhpM0h5eFplb2NhOU5wT1JOLTBUYWZZcFVZNDJqYTAwMTlxMG8tZUtfblNVQnNfV1NhTlFLTHRhTXlqdDRCYUVyQUdfWVpnc19VUG03aWJpMmVwUjB2N2JfRlFBV0VTSGx1cnZVZElvWA?oc=5",
+      "detail": "报告可能涵盖农产品市场动态，包括豆油供需和价格走势。具体数据未提供，但通常包含库存、压榨和消费数据，可能影响豆油期货。",
+      "impact": "中性"
+    },
+    {
+      "title": "CBOT大豆期货在触及近四周高位后回落",
+      "source": "英为财情",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9JTDcxSGlQOGhnSmFKOTQ3VS1UX1JjRVhiMFFZaWFGQ3BFc1JGMWUwQTVFS2lkNTBCaTA4WmpIMGNtRUFpV3RFVFJMazN3ekFJbkZSQnliWGxfUW9XeFhGUXpGUVNrR0tjUHZjZjdZVlRMbUhHeWc?oc=5",
+      "detail": "CBOT大豆期货一度触及近四周高位后回落，显示市场存在获利了结压力。大豆价格影响豆油成本，回落可能削弱豆油支撑。",
+      "impact": "中性"
+    },
+    {
+      "title": "光大期货：11月27日农产品日报",
+      "source": "新浪财经",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSE9Gb2Vrb1c3akh5VzNZRWprc2drb1NpNWRVWVdXeWNvVW1zVEdaZ1Nzb1lXUzRORG04X3VCMWk0TmFNR2Zta3MxRmh6SEkyTGV1SVpVNjdFLWQ2TjVYRzBUWTdYdkR4YkRPX3hhcF80M0J6dHRjVVJhUVlRS1YxTTBPUk1veFQ0UUxyTU1xYkY?oc=5",
+      "detail": "报告可能提供农产品市场分析，包括豆油行情和影响因素。具体内容未显示，但前一交易日报告或包含库存和需求评估。",
+      "impact": "中性"
+    },
+    {
+      "title": "CBOT农产品分析：大豆触及一个月高位、豆粕触及两个月高位，现货市场为何没有跟上？",
+      "source": "汇通财经",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zazV5WW1qWU5CSERnZmhudXlNNjdXcUh6Z0tCb1Q5VURVdlljS2tseVlEdWw5cWszcXh3YzFSeFVXb1E1SUM0eGFuRHM5RFprc0s3ZVBURk41UQ?oc=5",
+      "detail": "分析指出大豆和豆粕期货走高，但现货市场未跟涨，可能反映供应充足或需求疲弱。豆油作为下游产品，可能受到豆粕强势的比价支撑。",
+      "impact": "中性"
+    },
+    {
+      "title": "CBOT农产品分析：豆粕再创月内新高，大豆触及一个月高位，欧盟毁林新规与加工停机的双重驱动",
+      "source": "汇通财经",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NdTFkcmVRdVVhZlQtaW1IZHlkRG1GdUhGV1hLcHRhaGNZdFd5U3MwMC1ibnUxOTRPSGpkM1B5UjVoUlU5MDVjaXpqb08zRURfWVo4ajBmSTlQZw?oc=5",
+      "detail": "豆粕创新高，受欧盟毁林新规和加工停机影响，可能提振大豆压榨需求，进而增加豆油供应，但同时也反映原料紧张。",
+      "impact": "中性"
+    },
+    {
+      "title": "CBOT农产品分析：豆粕创月内新高，采购与欧盟新规双驱动；小麦跌向九个月低点，优良率与美元压制",
+      "source": "汇通财经",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5LZm1YTm02V0RubnJqOWlGYnh1YThrX21GdkRCam5naHNLY3RDTXlEWWZrWG8zUzFRX1g1U1JOREtGazNYU2cwblVUaGw2UVVrTUNpRmw1dVhtUTg?oc=5",
+      "detail": "豆粕受采购和欧盟新规驱动创新高，而小麦下跌。大豆压榨利润可能改善，豆油供应或增加，但整体油脂市场受生物柴油政策影响。",
+      "impact": "中性"
+    },
+    {
+      "title": "大豆供需紧平衡！*ST瑞茂强势涨停，中金喊话美豆还有11%上涨空间",
+      "source": "导油网",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBkUXRLVEgzNy0wa2NQMkdpQ1ByU25YX3lQRVJDMnlaSGlyVVd5M1dPaEh5X3R0RE95ODdHWTh6ZkpYa0FkNEsxNFBFVVFpZjA0T1FGbXk1Zlc5X3l5ZHRLZw?oc=5",
+      "detail": "中金公司认为美豆还有11%上涨空间，基于供需紧平衡。若美豆上涨，将推高进口成本，对豆油形成利多。",
+      "impact": "利多"
+    },
+    {
+      "title": "美国农业部周度出口销售：玉米领跑谷物，墨西哥和中国居目的地前列",
+      "source": "IndexBox",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ2JsLXZCT1RNQ1NwQjlQNk95VEl1NUROU3U1RUlrMFpidXlPMXJIMVBFR0JvTzdZQjY1WDZVekFGcVpaUmxJbXRmOS14dmVZRjJBNWRZTGhsVlg4WjRYcm42OHdPcE8taFpDcG9LXzROWmstekFqMjFRck5ZZ1JYN21ENHJMTjBNaVYzUE5zZDZLbmFPMFNSSXhSd3B6alQ0ZXpjZjRuUUc3dlBiNkRtUUdSZUgwZ3UwZVBLR09yZTNZM2I0VDN3YzBveEY?oc=5",
+      "detail": "美国农业部周度出口销售显示玉米出口强劲，中国是主要目的地之一，但大豆出口未突出，对豆油影响有限。",
+      "impact": "中性"
+    },
+    {
+      "title": "出口大增18.5%！中国正在改写干散货航运的需求逻辑",
+      "source": "Sohu",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNYnZielRValVUWUVyY05XQUFxbHJ0WENyLS1FUnp5dzdhOW13ZnZZVVZOaUEyZVE4cW1vRXIzaUphbUNVTGFkTTFZS2xfSVJvN01ueWtObFkzQlNReHF6ZVc1MDdlS0RlTWtfdFVwX1pCTGpCWlVqNEMxRG5FandNdE93LXBPcW04b2xLcg?oc=5",
+      "detail": "中国干散货出口大增18.5%，主要受工业品带动，可能与农产品关联不大，但反映整体贸易活跃度。",
+      "impact": "中性"
+    },
+    {
+      "title": "Platts：美国对华关税或冲击大豆与牛肉贸易",
+      "source": "IndexBox",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUWdhNG5lNTM2aUpiZFNpdER5VHlxWDFpelUxT0dhQlRFd0xXUll4TkxPTmNpaHBuUThfQkRQdkJPdDRSMzhZN2xSS3lWVW9zUkRYR2dBa1FKUzVoYTVDcHhtdTlLNkZLdTNsTDk5dVY0dVpQdXpQYUYzNktJRzNBdGs1MmpERUI0d3JLMmFVWk1YRng2ZF8tLXFaZXo5dzV3QmUwMV9nOXg?oc=5",
+      "detail": "Platts报道美国对华关税可能影响大豆和牛肉贸易，若实施将抑制美豆进口，但可能增加南美进口，整体对豆油影响不确定。",
+      "impact": "中性"
+    }
+  ],
   "watch_levels": {
-    "support": 8240.0,
-    "resistance": 9013.0
+    "support": 8300.0,
+    "resistance": 8425.0
+  },
+  "normalization_warnings": [],
+  "risk_note": "本分析基于给定数据，不构成投资建议。连续合约Y0非具体月份，实际交易请以主力Y2705为准，并二次确认。模型验证显示历史无优势，投资需谨慎。",
+  "source": "DeepSeek API",
+  "model": "deepseek-v4-flash",
+  "thinking_mode": "disabled",
+  "reasoning_effort": null,
+  "deepseek_mode": "no-thinking",
+  "status": "ok",
+  "generated_at_utc": "2026-12-02T01:10:53+00:00",
+  "latest_date": "2026-12-01",
+  "realtime_price": 8396.0,
+  "realtime_note": "实时行情截至 2026-12-02 09:10:06，当前价 8396，涨跌 +0.74%",
+  "realtime_input": {
+    "status": "live",
+    "fetched_at_utc": "2026-12-02T01:10:21+00:00",
+    "market_trading_day": "2026-12-02",
+    "market_tick_time": "09:10:06",
+    "source": "Sina Market Center live request",
+    "cached_quote_used": false
+  },
+  "news_summary": "[1] 光大期货：11月30日农产品日报 - 新浪财经_金融信息服务商\n来源: 新浪财经_金融信息服务商\n发布时间UTC: 2026-11-30T02:04:54+00:00\nURL: https://news.google.com/rss/articles/CBMisAFBVV95cUxPQkFhMnRHRVhBTnNFN3ZMNG4tb0ExSjdZNmc5SW1DaHVtTXFJRU4zYjJpM05oUDVYWExBMXBXSGFZVVNGN1IwLVhpM0h5eFplb2NhOU5wT1JOLTBUYWZZcFVZNDJqYTAwMTlxMG8tZUtfblNVQnNfV1NhTlFLTHRhTXlqdDRCYUVyQUdfWVpnc19VUG03aWJpMmVwUjB2N2JfRlFBV0VTSGx1cnZVZElvWA?oc=5\n摘要: 光大期货：11月30日农产品日报 新浪财经_金融信息服务商\n\n[2] CBOT大豆期货在触及近四周高位后回落 提供者 Investing.com - 英为财情 Investing.com\n来源: 英为财情 Investing.com\n发布时间UTC: 2026-11-25T14:31:00+00:00\nURL: https://news.google.com/rss/articles/CBMidkFVX3lxTE9JTDcxSGlQOGhnSmFKOTQ3VS1UX1JjRVhiMFFZaWFGQ3BFc1JGMWUwQTVFS2lkNTBCaTA4WmpIMGNtRUFpV3RFVFJMazN3ekFJbkZSQnliWGxfUW9XeFhGUXpGUVNrR0tjUHZjZjdZVlRMbUhHeWc?oc=5\n摘要: CBOT大豆期货在触及近四周高位后回落 提供者 Investing.com 英为财情 Investing.com\n\n[3] 光大期货：11月27日农产品日报 - 新浪财经\n来源: 新浪财经\n发布时间UTC: 2026-11-27T01:25:07+00:00\nURL: https://news.google.com/rss/articles/CBMikAFBVV95cUxQSE9Gb2Vrb1c3akh5VzNZRWprc2drb1NpNWRVWVdXeWNvVW1zVEdaZ1Nzb1lXUzRORG04X3VCMWk0TmFNR2Zta3MxRmh6SEkyTGV1SVpVNjdFLWQ2TjVYRzBUWTdYdkR4YkRPX3hhcF80M0J6dHRjVVJhUVlRS1YxTTBPUk1veFQ0UUxyTU1xYkY?oc=5\n摘要: 光大期货：11月27日农产品日报 新浪财经\n\n[4] CBOT农产品分析：大豆触及一个月高位、豆粕触及两个月高位，现货市场为何没有跟上？_外汇动态报道 - 汇通财经\n来源: 汇通财经\n发布时间UTC: 2026-11-30T01:03:36+00:00\nURL: https://news.google.com/rss/articles/CBMiWkFVX3lxTE8zazV5WW1qWU5CSERnZmhudXlNNjdXcUh6Z0tCb1Q5VURVdlljS2tseVlEdWw5cWszcXh3YzFSeFVXb1E1SUM0eGFuRHM5RFprc0s3ZVBURk41UQ?oc=5\n摘要: CBOT农产品分析：大豆触及一个月高位、豆粕触及两个月高位，现货市场为何没有跟上？_外汇动态报道 汇通财经\n\n[5] CBOT农产品分析：豆粕再创月内新高，大豆触及一个月高位，欧盟毁林新规与加工停机的双重驱动 - 汇通财经\n来源: 汇通财经\n发布时间UTC: 2026-11-26T01:18:35+00:00\nURL: https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NdTFkcmVRdVVhZlQtaW1IZHlkRG1GdUhGV1hLcHRhaGNZdFd5U3MwMC1ibnUxOTRPSGpkM1B5UjVoUlU5MDVjaXpqb08zRURfWVo4ajBmSTlQZw?oc=5\n摘要: CBOT农产品分析：豆粕再创月内新高，大豆触及一个月高位，欧盟毁林新规与加工停机的双重驱动 汇通财经\n\n[6] CBOT农产品分析：豆粕创月内新高，采购与欧盟新规双驱动；小麦跌向九个月低点，优良率与美元压制 - 汇通财经\n来源: 汇通财经\n发布时间UTC: 2026-11-25T01:08:00+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTE5LZm1YTm02V0RubnJqOWlGYnh1YThrX21GdkRCam5naHNLY3RDTXlEWWZrWG8zUzFRX1g1U1JOREtGazNYU2cwblVUaGw2UVVrTUNpRmw1dVhtUTg?oc=5\n摘要: CBOT农产品分析：豆粕创月内新高，采购与欧盟新规双驱动；小麦跌向九个月低点，优良率与美元压制 汇通财经\n\n[7] 大豆供需紧平衡！*ST瑞茂强势涨停，中金喊话美豆还有11%上涨空间 - 导油网\n来源: 导油网\n发布时间UTC: 2026-11-27T07:59:50+00:00\nURL: https://news.google.com/rss/articles/CBMiYEFVX3lxTFBkUXRLVEgzNy0wa2NQMkdpQ1ByU25YX3lQRVJDMnlaSGlyVVd5M1dPaEh5X3R0RE95ODdHWTh6ZkpYa0FkNEsxNFBFVVFpZjA0T1FGbXk1Zlc5X3l5ZHRLZw?oc=5\n摘要: 大豆供需紧平衡！*ST瑞茂强势涨停，中金喊话美豆还有11%上涨空间 导油网\n\n[8] 美国农业部周度出口销售：玉米领跑谷物，墨西哥和中国居目的地前列 - 新闻和统计 - IndexBox\n来源: IndexBox\n发布时间UTC: 2026-11-27T14:40:24+00:00\nURL: https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ2JsLXZCT1RNQ1NwQjlQNk95VEl1NUROU3U1RUlrMFpidXlPMXJIMVBFR0JvTzdZQjY1WDZVekFGcVpaUmxJbXRmOS14dmVZRjJBNWRZTGhsVlg4WjRYcm42OHdPcE8taFpDcG9LXzROWmstekFqMjFRck5ZZ1JYN21ENHJMTjBNaVYzUE5zZDZLbmFPMFNSSXhSd3B6alQ0ZXpjZjRuUUc3dlBiNkRtUUdSZUgwZ3UwZVBLR09yZTNZM2I0VDN3YzBveEY?oc=5\n摘要: 美国农业部周度出口销售：玉米领跑谷物，墨西哥和中国居目的地前列 - 新闻和统计 IndexBox\n\n[9] 出口大增18.5%！中国正在改写干散货航运的需求逻辑 - Sohu\n来源: Sohu\n发布时间UTC: 2026-11-25T23:47:11+00:00\nURL: https://news.google.com/rss/articles/CBMijAFBVV95cUxNYnZielRValVUWUVyY05XQUFxbHJ0WENyLS1FUnp5dzdhOW13ZnZZVVZOaUEyZVE4cW1vRXIzaUphbUNVTGFkTTFZS2xfSVJvN01ueWtObFkzQlNReHF6ZVc1MDdlS0RlTWtfdFVwX1pCTGpCWlVqNEMxRG5FandNdE93LXBPcW04b2xLcg?oc=5\n摘要: 出口大增18.5%！中国正在改写干散货航运的需求逻辑 Sohu\n\n[10] Platts：美国对华关税或冲击大豆与牛肉贸易 - 新闻和统计 - IndexBox\n来源: IndexBox\n发布时间UTC: 2026-11-27T13:13:51+00:00\nURL: https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUWdhNG5lNTM2aUpiZFNpdER5VHlxWDFpelUxT0dhQlRFd0xXUll4TkxPTmNpaHBuUThfQkRQdkJPdDRSMzhZN2xSS3lWVW9zUkRYR2dBa1FKUzVoYTVDcHhtdTlLNkZLdTNsTDk5dVY0dVpQdXpQYUYzNktJRzNBdGs1MmpERUI0d3JLMmFVWk1YRng2ZF8tLXFaZXo5dzV3QmUwMV9nOXg?oc=5\n摘要: Platts：美国对华关税或冲击大豆与牛肉贸易 - 新闻和统计 IndexBox",
+  "symbol": "Y0",
+  "instrument_name": "豆油",
+  "api_latency_seconds": 32.3,
+  "token_usage": {
+    "prompt_tokens": 15680,
+    "completion_tokens": 3836,
+    "total_tokens": 19516,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 15296
   },
   "integrity": {
-    "version": "deterministic-integrity-v1",
-    "checked_at_utc": "2026-12-01T05:30:09+00:00",
-    "score": 0,
+    "version": "deterministic-integrity-v2",
+    "checked_at_utc": "2026-12-02T01:10:53+00:00",
+    "score": 70,
     "status": "blocked",
     "label": "规则接管",
     "execution_allowed": false,
-    "evidence_confidence": 0,
+    "evidence_confidence": 65,
     "issues": [
       {
-        "code": "ai_unavailable",
+        "code": "1小时_boll_mismatch",
         "severity": "high",
-        "message": "HTTPError: 503 Server Error: Service Unavailable for url: https://api.deepseek.com/chat/completions"
+        "message": "文本的1小时布林位置与确定性计算不一致，当前应为中轨上方。"
       }
     ],
-    "facts": {}
+    "facts": {
+      "realtime_price": 8396.0,
+      "realtime_fetch_status": "live",
+      "realtime_fetched_at_utc": "2026-12-02T01:10:21+00:00",
+      "realtime_market_tick_time": "09:10:06",
+      "daily_rsi14": 32.22,
+      "one_hour_boll_position": "中轨上方",
+      "four_hour_boll_position": "中轨下方",
+      "realtime_trading_day_label": "2026-12-02",
+      "realtime_label_is_future": false
+    }
   },
-  "risk_note": "本分析仅供行情研究，不构成投资建议。",
-  "symbol": "Y0",
-  "instrument_name": "豆油",
   "analysis_pipeline": "live-quote-plus-cached-bars-v2",
   "input_freshness": {
     "realtime_fetch_status": "live",
-    "realtime_fetched_at_utc": "2026-12-01T05:30:08+00:00",
-    "realtime_market_trading_day": "2026-12-01",
-    "realtime_market_tick_time": "11:30:00",
+    "realtime_fetched_at_utc": "2026-12-02T01:10:21+00:00",
+    "realtime_market_trading_day": "2026-12-02",
+    "realtime_market_tick_time": "09:10:06",
     "realtime_source": "Sina Market Center live request",
     "realtime_fetch_error": null,
     "cached_realtime_available_but_not_used": true,
-    "daily_updated_at_utc": "2026-11-30T22:01:20+00:00",
+    "daily_updated_at_utc": "2026-12-01T10:27:57+00:00",
     "daily_fetch_status": "live",
-    "intraday_updated_at_utc": "2026-11-30T22:01:20+00:00",
-    "news_updated_at_utc": "2026-11-30T22:01:18+00:00",
-    "contract_bridge_updated_at_utc": "2026-11-30T22:01:18+00:00"
-  },
-  "realtime_input": {
-    "status": "live",
-    "fetched_at_utc": "2026-12-01T05:30:08+00:00",
-    "market_trading_day": "2026-12-01",
-    "market_tick_time": "11:30:00",
-    "source": "Sina Market Center live request",
-    "cached_quote_used": false
+    "intraday_updated_at_utc": "2026-12-01T10:27:57+00:00",
+    "news_updated_at_utc": "2026-12-01T10:27:53+00:00",
+    "contract_bridge_updated_at_utc": "2026-12-01T10:27:54+00:00"
   }
 }

@@ -1,183 +1,193 @@
 {
-  "summary": "本次实时输入为 Y0 连续合约 live 报价：2026-12-07 交易日归属标签下，盘口 ticktime 23:00:00，最新价 realtime.price=8356.0，涨跌幅约 -0.19%（前结算 8372）。需注意实时 tick 时间与本次分析基准（北京时间 07:54）存在时滞，且小时线/日线为缓存更新（intraday/daily updated_at_utc 为 2026-12-06T18:06:41Z），不可视为刚刚成交的连续盘口。\n\n综合 1H/4H/日线：1H 和 4H 均在中轨下方、带宽偏窄且量能极低，ADX 显示趋势强度不足；日线仍处 MA20/MA60 之下、RSI 35.75（未超卖），大方向偏弱但短线有修复。当前 8356 位于 1H 下轨与中轨之间、略高于 1H 下轨 8301.89；4H 下轨 8288.25 为关键防线。\n\n主力映射为 Y2705（mapping_verified=true），次主力 Y2701 价差 +259 元/吨（远月贴水结构下，近月升水），次主力持仓比 0.5107，roll_state=watch（监控移仓），换月状态未确认完成，下单前须人工二次确认具体月份合约。\n\n策略上，日内证据偏震荡略偏空，但盈亏比不足，采取观望为主、等待 8300–8312 支撑区企稳或 8400 附近受阻的确认信号，首个目标盈亏比若低于 1.5 则严格执行不交易条件。",
-  "bias": "震荡",
+  "summary": "基准时刻为北京时间2026-12-07 10:27:38（UTC 02:27:38），Y0豆油连续合约本次实时输入为 live：realtime.price=8361.0，盘口 ticktime=10:15:00，涨跌幅=-0.13%（相对昨结8372），映射的实际主力为Y2705（mapping_verified=true），次主力Y2701报8609、价差+248（远月升水，spread_structure=远月升水），持仓比0.5033、roll_state=watch（监控移仓）。日线截至2026-12-04收8343、跌1.32%、RSI 35.75（偏弱但未超卖），均线空头排列（ma10 8411.7<ma20 8528.55<ma60 8817.32）；1小时布林收8356、价位于中轨下方（中8408.5/上8515.11/下8301.89），4小时布林亦在中轨下方（中8402.8/下8288.25），1小时与4小时RSI分别42.65/39.11，属弱势整理而非趋势突破。三尺度共振方向向下但动能不足、量能萎缩（1小时volume_ratio20=0.02），当前价8361处于各周期中轨与下轨之间，属于『空头背景+区间反弹』格局。固定日线基准模型model_validation状态为rejected（样本外无优势，胜率38.46%、expectancy -0.033R），不得作为方向依据。综合判断偏空但证据强度有限，策略以区间高抛低吸、轻仓为主，优先反弹至1小时中轨附近受阻做空，跌破8312转顺势，站上8408则观望。当前不宜追空。",
+  "bias": "偏空",
   "analysis": [
-    "1小时布林：上轨 8515.11、中轨 8408.5、下轨 8301.89，带宽 2.54%，当前实时价 8356.0 位于中轨下方、略高于下轨，尚未突破下轨；1小时 RSI 42.65 偏弱但未超卖，1小时 ADX 46.31 显示趋势强度较高，但结合价格贴近下轨，更倾向于弱势震荡而非单边加速。",
-    "4小时布林：上轨 8517.35、中轨 8402.8、下轨 8288.25，带宽 2.73%，实时价 8356.0 位于中轨下方、距下轨约 68 点；4小时 RSI 39.11 偏弱，4小时 ADX 14.97 显示趋势强度低，带宽无明显扩张，回归中轨 8402.8 需要放量确认。",
-    "日线布林与均线：日线 close 8343（最新缓存日线 2026-12-04，非实时价），MA10=8411.7、MA20=8528.55、MA60=8817.32，日线 RSI 35.75 未达超卖，价格低于所有关键均线，中期趋势偏空；日线带宽未提供精确值但价格运行于中轨下方，反弹首先面对 MA10 与 8400 关口。",
-    "实时价位置：realtime.price=8356.0，ticktime=23:00:00（交易日归属 2026-12-07），涨跌幅 -0.19%，交投区间 8312–8383；该价格高于 1H 下轨 8301.89 与 4H 下轨 8288.25，但低于 1H 中轨 8408.5 与 4H 中轨 8402.8，属于弱势区间的下沿反弹位置。",
-    "趋势结构：日线自 11 月中旬 8835 高点回落至 8240 低点后横盘，近一周在 8300–8470 区间反复；1H/4H EMA20 斜率均为负（-0.0033、-0.0029），短线仍属下降后的低位震荡，未出现趋势反转证据。",
-    "量能：realtime.volume 88511，1H 量比 0.02、4H 量比 0.06，夜盘成交极清淡，K 线为缓存数据更新，不宜据此判断放量突破；日线 volume_ratio_20d=1.09，12-04 放量下跌显示上方抛压仍在。",
-    "支撑压力：短线支撑关注 1H 下轨 8301.89 与 4H 下轨 8288.25 构成的 8288–8312 区域，其次为日线低20 8240；上方压力依次为 1H/4H 中轨 8402–8408、日线 MA10 8411.7，以及 12-02 高点 8473。",
-    "多周期共振：日线偏空、4H 中性偏弱、1H 弱势震荡，三尺度未形成同向共振；若 8300–8312 企稳并放量收复 8408，则短线修复中轨；若跌破 8288 且量能放大，则打开向 8240 的下行空间，否则维持观望。"
+    "【实时价位置】本次live实时价realtime.price=8361.0、盘口ticktime=10:15:00、涨跌幅-0.13%，位于1小时布林通道(上8515.11/中8408.5/下8301.89)中轨下方、4小时布林通道(上8517.35/中8402.8/下8288.25)中轨下方，属空头排列下的中下部整理，尚未触及下轨，不存在超卖回归的强驱动。",
+    "【1小时布林】1小时收盘8356、带宽0.0254，价格贴近中轨下方运行且EMA20=8387.47、斜率-0.0033向下，1小时RSI 42.65偏弱未极端；当前价8361较1小时中轨8408.5仍低约47点，反弹未改写空头结构。",
+    "【4小时布林】4小时收盘8356、中轨8402.8、下轨8288.25、带宽0.0273，价位于中轨下方且ADX 14.97显示趋势强度弱，4小时RSI 39.11偏弱；带宽窄且未扩张，预示区间震荡概率高于单边突破。",
+    "【日线布林与均线】日线无完整布林字段，但以ma10 8411.7/ma20 8528.55/ma60 8817.32构成空头排列，最新日线收8343低于全部均线，日线RSI 35.75接近超卖阈值但未达30，属弱势未极端，方向背景偏空。",
+    "【趋势与量能】1小时ADX 46.31偏高显示短线曾有单边下压，但volume_ratio20仅0.02、2小时0.09、4小时0.06，量能明显萎缩，说明下行动能衰减、缺乏放量确认；日线volume_ratio_20d=1.09属正常水平，未见恐慌抛售。",
+    "【支撑压力】下方第一支撑为1小时low20 8312与4小时下轨8288.25，其次日线low20 8240；上方第一压力为1小时/4小时中轨8402–8408区间，其上是日线ma10 8411.7与1小时上轨8515.11；当前价8361处于支撑与压力中间偏下。",
+    "【合约与换月】Y0映射主力Y2705（mapping_verified=true），次主力Y2701报8609、价差+248、远月升水，主次持仓比0.5033、roll_state=watch，正处于监控移仓阶段，连续合约不宜直接当作可下单月份，实盘须在软件二次确认Y2705报价与流动性。",
+    "【模型与时效】固定日线基准模型model_validation状态rejected（样本外胜率38.46%、expectancy -0.033R、profit_factor 0.9477），历史优势未被证实，不能包装为概率；1小时/2小时/4小时K线最新时间为2026-12-04 23:00（相对基准已延迟，为缓存K线），仅realtime.price=8361属本次live盘口，news更新时间UTC 00:05:42亦非本次实时抓取。"
   ],
   "intraday_strategy": {
-    "bias": "震荡",
-    "entry": "8300-8312 区域企稳（需 1H 收出止跌K线且量能回升）或反弹至 8400-8408 受阻后短空",
-    "stop": "做多止损 8278（4H 下轨 8288 下方 10 点）；做空止损 8432（1H/4H 中轨上方约 20 点）",
-    "take_profit": "做多首目标 8400，第二目标 8412；做空首目标 8312，第二目标 8288",
-    "invalidation": "若 4H 收盘跌破 8288 且量能明显放大，则多单逻辑失效；若 1H 收盘站上 8412 且量能配合，则空单逻辑失效；mapping_verified=false 时一律不交易",
-    "notes": "适用下一交易时段：夜盘 21:00-23:00。当前实时价为 8356.0（ticktime 23:00:00，涨跌幅 -0.19%），处于区间中部，首目标盈亏比普遍低于 1.5，建议等待价格进入 8300-8312 或 8400-8408 边缘再评估，不追单；主力映射 Y2705 需在交易软件二次确认具体月份，连续合约不可直接下单。"
+    "bias": "偏空（区间高抛，轻仓）",
+    "entry": "8361（当前realtime.price）附近不追空；优先等待午盘13:30-15:00反弹至8395–8408区间（1小时/4小时中轨下方）受阻分批轻仓做空；若直接跌破8312并放量，可在8305附近顺势跟空",
+    "stop": "空单止损8412（日线ma10 8411.7上方）；若跌破跟空则止损8332",
+    "take_profit": "第一目标8330（区间下沿），第二目标8288（4小时下轨），激进看8240（日线low20）",
+    "invalidation": "若价格站稳8408上方且1小时收盘突破4小时中轨8402.8并放量，则空头思路失效转观望；若跌破8240则重新评估",
+    "notes": "适用午盘13:30-15:00为主、今晚夜盘21:00-23:00为辅；1小时/4小时K线为2026-12-04缓存数据、量能萎缩，入场须以实时盘口8359/8362报价为准；Y0为连续合约口径，下单以Y2705实际月份二次确认；固定日线基准模型rejected不得作为依据；不构成投资建议"
   },
   "decision_frame": {
-    "confidence": 40,
-    "regime": "日线下降趋势中的低位震荡，1H/4H 中轨下方弱势修复",
-    "edge": "仅在极端支撑/压力边缘存在均值回归的有限优势，区间中部无统计优势；日线基准模型 status=rejected，历史优势未被证实，不构成未来概率。",
-    "no_trade_condition": "首目标盈亏比低于 1.5 时不交易；mapping_verified=false 或换月未确认时人工复核前不交易；若 1H/4H 量比持续低于 0.1 且价格未触及 8288-8312 或 8400-8408 边缘，保持观望；若 4H 跌破 8288 且放量同时 1H 未止跌，禁止逆势做多。",
+    "confidence": 42,
+    "regime": "空头背景下的弱区间震荡（三尺度均在中轨下方，量能衰减）",
+    "edge": "价格位于各周期中轨下方但未破下轨，反弹至中轨附近受阻为空头相对占优的进场点；追空缺乏量能与下轨支撑空间，非高胜率环境",
+    "no_trade_condition": "若反弹无法触及8395且首目标盈亏比低于1.5（当前价8361至8330仅31点、止损8412约51点，RR约0.6）则不开新仓，只观望；mapping_verified若变为false须人工复核；主力/次主力移仓期间流动性分散亦不交易；4小时K线非实时不可单独据此重仓",
     "long_case": {
-      "trigger": "价格回落至 8300-8312 区域出现 1H 止跌K线且量能回升",
-      "entry_zone": "8300-8312",
-      "stop": "8278",
+      "trigger": "1小时收盘站上8408并放量",
+      "entry_zone": "8410–8420",
+      "stop": "8388",
       "targets": [
-        "8400",
-        "8412"
+        "8455、8497"
       ],
-      "invalidation": "1H 收盘跌破 8288",
-      "risk_reward": "首目标约 1.3-1.5，视入场价而定；若低于 1.5 则按不交易条件执行"
+      "invalidation": "跌破8388回落至中轨下方",
+      "risk_reward": "1.5"
     },
     "short_case": {
-      "trigger": "反弹至 8400-8408 区域出现 1H 受阻阴线且量能未放大",
-      "entry_zone": "8400-8408",
-      "stop": "8432",
+      "trigger": "午盘反弹至8395–8408受阻或跌破8312放量",
+      "entry_zone": "8395–8408",
+      "stop": "8412",
       "targets": [
-        "8312",
-        "8288"
+        "8330、8288"
       ],
-      "invalidation": "1H 收盘站上 8412",
-      "risk_reward": "首目标约 1.4-1.6，视入场价而定；若低于 1.5 则按不交易条件执行"
+      "invalidation": "站上8412并放量突破",
+      "risk_reward": "1.8"
     },
     "event_risks": [
-      "CBOT 大豆/豆粕近期触及一个月/两个月高位（舆情 [1][10]），外盘走强可能通过进口成本与情绪传导至豆油，需关注国内早盘对隔夜外盘的补涨；USDA 供需调整（舆情 [2]）与南美天气/物流题材可能放大波动；当前夜盘量能极低，跳空与滑点风险上升。"
+      "美方评估对华加征45%关税消息（舆情[10]）属市场预期层面，若发酵影响大豆进口情绪",
+      "USDA调整农产品供需（舆情[5]）与大豆期货升至一个半月高点（舆情[9]）属外部利多情绪扰动",
+      "远月升水与移仓监控状态可能带来价差波动，主力Y2705与次主力Y2701价差+248"
     ],
     "data_limits": [
-      "1H/4H/日线为缓存更新时间 2026-12-06T18:06:41Z 的数据，非实时成交；realtime 为 live 但 tick 时间 23:00:00 与分析基准存在时滞；连续合约存在换月跳空，不可替代具体月份合约回测；模型样本外结果 status=rejected，不代表当前日内方案有效性。"
+      "1小时/2小时/4小时K线最新为2026-12-04 23:00缓存数据，非实时",
+      "日线截至2026-12-04收盘，模型rejected样本外无优势",
+      "舆情新闻发布时间为2026-12-02至12-06及12-07更新，多数非实时，部分涉及未来日期标签需以交易日归属理解",
+      "连续合约含换月跳空，不替代具体月份合约"
     ]
   },
   "news_impact": [
-    "[利多] CBOT 大豆触及一个月高位、豆粕触及两个月高位（来源：汇通财经，2026-11-30），外盘油籽走强理论上抬升进口大豆成本与豆油压榨成本预期，对国内豆油形成成本端支撑；但该报道指出现货市场未跟上，说明传导存在时滞，影响力度需国内盘面验证。",
-    "[利多] 日经中文网报道大豆期货涨至一个半月高点（2026-12-03），强化市场对油籽板块偏多的预期，可能带动豆油跟随反弹；但豆油自身基本面（库存、消费）未在舆情中提供，情绪传导可能快于实际供需改善。",
-    "[中性] 华创证券称 USDA 调整农产品供需后维持农林牧渔推荐（2026-12-04），属于机构观点而非数据事实，对豆油的直接影响有限，更多体现板块情绪；需等待具体 USDA 数据细节确认。",
-    "[中性] 中国大豆进口来源讨论（腾讯新闻 2026-12-03、Sohu 2026-12-02/12-05）聚焦俄罗斯与美洲供应结构，未提供新的进口量或关税数据，对豆油价格短期方向性影响有限；海运风险属长期题材，不构成日内驱动。",
-    "[中性] 巴西大豆虫害防治新技术有望降低用药成本（新浪财经 2026-12-03），若推广可能降低南美大豆生产成本，长期偏空成本端；但当前处于种植季，实际产量影响尚未兑现，对豆油短期为中性。",
-    "[中性] 印尼豆腐/天贝作坊购豆均价及稳价保供（Shangbao Indonesia 2026-12-06），反映国际大豆消费端价格稳定诉求，对全球豆价影响偏中性；与国内豆油盘面直接关联度低。",
-    "[中性] USDA 乳品市场新闻（IndexBox 2026-12-04）与豆油关联度低，更多为乳品现货与库存信息，不构成豆油交易驱动。"
+    "[中性] 腾讯新闻『中国买大豆，为什么俄罗斯不是主要供应方』与『中国宁愿向美国购买大量转基因大豆』（舆情[1][6]）为贸易结构讨论，未提供新增采购数字，对豆油直接影响有限，更多是进口来源预期的背景性话题。",
+    "[利多] 日经中文网『大豆期货涨至一个半月高点』（舆情[9]）显示外盘大豆价格走强，成本端支撑豆油；但该报道发布于UTC 2026-12-03，属已发生信息，且对国内Y2705的传导需盘面确认，当前实时价8361仍弱于中轨。",
+    "[利多] 华创证券引用USDA调整农产品供需并维持农林牧渔推荐（舆情[5]），属机构对供需偏紧的解读，可能提振豆类油脂中期情绪，但为券商观点而非官方数据，宜作为预期参考。",
+    "[中性偏多] 印尼国粮局要求进口商和经销商稳价保供、豆腐天贝作坊购豆均价12405盾（舆情[2]）及粮食部长强调自给（舆情[7]），反映东南亚大豆需求与政策扰动，间接影响国际大豆贸易流向，对国内豆油影响偏间接。",
+    "[中性] 巴西大豆虫害防治新技术有望降低用药成本（舆情[3]），若落实有助于南美增产，属远期供应端潜在利空因素，但当前为技术报道，尚未形成实际产量数据。",
+    "[利空/风险] 美贸易代表确认考虑对华征收45%关税（舆情[10]）为市场传闻与预期层面，若落地将扰动中美大豆贸易与进口情绪，短期增加波动与不确定性，方向取决于后续官方确认。",
+    "[中性] 腾讯新闻/Sohu关于海运中断、1亿吨大豆进口依赖（舆情[4]）属风险情景讨论，强化供应安全叙事，但无具体数据落地，对当日盘面影响有限。"
   ],
   "news_articles": [
-    {
-      "title": "CBOT农产品分析：大豆触及一个月高位、豆粕触及两个月高位，现货市场为何没有跟上？",
-      "source": "汇通财经",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8zazV5WW1qWU5CSERnZmhudXlNNjdXcUh6Z0tCb1Q5VURVdlljS2tseVlEdWw5cWszcXh3YzFSeFVXb1E1SUM0eGFuRHM5RFprc0s3ZVBURk41UQ?oc=5",
-      "detail": "报道指出 CBOT 大豆触及一个月高位、豆粕触及两个月高位，但现货市场未同步跟上。该文分析期货与现货背离的原因，暗示外盘上涨更多由预期与资金推动而非现货紧张。对国内豆油而言，外盘油籽走强提供成本端情绪支撑，但现货未跟涨意味着传导力度有限。",
-      "impact": "利多"
-    },
-    {
-      "title": "【券商聚焦】华创证券：USDA调整农产品供需维持农林牧渔推荐",
-      "source": "证券之星",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11cUYtRmJFSVJzRkd4TjZ0aDItY2hKZ2QxWExUV2tQanJMRld4eFRzWEhISUw3Q01PU2R0Z2RWTmRWZ0RyVWxYOU5wdm1YUG1pY1JKbk9Xc0lKdjZvU051VQ?oc=5",
-      "detail": "华创证券在 USDA 调整农产品供需后维持农林牧渔行业推荐评级。该观点属于机构策略判断，未提供豆油具体供需数据。对豆油的影响偏情绪面，需结合 USDA 具体数据与国内盘面验证。",
-      "impact": "中性"
-    },
     {
       "title": "中国买大豆，为什么俄罗斯不是主要供应方？",
       "source": "腾讯新闻",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE44UDNGazAtdnluSmxoSUxqUnVuM09QelM1cjl0czMxeVBydkJSVXFKeDhxQVNEX1ZIWHdILXAtNTduS0hSc1kzY1V3WTYwZktLekt5Q2NB?oc=5",
-      "detail": "文章讨论中国大豆进口来源结构，解释俄罗斯并非主要供应方的原因，涉及物流、品质与贸易结构。该内容未提供新的进口量或政策数据，对豆油短期定价影响有限，更多为长期供应链背景。",
-      "impact": "中性"
-    },
-    {
-      "title": "【环球财经】巴西大豆虫害防治新技术有望降低用药成本",
-      "source": "新浪财经",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNS2pJRUk3ZERBcEtxbXBJVW5NMk56UEFqX0I0Z2ZVVE4wNkdDUVJMaE5qNG1adlA2bG45OTZZTDZzQnNweE9oWWhiNy0zelRMbEJHWVYybFVkd2lib1pHZTVkRkNxcnd2eTZ1Zld2ajM0MHR4YTVJVXpqZkx4b2NJdTRUX095cE91NGVwRkU2RQ?oc=5",
-      "detail": "巴西研发大豆虫害防治新技术，有望降低农药使用成本。若技术推广，可能降低南美大豆生产成本，长期对豆价形成成本端压力。但当前处于种植季，实际产量影响尚未兑现，对豆油短期影响中性。",
+      "detail": "讨论中国大豆进口来源结构，解释俄罗斯并非主要供应方的原因。文章聚焦贸易流向与供应稳定性，未披露新增采购量或价格数据。对豆油影响偏背景性，属进口来源预期讨论。",
       "impact": "中性"
     },
     {
       "title": "印尼19省豆腐、天贝作坊购豆均价每公斤12405盾 国粮局要求进口商和经销商稳价保供",
       "source": "Shangbao Indonesia",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1CaVc3VXdjbUxCV3ZIazl4REV2QkZfc1doTmwwMnAtRjZPT0pKb3BDTEozTmdINFBNZHp5MEZWdjZOZmI3S1pTeGlaV2V6a2ZQeVBDLXNZMnBFM3ZTSGFrOV9pYWN1aDljOFBkOHV5c2xNVkY0dlhZ?oc=5",
-      "detail": "印尼 19 省豆腐与天贝作坊购豆均价为每公斤 12405 盾，国粮局要求进口商和经销商稳价保供。该信息反映印尼国内大豆消费端价格稳定诉求，对全球豆价影响偏中性，与国内豆油盘面直接关联度低。",
+      "detail": "印尼19省豆腐与天贝作坊购豆均价为每公斤12405盾，国粮局要求进口商和经销商稳价保供。反映东南亚大豆需求与价格管理，对国际大豆流向有间接影响。对国内豆油影响偏间接。",
       "impact": "中性"
+    },
+    {
+      "title": "【环球财经】巴西大豆虫害防治新技术有望降低用药成本",
+      "source": "新浪财经",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNS2pJRUk3ZERBcEtxbXBJVW5NMk56UEFqX0I0Z2ZVVE4wNkdDUVJMaE5qNG1adlA2bG45OTZZTDZzQnNweE9oWWhiNy0zelRMbEJHWVYybFVkd2lib1pHZTVkRkNxcnd2eTZ1Zld2ajM0MHR4YTVJVXpqZkx4b2NJdTRUX095cE91NGVwRkU2RQ?oc=5",
+      "detail": "报道巴西大豆虫害防治新技术有望降低用药成本，指向南美种植端效率提升。若转化为增产，将对远期大豆与豆油形成供应端压力。当前仍为技术层面报道，尚无实际产量数据。",
+      "impact": "利空"
     },
     {
       "title": "中国最怕的不是没粮！是海运一断，1亿吨大豆进不来，肉蛋奶先慌",
       "source": "Sohu",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1IanlGcHhIN2Y3YlVzaXlHSUZFamNwaHFiSkw1NlhtTG1vQ1pHUzhJQ2EtcTE1eWFMMjBpRm83VFhuM05GN0xVT3NJdlk0blpDckNv?oc=5",
-      "detail": "文章强调中国大豆进口对海运的高度依赖，提出海运中断可能导致约 1 亿吨大豆进口受阻的风险。该题材属于长期供应链风险，短期无具体事件触发，对豆油价格影响偏情绪与预期层面。",
+      "detail": "文章讨论中国对进口大豆的高度依赖，强调海运中断情景下约1亿吨大豆进口与肉蛋奶供应的脆弱性。属风险叙事，强化供应安全关注。未提供新增数据，对当日盘面影响有限。",
       "impact": "中性"
+    },
+    {
+      "title": "【券商聚焦】华创证券：USDA调整农产品供需维持农林牧渔推荐",
+      "source": "证券之星",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11cUYtRmJFSVJzRkd4TjZ0aDItY2hKZ2QxWExUV2tQanJMRld4eFRzWEhISUw3Q01PU2R0Z2RWTmRWZ0RyVWxYOU5wdm1YUG1pY1JKbk9Xc0lKdjZvU051VQ?oc=5",
+      "detail": "华创证券引用USDA调整农产品供需数据，并维持农林牧渔板块推荐。体现机构对农产品供需的偏紧解读。属券商观点，对豆油构成情绪面支撑但需盘面验证。",
+      "impact": "利多"
     },
     {
       "title": "中国宁愿向美国购买大量转基因大豆都不从俄罗斯购买为何这样？",
       "source": "腾讯新闻",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0ybjhTeTJyM1ZEQ2E4cWpMYXl0eDF2R2JJMmVlUGZDemF6NkhGSEJJTGhXT1lCWXluTU9HeHRKMWpGMkZobEpYd05XQXBXbEZRTjFBNlJR?oc=5",
-      "detail": "文章讨论中国为何倾向采购美国转基因大豆而非俄罗斯大豆，涉及品质、运输与贸易协议等因素。该内容未提供新的进口数据或政策变化，对豆油短期定价影响中性。",
+      "detail": "讨论中国从美国采购转基因大豆而非俄罗斯的贸易结构原因。聚焦进口来源与品质适配，未披露具体采购规模。对豆油影响为背景性话题。",
+      "impact": "中性"
+    },
+    {
+      "title": "粮食部长：印尼须实现粮食自给 结束对进口依赖",
+      "source": "Medcom.id",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5xajBSWmpRX3kyaGxzMmZLUkF5cG5HdXRWU3VGb3l1ZE81TDM4WUtTNXRYRTZkb2QydDQxNm1qVDRIREhzb2tvMWtEbWJ6dVBVVC04YTJ0TFdvWVZZTllWeE0tTGhGUQ?oc=5",
+      "detail": "印尼粮食部长表示须实现粮食自给、结束进口依赖，涉及政策取向。若东南亚进口需求结构变化，将影响国际大豆贸易流向。对国内豆油为间接变量。",
       "impact": "中性"
     },
     {
       "title": "大豆期货涨至一个半月高点",
       "source": "日经中文网",
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9DZktKaWpyeDNqdjV4REpOSjRpZkdWNURHaVJVX2hlZHlDX0hRcHdOYzRKRXZqdGN1ZnphMXpVYlE0ZzRuMmlFY01VN1VfanltMFFYRWdWUTdVVl9BNTJobHVZTkNSUWl3S0VNbWNvX0VoWTYyTUtveTFuaDBUUQ?oc=5",
-      "detail": "日经中文网报道大豆期货涨至一个半月高点，反映外盘油籽板块近期偏强。该信息对国内豆油形成情绪与成本端利多，但需警惕现货未同步跟涨导致的期现背离。",
+      "detail": "报道大豆期货上涨至一个半月高点，反映外盘大豆价格走强。成本端上行对豆油构成潜在支撑。该报道发布于UTC 2026-12-03，属已发生信息，需观察对国内盘面的传导。",
       "impact": "利多"
+    },
+    {
+      "title": "美贸易代表确认：考虑对华征收45%关税",
+      "source": "Sohu",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQVzBwZ3BJeERBb1hOd3FPZTJVZXhKZ2RfVzdpQnpPMTJPaTlJbWY4T3F3Mlk3WEZ5UE1WSTN3UlFZckJ4aUJnOVBuUEtoOEk1TlM0dVh1dG5NRnF4STk2dlVadmNZZXB0eXNkS0JMMFEyQWxEcy1nRkVGTnhsTFdtWDdZY19sRFhmLUtadg?oc=5",
+      "detail": "据俄罗斯卫星通讯社12月3日报道，美贸易代表确认考虑对华征收45%关税，多数商品关税或抬至45%。属评估中的方案与市场预期，非最终落地政策。若推进将扰动中美大豆贸易与进口情绪，增加豆油波动。",
+      "impact": "利空"
     }
   ],
   "watch_levels": {
-    "support": 8301.89,
-    "resistance": 8408.5
+    "support": 8312.0,
+    "resistance": 8408.0
   },
   "normalization_warnings": [],
-  "risk_note": "本分析基于用户提供的实时与缓存数据，不构成投资建议。Y0 为连续合约分析口径，不可直接下单，实际交易须在交易软件中核对 Y2705 等具体月份合约的流动性、价差与换月状态（roll_state=watch，次主力持仓比 0.5107，尚未确认完成移仓）。实时盘口 ticktime 23:00:00 与本次分析基准存在时滞，1H/4H/日线为缓存数据，夜盘量能极低，存在跳空与滑点风险。日线基准模型样本外 status=rejected，历史结果不代表未来收益。",
+  "risk_note": "本分析基于用户提供的2026-12-07 10:27:38基准，realtime.price=8361、ticktime=10:15:00为本次live盘口，1小时/2小时/4小时K线为2026-12-04 23:00缓存数据、存在延迟，日线截至12-04收盘；Y0为连续合约分析口径，映射主力Y2705但须在下单软件二次确认月份、价差与流动性；model_validation状态rejected，样本外无优势，所有价位、盈亏比仅为技术测算，不构成投资建议，不承诺胜率或收益。",
   "source": "DeepSeek API",
   "model": "deepseek-v4-flash",
   "thinking_mode": "disabled",
   "reasoning_effort": null,
   "deepseek_mode": "no-thinking",
   "status": "ok",
-  "generated_at_utc": "2026-12-06T23:54:49+00:00",
+  "generated_at_utc": "2026-12-07T02:28:02+00:00",
   "latest_date": "2026-12-04",
-  "realtime_price": 8356.0,
-  "realtime_note": "实时行情截至 2026-12-07 23:00:00，当前价 8356，涨跌 -0.19%",
+  "realtime_price": 8361.0,
+  "realtime_note": "实时行情截至 2026-12-07 10:15:00，当前价 8361，涨跌 -0.13%",
   "realtime_input": {
     "status": "live",
-    "fetched_at_utc": "2026-12-06T23:54:29+00:00",
+    "fetched_at_utc": "2026-12-07T02:27:38+00:00",
     "market_trading_day": "2026-12-07",
-    "market_tick_time": "23:00:00",
+    "market_tick_time": "10:15:00",
     "source": "Sina Market Center live request",
     "cached_quote_used": false
   },
-  "news_summary": "[1] CBOT农产品分析：大豆触及一个月高位、豆粕触及两个月高位，现货市场为何没有跟上？_外汇动态报道 - 汇通财经\n来源: 汇通财经\n发布时间UTC: 2026-11-30T01:03:36+00:00\nURL: https://news.google.com/rss/articles/CBMiWkFVX3lxTE8zazV5WW1qWU5CSERnZmhudXlNNjdXcUh6Z0tCb1Q5VURVdlljS2tseVlEdWw5cWszcXh3YzFSeFVXb1E1SUM0eGFuRHM5RFprc0s3ZVBURk41UQ?oc=5\n摘要: CBOT农产品分析：大豆触及一个月高位、豆粕触及两个月高位，现货市场为何没有跟上？_外汇动态报道 汇通财经\n\n[2] 【券商聚焦】华创证券：USDA调整农产品供需维持农林牧渔推荐_滚动新闻_财经 - 证券之星\n来源: 证券之星\n发布时间UTC: 2026-12-04T07:30:49+00:00\nURL: https://news.google.com/rss/articles/CBMiYEFVX3lxTE11cUYtRmJFSVJzRkd4TjZ0aDItY2hKZ2QxWExUV2tQanJMRld4eFRzWEhISUw3Q01PU2R0Z2RWTmRWZ0RyVWxYOU5wdm1YUG1pY1JKbk9Xc0lKdjZvU051VQ?oc=5\n摘要: 【券商聚焦】华创证券：USDA调整农产品供需维持农林牧渔推荐_滚动新闻_财经 证券之星\n\n[3] USDA乳品市场新闻：CME现货、联邦订单价格、产量与冷库库存 - 新闻和统计 - IndexBox\n来源: IndexBox\n发布时间UTC: 2026-12-04T20:30:31+00:00\nURL: https://news.google.com/rss/articles/CBMipAFBVV95cUxObHRPSGEyNzNmaXJHbHpTTk8zcHdrU0hXZVlUb3ItNS1wMjJIZjhDN3pWcm1DMGlHRGVZN1hWUXN5VkJBZERGamthOEI0TkliM0RzeFZRT1NkbU9xcUxqT1FkRzNlTnFmQndfRjBiZkI0WTJ2Wk5XcmVISTdUcnJYZ01FUHpfcm1veUpLeGhsUEVkRmNVaG9fdkhnZHdOVEhzOVY3bg?oc=5\n摘要: USDA乳品市场新闻：CME现货、联邦订单价格、产量与冷库库存 - 新闻和统计 IndexBox\n\n[4] 中国买大豆，为什么俄罗斯不是主要供应方？ - 腾讯新闻\n来源: 腾讯新闻\n发布时间UTC: 2026-12-03T15:10:10+00:00\nURL: https://news.google.com/rss/articles/CBMiVkFVX3lxTE44UDNGazAtdnluSmxoSUxqUnVuM09QelM1cjl0czMxeVBydkJSVXFKeDhxQVNEX1ZIWHdILXAtNTduS0hSc1kzY1V3WTYwZktLekt5Q2NB?oc=5\n摘要: 中国买大豆，为什么俄罗斯不是主要供应方？ 腾讯新闻\n\n[5] 印尼19省豆腐、天贝作坊购豆均价每公斤12405盾 国粮局要求进口商和经销商稳价保供 - Shangbao Indonesia\n来源: Shangbao Indonesia\n发布时间UTC: 2026-12-06T11:34:00+00:00\nURL: https://news.google.com/rss/articles/CBMid0FVX3lxTE1CaVc3VXdjbUxCV3ZIazl4REV2QkZfc1doTmwwMnAtRjZPT0pKb3BDTEozTmdINFBNZHp5MEZWdjZOZmI3S1pTeGlaV2V6a2ZQeVBDLXNZMnBFM3ZTSGFrOV9pYWN1aDljOFBkOHV5c2xNVkY0dlhZ?oc=5\n摘要: 印尼19省豆腐、天贝作坊购豆均价每公斤12405盾 国粮局要求进口商和经销商稳价保供 Shangbao Indonesia\n\n[6] 【环球财经】巴西大豆虫害防治新技术有望降低用药成本 - 新浪财经\n来源: 新浪财经\n发布时间UTC: 2026-12-03T06:29:35+00:00\nURL: https://news.google.com/rss/articles/CBMijwFBVV95cUxNS2pJRUk3ZERBcEtxbXBJVW5NMk56UEFqX0I0Z2ZVVE4wNkdDUVJMaE5qNG1adlA2bG45OTZZTDZzQnNweE9oWWhiNy0zelRMbEJHWVYybFVkd2lib1pHZTVkRkNxcnd2eTZ1Zld2ajM0MHR4YTVJVXpqZkx4b2NJdTRUX095cE91NGVwRkU2RQ?oc=5\n摘要: 【环球财经】巴西大豆虫害防治新技术有望降低用药成本 新浪财经\n\n[7] 中国最怕的不是没粮！是海运一断，1亿吨大豆进不来，肉蛋奶先慌 - Sohu\n来源: Sohu\n发布时间UTC: 2026-12-02T04:51:00+00:00\nURL: https://news.google.com/rss/articles/CBMiU0FVX3lxTE1IanlGcHhIN2Y3YlVzaXlHSUZFamNwaHFiSkw1NlhtTG1vQ1pHUzhJQ2EtcTE1eWFMMjBpRm83VFhuM05GN0xVT3NJdlk0blpDckNv?oc=5\n摘要: 中国最怕的不是没粮！是海运一断，1亿吨大豆进不来，肉蛋奶先慌 Sohu\n\n[8] 中国宁愿向美国购买大量转基因大豆都不从俄罗斯购买为何这样？ - 腾讯新闻\n来源: 腾讯新闻\n发布时间UTC: 2026-12-05T06:14:59+00:00\nURL: https://news.google.com/rss/articles/CBMiVkFVX3lxTE0ybjhTeTJyM1ZEQ2E4cWpMYXl0eDF2R2JJMmVlUGZDemF6NkhGSEJJTGhXT1lCWXluTU9HeHRKMWpGMkZobEpYd05XQXBXbEZRTjFBNlJR?oc=5\n摘要: 中国宁愿向美国购买大量转基因大豆都不从俄罗斯购买为何这样？ 腾讯新闻\n\n[9] 中国宁愿向美国购买大量转基因大豆 都不从俄罗斯购买 为何这样？ - Sohu\n来源: Sohu\n发布时间UTC: 2026-12-05T12:10:32+00:00\nURL: https://news.google.com/rss/articles/CBMijAFBVV95cUxOSDZ0VkR6V25odlh6bTV5ZFV3Z19BTjEwODNGZmRjb1JhQ3NyaWVXbW1PVV91S3RRYU16VFZkOUxQWFpsclEyZnlvUUJMYktCcFFRcXVSbWRfYVN2dUVNOHFwQTd1LWQySmpOOXRab2dJeUZoX1BZclhkMkZzVi1BTkdNdnctQlRuWFBtVw?oc=5\n摘要: 中国宁愿向美国购买大量转基因大豆 都不从俄罗斯购买 为何这样？ Sohu\n\n[10] 大豆期货涨至一个半月高点 - 日经中文网\n来源: 日经中文网\n发布时间UTC: 2026-12-03T03:24:29+00:00\nURL: https://news.google.com/rss/articles/CBMifkFVX3lxTE9DZktKaWpyeDNqdjV4REpOSjRpZkdWNURHaVJVX2hlZHlDX0hRcHdOYzRKRXZqdGN1ZnphMXpVYlE0ZzRuMmlFY01VN1VfanltMFFYRWdWUTdVVl9BNTJobHVZTkNSUWl3S0VNbWNvX0VoWTYyTUtveTFuaDBUUQ?oc=5\n摘要: 大豆期货涨至一个半月高点 日经中文网",
+  "news_summary": "[1] 中国买大豆，为什么俄罗斯不是主要供应方？ - 腾讯新闻\n来源: 腾讯新闻\n发布时间UTC: 2026-12-03T15:10:10+00:00\nURL: https://news.google.com/rss/articles/CBMiVkFVX3lxTE44UDNGazAtdnluSmxoSUxqUnVuM09QelM1cjl0czMxeVBydkJSVXFKeDhxQVNEX1ZIWHdILXAtNTduS0hSc1kzY1V3WTYwZktLekt5Q2NB?oc=5\n摘要: 中国买大豆，为什么俄罗斯不是主要供应方？ 腾讯新闻\n\n[2] 印尼19省豆腐、天贝作坊购豆均价每公斤12405盾 国粮局要求进口商和经销商稳价保供 - Shangbao Indonesia\n来源: Shangbao Indonesia\n发布时间UTC: 2026-12-06T11:34:00+00:00\nURL: https://news.google.com/rss/articles/CBMid0FVX3lxTE1CaVc3VXdjbUxCV3ZIazl4REV2QkZfc1doTmwwMnAtRjZPT0pKb3BDTEozTmdINFBNZHp5MEZWdjZOZmI3S1pTeGlaV2V6a2ZQeVBDLXNZMnBFM3ZTSGFrOV9pYWN1aDljOFBkOHV5c2xNVkY0dlhZ?oc=5\n摘要: 印尼19省豆腐、天贝作坊购豆均价每公斤12405盾 国粮局要求进口商和经销商稳价保供 Shangbao Indonesia\n\n[3] 【环球财经】巴西大豆虫害防治新技术有望降低用药成本 - 新浪财经\n来源: 新浪财经\n发布时间UTC: 2026-12-03T06:29:35+00:00\nURL: https://news.google.com/rss/articles/CBMijwFBVV95cUxNS2pJRUk3ZERBcEtxbXBJVW5NMk56UEFqX0I0Z2ZVVE4wNkdDUVJMaE5qNG1adlA2bG45OTZZTDZzQnNweE9oWWhiNy0zelRMbEJHWVYybFVkd2lib1pHZTVkRkNxcnd2eTZ1Zld2ajM0MHR4YTVJVXpqZkx4b2NJdTRUX095cE91NGVwRkU2RQ?oc=5\n摘要: 【环球财经】巴西大豆虫害防治新技术有望降低用药成本 新浪财经\n\n[4] 中国最怕的不是没粮！是海运一断，1亿吨大豆进不来，肉蛋奶先慌 - Sohu\n来源: Sohu\n发布时间UTC: 2026-12-02T04:51:00+00:00\nURL: https://news.google.com/rss/articles/CBMiU0FVX3lxTE1IanlGcHhIN2Y3YlVzaXlHSUZFamNwaHFiSkw1NlhtTG1vQ1pHUzhJQ2EtcTE1eWFMMjBpRm83VFhuM05GN0xVT3NJdlk0blpDckNv?oc=5\n摘要: 中国最怕的不是没粮！是海运一断，1亿吨大豆进不来，肉蛋奶先慌 Sohu\n\n[5] 【券商聚焦】华创证券：USDA调整农产品供需维持农林牧渔推荐_滚动新闻_财经 - 证券之星\n来源: 证券之星\n发布时间UTC: 2026-12-04T07:30:49+00:00\nURL: https://news.google.com/rss/articles/CBMiYEFVX3lxTE11cUYtRmJFSVJzRkd4TjZ0aDItY2hKZ2QxWExUV2tQanJMRld4eFRzWEhISUw3Q01PU2R0Z2RWTmRWZ0RyVWxYOU5wdm1YUG1pY1JKbk9Xc0lKdjZvU051VQ?oc=5\n摘要: 【券商聚焦】华创证券：USDA调整农产品供需维持农林牧渔推荐_滚动新闻_财经 证券之星\n\n[6] 中国宁愿向美国购买大量转基因大豆都不从俄罗斯购买为何这样？ - 腾讯新闻\n来源: 腾讯新闻\n发布时间UTC: 2026-12-05T06:14:59+00:00\nURL: https://news.google.com/rss/articles/CBMiVkFVX3lxTE0ybjhTeTJyM1ZEQ2E4cWpMYXl0eDF2R2JJMmVlUGZDemF6NkhGSEJJTGhXT1lCWXluTU9HeHRKMWpGMkZobEpYd05XQXBXbEZRTjFBNlJR?oc=5\n摘要: 中国宁愿向美国购买大量转基因大豆都不从俄罗斯购买为何这样？ 腾讯新闻\n\n[7] 粮食部长：印尼须实现粮食自给 结束对进口依赖 - Medcom.id\n来源: Medcom.id\n发布时间UTC: 2026-12-04T07:51:52+00:00\nURL: https://news.google.com/rss/articles/CBMiZkFVX3lxTE5xajBSWmpRX3kyaGxzMmZLUkF5cG5HdXRWU3VGb3l1ZE81TDM4WUtTNXRYRTZkb2QydDQxNm1qVDRIREhzb2tvMWtEbWJ6dVBVVC04YTJ0TFdvWVZZTllWeE0tTGhGUQ?oc=5\n摘要: 粮食部长：印尼须实现粮食自给 结束对进口依赖 Medcom.id\n\n[8] USDA乳品市场新闻：CME现货、联邦订单价格、产量与冷库库存 - 新闻和统计 - IndexBox\n来源: IndexBox\n发布时间UTC: 2026-12-04T20:30:31+00:00\nURL: https://news.google.com/rss/articles/CBMipAFBVV95cUxObHRPSGEyNzNmaXJHbHpTTk8zcHdrU0hXZVlUb3ItNS1wMjJIZjhDN3pWcm1DMGlHRGVZN1hWUXN5VkJBZERGamthOEI0TkliM0RzeFZRT1NkbU9xcUxqT1FkRzNlTnFmQndfRjBiZkI0WTJ2Wk5XcmVISTdUcnJYZ01FUHpfcm1veUpLeGhsUEVkRmNVaG9fdkhnZHdOVEhzOVY3bg?oc=5\n摘要: USDA乳品市场新闻：CME现货、联邦订单价格、产量与冷库库存 - 新闻和统计 IndexBox\n\n[9] 大豆期货涨至一个半月高点 - 日经中文网\n来源: 日经中文网\n发布时间UTC: 2026-12-03T03:24:29+00:00\nURL: https://news.google.com/rss/articles/CBMifkFVX3lxTE9DZktKaWpyeDNqdjV4REpOSjRpZkdWNURHaVJVX2hlZHlDX0hRcHdOYzRKRXZqdGN1ZnphMXpVYlE0ZzRuMmlFY01VN1VfanltMFFYRWdWUTdVVl9BNTJobHVZTkNSUWl3S0VNbWNvX0VoWTYyTUtveTFuaDBUUQ?oc=5\n摘要: 大豆期货涨至一个半月高点 日经中文网\n\n[10] 美贸易代表确认：考虑对华征收45%关税！根据俄罗斯卫星通讯社12月3日报道，美方正在评估对华商品加税的方案，多数商品关税抬至45% - Sohu\n来源: Sohu\n发布时间UTC: 2026-12-04T03:16:23+00:00\nURL: https://news.google.com/rss/articles/CBMijAFBVV95cUxQVzBwZ3BJeERBb1hOd3FPZTJVZXhKZ2RfVzdpQnpPMTJPaTlJbWY4T3F3Mlk3WEZ5UE1WSTN3UlFZckJ4aUJnOVBuUEtoOEk1TlM0dVh1dG5NRnF4STk2dlVadmNZZXB0eXNkS0JMMFEyQWxEcy1nRkVGTnhsTFdtWDdZY19sRFhmLUtadg?oc=5\n摘要: 美贸易代表确认：考虑对华征收45%关税！根据俄罗斯卫星通讯社12月3日报道，美方正在评估对华商品加税的方案，多数商品关税抬至45% Sohu",
   "symbol": "Y0",
   "instrument_name": "豆油",
-  "api_latency_seconds": 19.3,
+  "api_latency_seconds": 23.6,
   "token_usage": {
-    "prompt_tokens": 15462,
-    "completion_tokens": 4585,
-    "total_tokens": 20047,
+    "prompt_tokens": 15490,
+    "completion_tokens": 4329,
+    "total_tokens": 19819,
     "prompt_tokens_details": {
-      "cached_tokens": 1280
+      "cached_tokens": 384
     },
-    "prompt_cache_hit_tokens": 1280,
-    "prompt_cache_miss_tokens": 14182
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 15106
   },
   "integrity": {
     "version": "deterministic-integrity-v2",
-    "checked_at_utc": "2026-12-06T23:54:49+00:00",
+    "checked_at_utc": "2026-12-07T02:28:02+00:00",
     "score": 85,
     "status": "caution",
     "label": "仅供参考",
     "execution_allowed": false,
-    "evidence_confidence": 40,
+    "evidence_confidence": 42,
     "issues": [
       {
         "code": "low_evidence_confidence",
         "severity": "medium",
-        "message": "AI 自评证据强度仅 40/100。"
+        "message": "AI 自评证据强度仅 42/100。"
       }
     ],
     "facts": {
-      "realtime_price": 8356.0,
+      "realtime_price": 8361.0,
       "realtime_fetch_status": "live",
-      "realtime_fetched_at_utc": "2026-12-06T23:54:29+00:00",
-      "realtime_market_tick_time": "23:00:00",
+      "realtime_fetched_at_utc": "2026-12-07T02:27:38+00:00",
+      "realtime_market_tick_time": "10:15:00",
       "daily_rsi14": 35.75,
       "one_hour_boll_position": "中轨下方",
       "four_hour_boll_position": "中轨下方",
@@ -188,16 +198,16 @@
   "analysis_pipeline": "live-quote-plus-cached-bars-v2",
   "input_freshness": {
     "realtime_fetch_status": "live",
-    "realtime_fetched_at_utc": "2026-12-06T23:54:29+00:00",
+    "realtime_fetched_at_utc": "2026-12-07T02:27:38+00:00",
     "realtime_market_trading_day": "2026-12-07",
-    "realtime_market_tick_time": "23:00:00",
+    "realtime_market_tick_time": "10:15:00",
     "realtime_source": "Sina Market Center live request",
     "realtime_fetch_error": null,
     "cached_realtime_available_but_not_used": true,
-    "daily_updated_at_utc": "2026-12-06T18:06:41+00:00",
+    "daily_updated_at_utc": "2026-12-07T00:05:45+00:00",
     "daily_fetch_status": "live",
-    "intraday_updated_at_utc": "2026-12-06T18:06:41+00:00",
-    "news_updated_at_utc": "2026-12-06T18:06:38+00:00",
-    "contract_bridge_updated_at_utc": "2026-12-06T18:06:38+00:00"
+    "intraday_updated_at_utc": "2026-12-07T00:05:45+00:00",
+    "news_updated_at_utc": "2026-12-07T00:05:42+00:00",
+    "contract_bridge_updated_at_utc": "2026-12-07T00:05:43+00:00"
   }
 }

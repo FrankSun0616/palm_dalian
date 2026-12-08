@@ -1,204 +1,71 @@
 {
-  "summary": "本次分析基准为北京时间2026-12-08 06:28:36，实时行情抓取状态为live，最新可用盘口为P0连续合约 ticktime 23:00:00、价格8778.0、涨跌幅-1.57%。P0映射主力为P2705（mapping_verified=true），但连续合约不是可直接下单的具体月份合约，下单前须在交易软件二次确认。1小时与4小时均线及布林结构偏弱，日线背景虽自低位反弹但受制于MA60，模型验证显示日线基准策略样本外无优势（status=rejected），因此不将历史胜率作为未来概率。下一个交易时段为早盘09:00-11:30，预计以低位震荡或修复为主，方向性证据不足，优先观望，等待企稳信号。",
-  "bias": "震荡",
+  "source": "fallback-rule-analysis",
+  "model": "deepseek-v4-flash",
+  "thinking_mode": "enabled",
+  "reasoning_effort": null,
+  "status": "fallback",
+  "error": "JSONDecodeError: Extra data: line 1 column 8356 (char 8355)",
+  "generated_at_utc": "2026-12-08T01:45:34+00:00",
+  "latest_date": "2026-12-07",
+  "summary": "DeepSeek 未生成分析，当前显示规则分析摘要。",
+  "bias": "等待AI",
   "analysis": [
-    "实时价与盘口：以本次实时输入为准，realtime.price=8778.0、盘口ticktime=23:00:00、涨跌幅-1.57%，该价格是止损、目标位及布林位置判断的当前基准；日线close 8907.0和小时线close均不能替代此实时价。",
-    "1小时布林：1小时布林上轨9091.7、中轨8935.9、下轨8780.1，当前价8778.0已跌破下轨，带宽3.49%较前期收窄，显示短线弱势且波动收敛；1小时RSI14为40.32，未进入超卖区，但价格沿下轨运行需警惕超跌反抽。",
-    "4小时布林：4小时布林上轨9269.34、中轨8715.45、下轨8161.56，当前价8778.0位于中轨上方，带宽12.71%较宽，价格自中轨上方回落但仍未跌破中轨，4小时RSI14为50.41，多空暂时均衡，EMA20（8786.05）构成短线争夺位。",
-    "日线布林与均线：日线MA10=8693.4、MA20=8695.45、MA60=9301.57，当前价8778.0高于MA10/MA20但低于MA60，日线RSI14=51.5处于中性区间，未超买也未超卖；日线布林通道未直接给出，但以均线推演，价格在中轨附近震荡，上方压力在MA60及前高9120附近。",
-    "趋势与量能：日线自11月24日低点8070以来形成反弹结构，但12月2日冲高9120后回落，近两日成交缩量（volume_ratio_20d=0.97），反弹动能减弱；1小时ADX14=22.18趋势强度较弱，4小时ADX14=46.65趋势较强但方向偏下，短周期与中周期趋势信号不一致，增加震荡概率。",
-    "支撑与压力：下方短线支撑参考4小时布林中轨8715.45及日线MA10/MA20区域8695附近，强支撑在日线前低8070-8160区域；上方压力参考1小时布林中轨8935.9、日线前高9120及MA60（9301.57）。当前价8778处于支撑上方、压力下方，属于区间偏下沿。",
-    "合约结构与流动性：P0连续合约映射主力P2705（mapping_verified=true），次主力P2701价差-444.0（远月贴水结构），主力持仓占比56.48%，次主力持仓比37.67%，换月状态stable。连续合约仅用于分析，实际下单需核对具体月份合约的买卖盘和流动性。",
-    "数据时效与模型限制：实时行情live，但1小时/4小时K线更新时间为2026-12-07T21:01:56 UTC（北京时间05:01），较分析时刻延迟约1.5小时，最新tick已纳入实时价；新闻更新时间为2026-12-07T21:01:54 UTC，同样存在延迟。model_validation状态为rejected（样本外无优势），历史结果不构成当前日内策略的概率依据。"
+    "实时价 8763（实时行情截至 2026-12-08 09:44:57，当前价 8763，涨跌 -1.74%），最新日线收盘 8907，日涨跌 +0.37%。",
+    "MA10/MA20/MA60 分别为 8693/8695/9302。",
+    "20日区间支撑压力为 8070-9120。"
   ],
   "intraday_strategy": {
-    "bias": "震荡偏空，但等待企稳信号，不追空",
-    "entry": "若早盘09:00-11:30价格反抽至8820-8840区域（1小时EMA20及实时开盘价附近）承压，可轻仓试空；若价格站稳8780上方并突破8840，则短线转多。基准入场参考实时价8778，但不直接在此追空。",
-    "stop": "空单止损参考8880（1小时布林中轨下方及日内高点上方）；多单止损参考8740（4小时中轨下方）。",
-    "take_profit": "空单目标一8695（日线MA10/MA20），目标二8650；多单目标一8840，目标二8900。",
-    "invalidation": "若价格有效突破8880并站稳，空单逻辑失效；若价格跌破8715（4小时中轨）且不能快速收回，多单逻辑失效。",
-    "notes": "适用早盘09:00-11:30，重点关注开盘后30分钟量能及4小时中轨8715的得失；午盘13:30-15:00延续同一框架，若早盘已走出方向则午盘不追单。夜盘21:00-23:00流动性较好，但需结合外盘原油及马棕走势。连续合约非具体合约，下单前在交易软件核对P2705的盘口与价差。模型验证显示日线策略无历史优势，日内策略仅基于当前技术结构，不保证盈利。"
+    "bias": "等待AI",
+    "entry": "等待手动触发 DeepSeek 后生成1小时/2小时策略",
+    "stop": "未给出",
+    "take_profit": "未给出",
+    "invalidation": "未给出",
+    "notes": "当前为规则备用分析"
   },
   "decision_frame": {
-    "confidence": 45,
-    "regime": "震荡偏空，日线反弹受阻，1小时与4小时方向不一致",
-    "edge": "当前价8778处于1小时下轨附近且4小时中轨上方，短线存在超跌反抽可能，但上方均线压力密集，盈亏比不足以支持高置信度方向单。",
-    "no_trade_condition": "若早盘开盘后价格在8770-8820区间窄幅震荡且量能萎缩，或首目标盈亏比低于1.5（例如空单入场8820、止损8880、目标8695，盈亏比约2.08；多单入场8780、止损8740、目标8840，盈亏比约1.5），应观望不交易。同时，若无法在交易软件确认P2705具体合约盘口，或contract_bridge的mapping_verified失效，则禁止交易。",
-    "long_case": {
-      "trigger": "价格在8715-8740区域企稳并出现1小时阳线覆盖前阴，或站稳8820并放量突破8840。",
-      "entry_zone": "8740-8780",
-      "stop": "8700",
-      "targets": [
-        "8840",
-        "8900"
-      ],
-      "invalidation": "跌破8700且1小时收盘低于该位。",
-      "risk_reward": "1.6"
-    },
-    "short_case": {
-      "trigger": "价格反抽至8820-8840区域承压，1小时出现阴线或长上影，且量能未放大。",
-      "entry_zone": "8820-8840",
-      "stop": "8880",
-      "targets": [
-        "8695",
-        "8650"
-      ],
-      "invalidation": "有效突破8880并站稳。",
-      "risk_reward": "2.1"
-    },
-    "event_risks": [
-      "MPOB 11月月报前瞻显示马棕库存八连增预期，若报告实际库存高于预期，棕榈油承压；若低于预期则短线反弹。该报告具体公布时间未在数据中给出，需关注后续发布。",
-      "原油价格波动（布伦特近期反弹至95美元上方）通过生物柴油需求传导至棕榈油，但当前舆情显示供应过剩抵消地缘风险，方向不确定。",
-      "印尼外汇政策及出口政策变动可能影响棕榈油出口成本与需求预期。",
-      "连续合约换月期间价差波动可能放大，P2705与P2701价差-444，远月贴水结构下近月合约波动可能更大。"
-    ],
+    "confidence": 0,
+    "regime": "数据不足",
+    "edge": "等待 DeepSeek",
+    "no_trade_condition": "AI 未生成时不把规则摘要当作独立交易依据",
+    "long_case": {},
+    "short_case": {},
+    "event_risks": [],
     "data_limits": [
-      "1小时/4小时K线更新时间为2026-12-07T21:01:56 UTC，较分析时刻延迟约1.5小时，最新tick已通过实时价反映，但K线形态可能未包含完整夜盘尾段。",
-      "新闻舆情更新时间2026-12-07T21:01:54 UTC，部分新闻发布时间为未来日期（如12月6日），但已发生事件需以过去时理解，舆情仅作参考。",
-      "model_validation状态为rejected，历史样本外无优势，不将胜率28.57%视为未来概率。",
-      "P0为连续合约，非具体月份合约，实际交易需核对P2705盘口；分析中的支撑压力基于连续合约数据。",
-      "舆情搜索结果中部分来源为自媒体或非官方渠道，事实与预期需区分。"
+      "当前为备用规则分析"
     ]
   },
-  "news_impact": [
-    "[利空] MPOB 11月月报前瞻显示马棕油库存八连增预期，若实际库存确认增长，将强化供应宽松逻辑，对棕榈油价格形成压制。该预期已在部分价格中有所反映，但报告公布前市场情绪偏谨慎，可能限制反弹高度。",
-    "[利多] 棕榈油生产国理事会预计2027年全球棕榈油供应趋紧，远期供应收缩预期对远月合约构成潜在支撑。该消息属于中长期结构性利多，对短期日内交易影响有限，但可能限制深跌空间。",
-    "[中性] 中国稳居印尼第一大非油气出口市场，反映棕榈油贸易流稳定，对价格影响中性。中国进口需求维持高位，但国内库存高企（据[6]）可能抵消部分利多。",
-    "[中性] 印尼允许出口外汇全额兑换本币，旨在稳定汇率，对棕榈油出口成本影响间接，短期中性。若印尼卢比波动加大，可能影响出口报价，需跟踪。",
-    "[利多] 布伦特原油反弹突破95美元，生物柴油掺混经济性改善，对棕榈油工业需求预期形成支撑。但[8]显示供应过剩抵消地缘风险，原油进一步上涨空间存疑，传导效应可能减弱。",
-    "[利空] 中国棕榈油进口冲高库存高企现反转，国内港口库存压力较大，现货基差承压，对期货盘面形成压制。进口利润及库存变化是短期关键变量，若库存继续累积，反弹高度受限。",
-    "[中性] WTI在83.50美元上方持稳，供应过剩抵消地缘政治风险，原油价格震荡对棕榈油指引有限，短期缺乏单边驱动。",
-    "[中性] 12月6日凌晨国际原油收盘整理，原油价格波动收窄，对棕榈油生物柴油需求传导边际减弱，市场等待新驱动。"
-  ],
-  "news_articles": [
-    {
-      "title": "【MPOB 11月月报前瞻】马棕油库存八连增预期压顶，“高库存魔咒”何时能破？",
-      "source": "金十数据",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9iTHlVYUNMczl3Nmh3czFBUTZRUXJWZ1FiM0taUjlKX25HSk8tb19vWnZRYXctekY3X2RLLTBQSHZWc0dXUmxIN2o2aGtNZGc?oc=5",
-      "detail": "金十数据发布MPOB 11月月报前瞻，指出马棕油库存可能连续第八个月增加。该预期反映产地供应宽松格局未改，若实际库存增幅超预期，棕榈油价格将承压。报告具体数据待公布，市场已部分定价该利空。",
-      "impact": "利空"
-    },
-    {
-      "title": "【环球财经】棕榈油生产国理事会预计2027年全球棕榈油供应趋紧",
-      "source": "新浪财经",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNVHhGRlI1Q0ZXWGVZM3RsdTRjTnF1dnB6S1Via0QtQklYTkNIRng4cEtEWGgtUzRsMU0zaVB2bWI2YmJYbmJlYkE0VEFxWHNMb0I2d3c3YmNtekJJWnNRbS1JMkU0Qk5qY1FMY1NZSXVDSGdVS0FnX1BWN01ybi1CaXdLa3R0NFRsb1RoSW1DTQ?oc=5",
-      "detail": "棕榈油生产国理事会预计2027年全球棕榈油供应趋紧，主要因树龄老化及 replanting 进度缓慢。该预期为远期结构性利多，对当前合约影响有限，但可能支撑远月合约价差。",
-      "impact": "利多"
-    },
-    {
-      "title": "中国稳居印尼第一大非油气出口市场",
-      "source": "每日印尼",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE15bXQ3eXR1NnhWTnFWWlBxYzJfc1JZVGJZNXBDMW45Sk1CemRwdDFGYUZIQWZxazJxRmxGcmtNZXZiaFEtTks5MzRMVHQzakRZWkd3T2RraXdnZ1E?oc=5",
-      "detail": "每日印尼报道中国稳居印尼第一大非油气出口市场，棕榈油为重要出口商品。该消息反映中印尼棕榈油贸易流稳定，中国进口需求对印尼出口形成支撑，但对期货价格方向影响中性。",
-      "impact": "中性"
-    },
-    {
-      "title": "印尼今日起允许出口外汇全额兑换本币",
-      "source": "每日印尼",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBkdnVVd05BRlRaWmZXbE43WllGX0FQWlBIeWNuaHlsWU1Wa3pMVDhRSnNfYy1xdHVVbHZzUFBxMUtVdUVBR0NpeFRFbUttdENGMG1UdktndGZWWFE?oc=5",
-      "detail": "印尼自12月1日起允许出口外汇全额兑换本币，旨在增加外汇流动性并稳定卢比。该政策可能影响出口商结汇行为，但对棕榈油出口定价的直接影响有限，短期中性。",
-      "impact": "中性"
-    },
-    {
-      "title": "布伦特原油价格反弹突破95美元！即将重回100美元关口？",
-      "source": "Mitrade",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPczk3UEU4ZlozLXNsZmVBXzhxTTZVRkgzVFdhSTB3alVPYlRnNXRJUERid0RMLXN4d0hKcDNMRl9oX2ZwNlJQeFdpckNvV0NGZ3gxNXRCYzhxcjlaWmItb0VaUUxRem9CNUQ5UFNIb21rRHhDWHpIaDlCbFhQMmF6TUJPTQ?oc=5",
-      "detail": "Mitrade报道布伦特原油反弹突破95美元，市场关注是否重回100美元。原油上涨提升棕榈油生物柴油掺混经济性，对棕榈油需求预期形成利多。但原油进一步上涨面临供应过剩压力，传导效应需观察。",
-      "impact": "利多"
-    },
-    {
-      "title": "中国棕榈油进口冲高库存高企现反转",
-      "source": "每日印尼",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5oTjBsekJWM1o1bWhMRjQ1QUZYdjVKMjVaMkc1V2xyVnFROUowWUhhcjRZNXJEd0ItSjVhNVVEdWJrOUs4OWZ2aHVWaG9RdnpDYjFNUVVPb25fd28?oc=5",
-      "detail": "每日印尼报道中国棕榈油进口冲高后库存高企，出现反转迹象。国内港口库存压力较大，现货基差承压，对期货盘面形成压制。若进口利润变化导致后续到港减少，库存压力可能缓解，短期偏空。",
-      "impact": "利空"
-    },
-    {
-      "title": "供应过剩抵消地缘政治风险影响，WTI在83.50美元上方持稳",
-      "source": "www.tmgm.com",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNMVV3QzluVU83bW0wMVdVMUEzblhIeFdoLXdsbzgwdzRScktWU0ZlOFFkWk1MZjRxLXdQMmVQdGxGWmFVWWMyb0FxSjV2Q1VQdE5xMDFrNWtnN2xhbVFfdFVYUktvb2FfdkVoN0VYUlVETFRVR2ZpakJiakIxaGJESXpoOWNGeF9xNDBLZkhqZGJSSjUzS0dLYUR5T0Y1M19aa3RyN1ZBSDk4aVdvTmNubDNDV3dfaHNlcE9iTzB3OXF1blpDbFRNN2laX2tmald0bW0zZ2hITUE?oc=5",
-      "detail": "TMGM报道WTI原油在83.50美元上方持稳，供应过剩抵消地缘政治风险影响。原油价格震荡对棕榈油生物柴油需求传导边际减弱，短期缺乏单边驱动，对棕榈油影响中性。",
-      "impact": "中性"
-    },
-    {
-      "title": "汽柴油价格不作调整 布伦特原油两周反弹超6%",
-      "source": "汽车之家",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBhbkNqQ3VBblBqVWZ3OFVyd29YZ191WV9uSWFQZnNWVm01UHBHV1gwNDJuQlVfa1pNZ1VkcTV3NnY0VjBrcWZicFRXT1VsdGZGTTZXNXlUWl9UblE?oc=5",
-      "detail": "汽车之家报道国内汽柴油价格不作调整，布伦特原油两周反弹超6%。原油反弹对棕榈油生物柴油需求预期形成一定支撑，但国内成品油调价搁浅反映传导有限，对棕榈油影响偏中性。",
-      "impact": "中性"
-    }
-  ],
+  "news_impact": [],
+  "news_articles": [],
   "watch_levels": {
-    "support": 8715.45,
-    "resistance": 8935.9
-  },
-  "normalization_warnings": [],
-  "risk_note": "本分析基于给定实时行情、K线及舆情数据，仅供研究参考，不构成投资建议。P0为连续合约，非可直接下单的具体月份合约，实际交易须在交易软件核对P2705等具体合约的盘口与流动性。实时行情虽为live，但K线及新闻存在延迟，且model_validation显示日线基准策略样本外无优势，历史胜率不代表未来。期货交易风险较高，请根据自身风险承受能力谨慎决策，严格止损。",
-  "source": "DeepSeek API",
-  "model": "deepseek-v4-flash",
-  "thinking_mode": "disabled",
-  "reasoning_effort": null,
-  "deepseek_mode": "no-thinking",
-  "status": "ok",
-  "generated_at_utc": "2026-12-07T22:28:57+00:00",
-  "latest_date": "2026-12-07",
-  "realtime_price": 8778.0,
-  "realtime_note": "实时行情截至 2026-12-08 23:00:00，当前价 8778，涨跌 -1.57%",
-  "realtime_input": {
-    "status": "live",
-    "fetched_at_utc": "2026-12-07T22:28:36+00:00",
-    "market_trading_day": "2026-12-08",
-    "market_tick_time": "23:00:00",
-    "source": "Sina Market Center live request",
-    "cached_quote_used": false
-  },
-  "news_summary": "[1] 【MPOB 11月月报前瞻】马棕油库存八连增预期压顶，“高库存魔咒”何时能破？-市场参考 - 金十数据\n来源: 金十数据\n发布时间UTC: 2026-12-04T10:58:27+00:00\nURL: https://news.google.com/rss/articles/CBMiT0FVX3lxTE9iTHlVYUNMczl3Nmh3czFBUTZRUXJWZ1FiM0taUjlKX25HSk8tb19vWnZRYXctekY3X2RLLTBQSHZWc0dXUmxIN2o2aGtNZGc?oc=5\n摘要: 【MPOB 11月月报前瞻】马棕油库存八连增预期压顶，“高库存魔咒”何时能破？-市场参考 金十数据\n\n[2] 【环球财经】棕榈油生产国理事会预计2027年全球棕榈油供应趋紧 - 新浪财经\n来源: 新浪财经\n发布时间UTC: 2026-12-04T10:47:51+00:00\nURL: https://news.google.com/rss/articles/CBMijwFBVV95cUxNVHhGRlI1Q0ZXWGVZM3RsdTRjTnF1dnB6S1Via0QtQklYTkNIRng4cEtEWGgtUzRsMU0zaVB2bWI2YmJYbmJlYkE0VEFxWHNMb0I2d3c3YmNtekJJWnNRbS1JMkU0Qk5qY1FMY1NZSXVDSGdVS0FnX1BWN01ybi1CaXdLa3R0NFRsb1RoSW1DTQ?oc=5\n摘要: 【环球财经】棕榈油生产国理事会预计2027年全球棕榈油供应趋紧 新浪财经\n\n[3] 中国稳居印尼第一大非油气出口市场 - 每日印尼\n来源: 每日印尼\n发布时间UTC: 2026-12-02T06:08:00+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTE15bXQ3eXR1NnhWTnFWWlBxYzJfc1JZVGJZNXBDMW45Sk1CemRwdDFGYUZIQWZxazJxRmxGcmtNZXZiaFEtTks5MzRMVHQzakRZWkd3T2RraXdnZ1E?oc=5\n摘要: 中国稳居印尼第一大非油气出口市场 每日印尼\n\n[4] 印尼今日起允许出口外汇全额兑换本币 - 每日印尼\n来源: 每日印尼\n发布时间UTC: 2026-12-01T07:04:00+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTFBkdnVVd05BRlRaWmZXbE43WllGX0FQWlBIeWNuaHlsWU1Wa3pMVDhRSnNfYy1xdHVVbHZzUFBxMUtVdUVBR0NpeFRFbUttdENGMG1UdktndGZWWFE?oc=5\n摘要: 印尼今日起允许出口外汇全额兑换本币 每日印尼\n\n[5] New Asia Forum Closes Inaugural Edition with Investor Interest Across a US$194 Billion Project Pipeline - Danantara Indonesia\n来源: Danantara Indonesia\n发布时间UTC: 2026-12-04T08:00:00+00:00\nURL: https://news.google.com/rss/articles/CBMiqwFBVV95cUxQd2FQMzlZczNYTmNMeE9zMzF4U1lBeUFfLW51eVlNME1sT2NyZVEtOTczM0N3NHNrZ25SN01TSzQ4MjRScnNoT0ZwRnpIaEJGOXdodk5zWXdXVjVTWWJzanFSQXRyeVZiOUhna3JVTHplMjNjR1RFeWdNYkxpdmw4M3FKMW9aTW5qM3BkR0xWcHNma1FVcGZxb1ZsYWV2ejR5U19sRU5lbnhGUDA?oc=5\n摘要: New Asia Forum Closes Inaugural Edition with Investor Interest Across a US$194 Billion Project Pipeline Danantara Indonesia\n\n[6] 中国棕榈油进口冲高库存高企现反转 - 每日印尼\n来源: 每日印尼\n发布时间UTC: 2026-12-01T06:56:00+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTE5oTjBsekJWM1o1bWhMRjQ1QUZYdjVKMjVaMkc1V2xyVnFROUowWUhhcjRZNXJEd0ItSjVhNVVEdWJrOUs4OWZ2aHVWaG9RdnpDYjFNUVVPb25fd28?oc=5\n摘要: 中国棕榈油进口冲高库存高企现反转 每日印尼\n\n[7] 布伦特原油价格反弹突破95美元！即将重回100美元关口？ - Mitrade\n来源: Mitrade\n发布时间UTC: 2026-12-01T16:51:00+00:00\nURL: https://news.google.com/rss/articles/CBMigwFBVV95cUxPczk3UEU4ZlozLXNsZmVBXzhxTTZVRkgzVFdhSTB3alVPYlRnNXRJUERid0RMLXN4d0hKcDNMRl9oX2ZwNlJQeFdpckNvV0NGZ3gxNXRCYzhxcjlaWmItb0VaUUxRem9CNUQ5UFNIb21rRHhDWHpIaDlCbFhQMmF6TUJPTQ?oc=5\n摘要: 布伦特原油价格反弹突破95美元！即将重回100美元关口？ Mitrade\n\n[8] 供应过剩抵消地缘政治风险影响，WTI在83.50美元上方持稳 - www.tmgm.com\n来源: www.tmgm.com\n发布时间UTC: 2026-12-04T01:57:53+00:00\nURL: https://news.google.com/rss/articles/CBMi2AFBVV95cUxNMVV3QzluVU83bW0wMVdVMUEzblhIeFdoLXdsbzgwdzRScktWU0ZlOFFkWk1MZjRxLXdQMmVQdGxGWmFVWWMyb0FxSjV2Q1VQdE5xMDFrNWtnN2xhbVFfdFVYUktvb2FfdkVoN0VYUlVETFRVR2ZpakJiakIxaGJESXpoOWNGeF9xNDBLZkhqZGJSSjUzS0dLYUR5T0Y1M19aa3RyN1ZBSDk4aVdvTmNubDNDV3dfaHNlcE9iTzB3OXF1blpDbFRNN2laX2tmald0bW0zZ2hITUE?oc=5\n摘要: 供应过剩抵消地缘政治风险影响，WTI在83.50美元上方持稳 www.tmgm.com\n\n[9] 汽柴油价格不作调整 布伦特原油两周反弹超6% - 汽车之家\n来源: 汽车之家\n发布时间UTC: 2026-12-02T04:59:38+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTFBhbkNqQ3VBblBqVWZ3OFVyd29YZ191WV9uSWFQZnNWVm01UHBHV1gwNDJuQlVfa1pNZ1VkcTV3NnY0VjBrcWZicFRXT1VsdGZGTTZXNXlUWl9UblE?oc=5\n摘要: 汽柴油价格不作调整 布伦特原油两周反弹超6% 汽车之家\n\n[10] 12月6日凌晨国际原油收盘：WTI、布伦特最新价格整理 - news.qq.com\n来源: news.qq.com\n发布时间UTC: 2026-12-06T02:08:24+00:00\nURL: https://news.google.com/rss/articles/CBMiVkFVX3lxTE5CREZWMy01aGtrWFZiVF9GM0t3YUdiaFhYNlZDUmxzWkluYTVvVEpXR1JpdXFGaVBBaFNfa1dzSUdPUlFoVzJxMXgzQkktdXVyYnQzRVRR?oc=5\n摘要: 12月6日凌晨国际原油收盘：WTI、布伦特最新价格整理 news.qq.com",
-  "symbol": "P0",
-  "instrument_name": "棕榈油",
-  "api_latency_seconds": 20.4,
-  "token_usage": {
-    "prompt_tokens": 15533,
-    "completion_tokens": 4549,
-    "total_tokens": 20082,
-    "prompt_tokens_details": {
-      "cached_tokens": 384
-    },
-    "prompt_cache_hit_tokens": 384,
-    "prompt_cache_miss_tokens": 15149
+    "support": 8070.0,
+    "resistance": 9120.0
   },
   "integrity": {
-    "version": "deterministic-integrity-v2",
-    "checked_at_utc": "2026-12-07T22:28:57+00:00",
-    "score": 85,
-    "status": "caution",
-    "label": "仅供参考",
+    "version": "deterministic-integrity-v1",
+    "checked_at_utc": "2026-12-08T01:45:34+00:00",
+    "score": 0,
+    "status": "blocked",
+    "label": "规则接管",
     "execution_allowed": false,
-    "evidence_confidence": 45,
+    "evidence_confidence": 0,
     "issues": [
       {
-        "code": "low_evidence_confidence",
-        "severity": "medium",
-        "message": "AI 自评证据强度仅 45/100。"
+        "code": "ai_unavailable",
+        "severity": "high",
+        "message": "JSONDecodeError: Extra data: line 1 column 8356 (char 8355)"
       }
     ],
-    "facts": {
-      "realtime_price": 8778.0,
-      "realtime_fetch_status": "live",
-      "realtime_fetched_at_utc": "2026-12-07T22:28:36+00:00",
-      "realtime_market_tick_time": "23:00:00",
-      "daily_rsi14": 51.5,
-      "one_hour_boll_position": "下轨下方",
-      "four_hour_boll_position": "中轨上方",
-      "realtime_trading_day_label": "2026-12-08",
-      "realtime_label_is_future": false
-    }
+    "facts": {}
   },
+  "risk_note": "本分析仅供行情研究，不构成投资建议。",
+  "symbol": "P0",
+  "instrument_name": "棕榈油",
   "analysis_pipeline": "live-quote-plus-cached-bars-v2",
   "input_freshness": {
     "realtime_fetch_status": "live",
-    "realtime_fetched_at_utc": "2026-12-07T22:28:36+00:00",
+    "realtime_fetched_at_utc": "2026-12-08T01:45:11+00:00",
     "realtime_market_trading_day": "2026-12-08",
-    "realtime_market_tick_time": "23:00:00",
+    "realtime_market_tick_time": "09:44:57",
     "realtime_source": "Sina Market Center live request",
     "realtime_fetch_error": null,
     "cached_realtime_available_but_not_used": true,
@@ -207,5 +74,13 @@
     "intraday_updated_at_utc": "2026-12-07T21:01:56+00:00",
     "news_updated_at_utc": "2026-12-07T21:01:54+00:00",
     "contract_bridge_updated_at_utc": "2026-12-07T21:01:55+00:00"
+  },
+  "realtime_input": {
+    "status": "live",
+    "fetched_at_utc": "2026-12-08T01:45:11+00:00",
+    "market_trading_day": "2026-12-08",
+    "market_tick_time": "09:44:57",
+    "source": "Sina Market Center live request",
+    "cached_quote_used": false
   }
 }

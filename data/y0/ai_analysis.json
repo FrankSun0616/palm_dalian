@@ -1,189 +1,71 @@
 {
-  "summary": "基准时刻为北京时间2026-12-08 09:45:10，实时行情Y0最新价8271.0，盘口ticktime 09:44:57，涨跌幅-0.98%，数据状态live，可直接作为本次分析基准。1小时、4小时及日线布林均显示价格位于中轨下方，且1小时与4小时MACD/RSI偏弱，日线均线空头排列，短期趋势偏空。但连续合约映射主力Y2705，下单前需在交易软件中二次确认具体月份合约。新闻舆情显示油脂供给宽松、缺乏上行驱动，但俄罗斯大豆进口、印尼价格干预等事件影响有限。综合来看，早盘剩余时段及午盘策略以反弹沽空为主，需严格止损。",
-  "bias": "偏空",
+  "source": "fallback-rule-analysis",
+  "model": "deepseek-v4-flash",
+  "thinking_mode": "enabled",
+  "reasoning_effort": null,
+  "status": "fallback",
+  "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 3111 (char 3110)",
+  "generated_at_utc": "2026-12-08T01:50:15+00:00",
+  "latest_date": "2026-12-07",
+  "summary": "DeepSeek 未生成分析，当前显示规则分析摘要。",
+  "bias": "等待AI",
   "analysis": [
-    "1小时布林：上轨8507.73，中轨8387.9，下轨8268.07，当前价8271.0贴近下轨，带宽2.86%处于收窄状态，价格在中轨下方，且1小时RSI14为32.78接近超卖但未确认反转，短期偏空。",
-    "4小时布林：上轨8517.64，中轨8393.2，下轨8268.76，当前价8271.0位于下轨附近，带宽2.97%较前值略扩，价格自中轨回落并触及下轨，4小时RSI14为34.57，弱势明显。",
-    "日线布林与均线：日线收盘8350.0，MA10=8403.8，MA20=8513.2，MA60=8803.73，均线空头排列；日线RSI14=36.29，接近超卖但尚未进入超卖区，中期下行趋势未改。",
-    "实时价位置：当前价8271.0较昨日结算8353.0下跌82点，跌幅0.98%，日内高点8330.0，低点8250.0，价格在日内低位震荡，盘口买量30手、卖量1手，买卖价差1点，流动性正常。",
-    "趋势与量能：1小时ADX14=48.02显示短期趋势强度较高，但成交量比值20仅0.01，量能极度萎缩；4小时ADX14=15.66趋势强度弱，量比0.04，需警惕反弹修正。",
-    "支撑压力：下方支撑参考日线低20的8240.0及日内低点8250.0，上方压力参考1小时中轨8387.9及日线MA10的8403.8。",
-    "多周期共振：1小时、4小时、日线均处于布林中轨下方，且均线系统空头排列，共振偏空，但1小时和4小时RSI接近超卖，短期或有反弹需求，策略上等待反弹至阻力位再沽空。",
-    "合约结构：Y0映射主力Y2705，实时价8271.0与Y2705一致，mapping_verified=true，主力持仓占比44.3%，次主力Y2701价差+263点（远月升水），换月状态稳定，但连续合约非直接下单标的，交易前需确认具体月份。"
+    "实时价 8280（实时行情截至 2026-12-08 09:49:37，当前价 8280，涨跌 -0.87%），最新日线收盘 8350，日涨跌 +0.08%。",
+    "MA10/MA20/MA60 分别为 8404/8513/8804。",
+    "20日区间支撑压力为 8240-8835。"
   ],
   "intraday_strategy": {
-    "bias": "偏空",
-    "entry": "8285-8305区间（反弹至1小时中轨附近）",
-    "stop": "8330（日内高点上方）",
-    "take_profit": "8235（前低8240下方）",
-    "invalidation": "若价格站稳8330以上或1小时RSI回升至50以上，空单离场",
-    "notes": "适用早盘09:00-11:30剩余时段及午盘13:30-15:00。当前价8271.0贴近下轨，不建议追空，等待反弹至8285-8305区域轻仓试空，止损8330，目标8235。若价格直接下破8250且放量，可追空但需缩小仓位。注意1小时和4小时RSI接近超卖，防止反弹。"
+    "bias": "等待AI",
+    "entry": "等待手动触发 DeepSeek 后生成1小时/2小时策略",
+    "stop": "未给出",
+    "take_profit": "未给出",
+    "invalidation": "未给出",
+    "notes": "当前为规则备用分析"
   },
   "decision_frame": {
-    "confidence": 65,
-    "regime": "空头趋势",
-    "edge": "多周期布林带下轨附近且均线空头排列，反弹沽空具有统计优势，但需防范超卖反弹。",
-    "no_trade_condition": "若价格反弹突破8330或1小时RSI回升至50以上，则空头逻辑失效，观望；若首目标盈亏比低于1.5（当前入场8285止损8330目标8235，盈亏比约1.11），需等待更优入场点或放弃交易。",
-    "long_case": {
-      "trigger": "价格放量站稳1小时中轨8387.9以上且1小时RSI回升至50以上",
-      "entry_zone": "8390-8400",
-      "stop": "8350",
-      "targets": [
-        "8450, 8500"
-      ],
-      "invalidation": "跌破8350",
-      "risk_reward": "1.5"
-    },
-    "short_case": {
-      "trigger": "价格反弹至8285-8305区域受阻且1小时RSI未能突破50",
-      "entry_zone": "8285-8305",
-      "stop": "8330",
-      "targets": [
-        "8235, 8200"
-      ],
-      "invalidation": "站稳8330以上",
-      "risk_reward": "1.11"
-    },
-    "event_risks": [
-      "南美天气、USDA报告、印尼政策、俄罗斯大豆进口等消息可能引发波动；外盘美豆走势影响开盘情绪。"
-    ],
+    "confidence": 0,
+    "regime": "数据不足",
+    "edge": "等待 DeepSeek",
+    "no_trade_condition": "AI 未生成时不把规则摘要当作独立交易依据",
+    "long_case": {},
+    "short_case": {},
+    "event_risks": [],
     "data_limits": [
-      "1小时、4小时K线更新于2026-12-07 21:01:56 UTC（北京时间12-08 05:01），存在延迟；日线数据截至12-07收盘；模型验证状态为rejected，历史无优势，不构成未来收益保证。"
+      "当前为备用规则分析"
     ]
   },
-  "news_impact": [
-    "[利空] 新浪网2026-12-06报道油脂粕类供给宽松，缺乏上行驱动，直接压制豆油价格反弹空间，市场情绪偏空。",
-    "[中性] 华创证券2026-12-04研报称USDA调整农产品供需，维持农林牧渔推荐，但对豆油具体影响有限，需关注后续USDA报告细节。",
-    "[中性] IndexBox 2026-12-04报道USDA乳品市场新闻，涉及CME现货和库存，与豆油关联度低，对价格影响中性。",
-    "[中性] 腾讯新闻2026-12-03讨论中国购买大豆为何俄罗斯不是主要供应方，地缘政治因素对豆油实际供给影响有限，但可能引发市场对进口多元化的预期。",
-    "[中性] Shangbao Indonesia 2026-12-07报道印尼国会议长要求政府干预稳定大豆价格，若印尼减少进口可能轻微利空国际大豆价格，间接影响豆油。",
-    "[中性] 新浪财经2026-12-03报道巴西大豆虫害防治新技术有望降低用药成本，可能提升巴西大豆产量预期，但短期对价格影响不明显。",
-    "[中性] Sohu 2026-12-02文章关注中国大豆海运依赖，强调供应链风险，但无具体数据，对豆油价格影响中性。",
-    "[中性] 日经中文网2026-12-03报道大豆期货涨至一个半月高点，但该信息时效性较差，且未反映当前下跌，对日内交易参考有限。"
-  ],
-  "news_articles": [
-    {
-      "title": "油脂粕类：供给宽松，缺乏上行驱动2026.12.6",
-      "source": "新浪网",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNLWRteS1lOXhqVXBUTjU2dkFHa0JKaks4RDNNXy1BTGlmV1dBZ05na1YxQ0Y2T3hmZzRsVFVRUGJYQklvcXVoakdvVmMtQ0d4cVp4YmxETlRBZFk1ZlFCaUswTGZRcHFqd25nQ1p1RHBMU0tKdlZoeG4tcUIybjN2Qzl4aw?oc=5",
-      "detail": "新浪网2026-12-06发布油脂粕类分析，指出当前油脂粕类供给宽松，缺乏上行驱动。文章认为豆油等品种面临供应压力，需求端未见明显亮点，价格缺乏上涨动力。该观点与当前盘面弱势一致，对豆油价格形成利空。",
-      "impact": "利空"
-    },
-    {
-      "title": "【券商聚焦】华创证券：USDA调整农产品供需维持农林牧渔推荐",
-      "source": "证券之星",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11cUYtRmJFSVJzRkd4TjZ0aDItY2hKZ2QxWExUV2tQanJMRld4eFRzWEhISUw3Q01PU2R0Z2RWTmRWZ0RyVWxYOU5wdm1YUG1pY1JKbk9Xc0lKdjZvU051VQ?oc=5",
-      "detail": "华创证券2026-12-04研报聚焦USDA调整农产品供需平衡表，维持农林牧渔行业推荐评级。报告可能涉及大豆、豆油等品种的供需调整，但具体数据未在摘要中披露。对豆油价格影响需结合USDA报告细节判断，当前中性。",
-      "impact": "中性"
-    },
-    {
-      "title": "USDA乳品市场新闻：CME现货、联邦订单价格、产量与冷库库存",
-      "source": "IndexBox",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObHRPSGEyNzNmaXJHbHpTTk8zcHdrU0hXZVlUb3ItNS1wMjJIZjhDN3pWcm1DMGlHRGVZN1hWUXN5VkJBZERGamthOEI0TkliM0RzeFZRT1NkbU9xcUxqT1FkRzNlTnFmQndfRjBiZkI0WTJ2Wk5XcmVISTdUcnJYZ01FUHpfcm1veUpLeGhsUEVkRmNVaG9fdkhnZHdOVEhzOVY3bg?oc=5",
-      "detail": "IndexBox 2026-12-04发布USDA乳品市场新闻，涵盖CME现货、联邦订单价格、产量与冷库库存等。乳品市场与豆油关联度较低，对豆油价格影响有限，但整体农产品市场情绪可能间接传导。",
-      "impact": "中性"
-    },
-    {
-      "title": "中国买大豆，为什么俄罗斯不是主要供应方？",
-      "source": "腾讯新闻",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE44UDNGazAtdnluSmxoSUxqUnVuM09QelM1cjl0czMxeVBydkJSVXFKeDhxQVNEX1ZIWHdILXAtNTduS0hSc1kzY1V3WTYwZktLekt5Q2NB?oc=5",
-      "detail": "腾讯新闻2026-12-03发文分析中国大豆进口来源，指出俄罗斯并非主要供应方。文章认为中国主要依赖巴西、美国等大豆出口国，俄罗斯大豆进口量有限。该信息对豆油实际供给影响不大，但可能引发市场对进口多元化的讨论。",
-      "impact": "中性"
-    },
-    {
-      "title": "国会议长普安要求政府进行干预以稳定大豆价格",
-      "source": "Shangbao Indonesia",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE84UHM3T3VZb0hOTmRMMks1U0dEdVZzMWtkWU4wMFJuQzFpSkRrTXdLYW5sSjBiRHpDd3pZRm1hLUIxNUIzM0hHNXppRTdFYy1SOEctd0lNbENDSmxKbkNoTnltU3l0TmNPLVdiOGEzN2piRGZrLUtr?oc=5",
-      "detail": "Shangbao Indonesia 2026-12-07报道印尼国会议长普安要求政府干预以稳定大豆价格。印尼是大豆进口国，若政府采取措施稳定价格，可能减少进口需求，对国际大豆价格形成轻微压力。对豆油价格影响间接且有限。",
-      "impact": "中性"
-    },
-    {
-      "title": "【环球财经】巴西大豆虫害防治新技术有望降低用药成本",
-      "source": "新浪财经",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNS2pJRUk3ZERBcEtxbXBJVW5NMk56UEFqX0I0Z2ZVVE4wNkdDUVJMaE5qNG1adlA2bG45OTZZTDZzQnNweE9oWWhiNy0zelRMbEJHWVYybFVkd2lib1pHZTVkRkNxcnd2eTZ1Zld2ajM0MHR4YTVJVXpqZkx4b2NJdTRUX095cE91NGVwRkU2RQ?oc=5",
-      "detail": "新浪财经2026-12-03报道巴西大豆虫害防治新技术有望降低用药成本。该技术若推广，可能降低巴西大豆生产成本，提升产量潜力，从而增加全球大豆供应预期，对豆油价格形成潜在利空，但短期影响不明显。",
-      "impact": "中性"
-    },
-    {
-      "title": "中国最怕的不是没粮！是海运一断，1亿吨大豆进不来，肉蛋奶先慌",
-      "source": "Sohu",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1IanlGcHhIN2Y3YlVzaXlHSUZFamNwaHFiSkw1NlhtTG1vQ1pHUzhJQ2EtcTE1eWFMMjBpRm83VFhuM05GN0xVT3NJdlk0blpDckNv?oc=5",
-      "detail": "Sohu 2026-12-02文章关注中国大豆海运依赖风险，指出海运中断可能导致1亿吨大豆无法进口。文章强调供应链脆弱性，但属于长期风险讨论，无具体数据支撑，对短期豆油价格影响中性。",
-      "impact": "中性"
-    },
-    {
-      "title": "大豆期货涨至一个半月高点",
-      "source": "日经中文网",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9DZktKaWpyeDNqdjV4REpOSjRpZkdWNURHaVJVX2hlZHlDX0hRcHdOYzRKRXZqdGN1ZnphMXpVYlE0ZzRuMmlFY01VN1VfanltMFFYRWdWUTdVVl9BNTJobHVZTkNSUWl3S0VNbWNvX0VoWTYyTUtveTFuaDBUUQ?oc=5",
-      "detail": "日经中文网2026-12-03报道大豆期货涨至一个半月高点，反映当时市场情绪偏多。但该信息时效性较差，且未涵盖近期下跌，对当前交易参考价值有限，需结合最新盘面判断。",
-      "impact": "中性"
-    }
-  ],
+  "news_impact": [],
+  "news_articles": [],
   "watch_levels": {
-    "support": 8250.0,
-    "resistance": 8330.0
-  },
-  "normalization_warnings": [],
-  "risk_note": "本分析基于给定数据，不构成投资建议。连续合约Y0非直接下单标的，交易前请确认具体月份合约。实时行情截至09:44:57，盘口可能快速变化，请关注止损执行。模型验证状态为rejected，历史样本外无优势，命中率不代表未来概率。",
-  "source": "DeepSeek API",
-  "model": "deepseek-v4-flash",
-  "thinking_mode": "disabled",
-  "reasoning_effort": null,
-  "deepseek_mode": "no-thinking",
-  "status": "ok",
-  "generated_at_utc": "2026-12-08T01:45:26+00:00",
-  "latest_date": "2026-12-07",
-  "realtime_price": 8271.0,
-  "realtime_note": "实时行情截至 2026-12-08 09:44:57，当前价 8271，涨跌 -0.98%",
-  "realtime_input": {
-    "status": "live",
-    "fetched_at_utc": "2026-12-08T01:45:10+00:00",
-    "market_trading_day": "2026-12-08",
-    "market_tick_time": "09:44:57",
-    "source": "Sina Market Center live request",
-    "cached_quote_used": false
-  },
-  "news_summary": "[1] 油脂粕类：供给宽松，缺乏上行驱动2026.12.6 - 新浪网\n来源: 新浪网\n发布时间UTC: 2026-12-07T04:54:05+00:00\nURL: https://news.google.com/rss/articles/CBMigwFBVV95cUxNLWRteS1lOXhqVXBUTjU2dkFHa0JKaks4RDNNXy1BTGlmV1dBZ05na1YxQ0Y2T3hmZzRsVFVRUGJYQklvcXVoakdvVmMtQ0d4cVp4YmxETlRBZFk1ZlFCaUswTGZRcHFqd25nQ1p1RHBMU0tKdlZoeG4tcUIybjN2Qzl4aw?oc=5\n摘要: 油脂粕类：供给宽松，缺乏上行驱动2026.12.6 新浪网\n\n[2] 【券商聚焦】华创证券：USDA调整农产品供需维持农林牧渔推荐_滚动新闻_财经 - 证券之星\n来源: 证券之星\n发布时间UTC: 2026-12-04T07:30:49+00:00\nURL: https://news.google.com/rss/articles/CBMiYEFVX3lxTE11cUYtRmJFSVJzRkd4TjZ0aDItY2hKZ2QxWExUV2tQanJMRld4eFRzWEhISUw3Q01PU2R0Z2RWTmRWZ0RyVWxYOU5wdm1YUG1pY1JKbk9Xc0lKdjZvU051VQ?oc=5\n摘要: 【券商聚焦】华创证券：USDA调整农产品供需维持农林牧渔推荐_滚动新闻_财经 证券之星\n\n[3] USDA乳品市场新闻：CME现货、联邦订单价格、产量与冷库库存 - 新闻和统计 - IndexBox\n来源: IndexBox\n发布时间UTC: 2026-12-04T20:30:31+00:00\nURL: https://news.google.com/rss/articles/CBMipAFBVV95cUxObHRPSGEyNzNmaXJHbHpTTk8zcHdrU0hXZVlUb3ItNS1wMjJIZjhDN3pWcm1DMGlHRGVZN1hWUXN5VkJBZERGamthOEI0TkliM0RzeFZRT1NkbU9xcUxqT1FkRzNlTnFmQndfRjBiZkI0WTJ2Wk5XcmVISTdUcnJYZ01FUHpfcm1veUpLeGhsUEVkRmNVaG9fdkhnZHdOVEhzOVY3bg?oc=5\n摘要: USDA乳品市场新闻：CME现货、联邦订单价格、产量与冷库库存 - 新闻和统计 IndexBox\n\n[4] 中国买大豆，为什么俄罗斯不是主要供应方？ - 腾讯新闻\n来源: 腾讯新闻\n发布时间UTC: 2026-12-03T15:10:10+00:00\nURL: https://news.google.com/rss/articles/CBMiVkFVX3lxTE44UDNGazAtdnluSmxoSUxqUnVuM09QelM1cjl0czMxeVBydkJSVXFKeDhxQVNEX1ZIWHdILXAtNTduS0hSc1kzY1V3WTYwZktLekt5Q2NB?oc=5\n摘要: 中国买大豆，为什么俄罗斯不是主要供应方？ 腾讯新闻\n\n[5] 国会议长普安要求政府 进行干预以稳定大豆价格 - Shangbao Indonesia\n来源: Shangbao Indonesia\n发布时间UTC: 2026-12-07T13:27:00+00:00\nURL: https://news.google.com/rss/articles/CBMid0FVX3lxTE84UHM3T3VZb0hOTmRMMks1U0dEdVZzMWtkWU4wMFJuQzFpSkRrTXdLYW5sSjBiRHpDd3pZRm1hLUIxNUIzM0hHNXppRTdFYy1SOEctd0lNbENDSmxKbkNoTnltU3l0TmNPLVdiOGEzN2piRGZrLUtr?oc=5\n摘要: 国会议长普安要求政府 进行干预以稳定大豆价格 Shangbao Indonesia\n\n[6] 【环球财经】巴西大豆虫害防治新技术有望降低用药成本 - 新浪财经\n来源: 新浪财经\n发布时间UTC: 2026-12-03T06:29:35+00:00\nURL: https://news.google.com/rss/articles/CBMijwFBVV95cUxNS2pJRUk3ZERBcEtxbXBJVW5NMk56UEFqX0I0Z2ZVVE4wNkdDUVJMaE5qNG1adlA2bG45OTZZTDZzQnNweE9oWWhiNy0zelRMbEJHWVYybFVkd2lib1pHZTVkRkNxcnd2eTZ1Zld2ajM0MHR4YTVJVXpqZkx4b2NJdTRUX095cE91NGVwRkU2RQ?oc=5\n摘要: 【环球财经】巴西大豆虫害防治新技术有望降低用药成本 新浪财经\n\n[7] 中国最怕的不是没粮！是海运一断，1亿吨大豆进不来，肉蛋奶先慌 - Sohu\n来源: Sohu\n发布时间UTC: 2026-12-02T04:51:00+00:00\nURL: https://news.google.com/rss/articles/CBMiU0FVX3lxTE1IanlGcHhIN2Y3YlVzaXlHSUZFamNwaHFiSkw1NlhtTG1vQ1pHUzhJQ2EtcTE1eWFMMjBpRm83VFhuM05GN0xVT3NJdlk0blpDckNv?oc=5\n摘要: 中国最怕的不是没粮！是海运一断，1亿吨大豆进不来，肉蛋奶先慌 Sohu\n\n[8] 中国宁愿向美国购买大量转基因大豆都不从俄罗斯购买为何这样？ - 腾讯新闻\n来源: 腾讯新闻\n发布时间UTC: 2026-12-05T06:14:59+00:00\nURL: https://news.google.com/rss/articles/CBMiVkFVX3lxTE0ybjhTeTJyM1ZEQ2E4cWpMYXl0eDF2R2JJMmVlUGZDemF6NkhGSEJJTGhXT1lCWXluTU9HeHRKMWpGMkZobEpYd05XQXBXbEZRTjFBNlJR?oc=5\n摘要: 中国宁愿向美国购买大量转基因大豆都不从俄罗斯购买为何这样？ 腾讯新闻\n\n[9] 印尼农业部长警告大豆进口商 若查实操纵价格将吊销进口许可 - Shangbao Indonesia\n来源: Shangbao Indonesia\n发布时间UTC: 2026-12-07T12:24:00+00:00\nURL: https://news.google.com/rss/articles/CBMid0FVX3lxTE5BeVl5RUt1R1ByQUhhUngzeEFCeTBWa1hPVEVoTGtpWk1FRWlxT09XUEpUZ1FKY201Z0dCNzdaZnhsdGdBcUZlZmRKVUZ0S3pzWXAwU1o5TUhxY0ZsMWtPNW9RS2ctSlRaMlBub2VIRVVfZjFpZEEw?oc=5\n摘要: 印尼农业部长警告大豆进口商 若查实操纵价格将吊销进口许可 Shangbao Indonesia\n\n[10] 大豆期货涨至一个半月高点 - 日经中文网\n来源: 日经中文网\n发布时间UTC: 2026-12-03T03:24:29+00:00\nURL: https://news.google.com/rss/articles/CBMifkFVX3lxTE9DZktKaWpyeDNqdjV4REpOSjRpZkdWNURHaVJVX2hlZHlDX0hRcHdOYzRKRXZqdGN1ZnphMXpVYlE0ZzRuMmlFY01VN1VfanltMFFYRWdWUTdVVl9BNTJobHVZTkNSUWl3S0VNbWNvX0VoWTYyTUtveTFuaDBUUQ?oc=5\n摘要: 大豆期货涨至一个半月高点 日经中文网",
-  "symbol": "Y0",
-  "instrument_name": "豆油",
-  "api_latency_seconds": 15.9,
-  "token_usage": {
-    "prompt_tokens": 15412,
-    "completion_tokens": 3720,
-    "total_tokens": 19132,
-    "prompt_tokens_details": {
-      "cached_tokens": 2432
-    },
-    "prompt_cache_hit_tokens": 2432,
-    "prompt_cache_miss_tokens": 12980
+    "support": 8240.0,
+    "resistance": 8835.0
   },
   "integrity": {
-    "version": "deterministic-integrity-v2",
-    "checked_at_utc": "2026-12-08T01:45:26+00:00",
-    "score": 100,
-    "status": "passed",
-    "label": "通过",
-    "execution_allowed": true,
-    "evidence_confidence": 65,
-    "issues": [],
-    "facts": {
-      "realtime_price": 8271.0,
-      "realtime_fetch_status": "live",
-      "realtime_fetched_at_utc": "2026-12-08T01:45:10+00:00",
-      "realtime_market_tick_time": "09:44:57",
-      "daily_rsi14": 36.29,
-      "one_hour_boll_position": "中轨下方",
-      "four_hour_boll_position": "中轨下方",
-      "realtime_trading_day_label": "2026-12-08",
-      "realtime_label_is_future": false
-    }
+    "version": "deterministic-integrity-v1",
+    "checked_at_utc": "2026-12-08T01:50:15+00:00",
+    "score": 0,
+    "status": "blocked",
+    "label": "规则接管",
+    "execution_allowed": false,
+    "evidence_confidence": 0,
+    "issues": [
+      {
+        "code": "ai_unavailable",
+        "severity": "high",
+        "message": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 3111 (char 3110)"
+      }
+    ],
+    "facts": {}
   },
+  "risk_note": "本分析仅供行情研究，不构成投资建议。",
+  "symbol": "Y0",
+  "instrument_name": "豆油",
   "analysis_pipeline": "live-quote-plus-cached-bars-v2",
   "input_freshness": {
     "realtime_fetch_status": "live",
-    "realtime_fetched_at_utc": "2026-12-08T01:45:10+00:00",
+    "realtime_fetched_at_utc": "2026-12-08T01:49:54+00:00",
     "realtime_market_trading_day": "2026-12-08",
-    "realtime_market_tick_time": "09:44:57",
+    "realtime_market_tick_time": "09:49:37",
     "realtime_source": "Sina Market Center live request",
     "realtime_fetch_error": null,
     "cached_realtime_available_but_not_used": true,
@@ -192,5 +74,13 @@
     "intraday_updated_at_utc": "2026-12-07T21:01:56+00:00",
     "news_updated_at_utc": "2026-12-07T21:01:54+00:00",
     "contract_bridge_updated_at_utc": "2026-12-07T21:01:55+00:00"
+  },
+  "realtime_input": {
+    "status": "live",
+    "fetched_at_utc": "2026-12-08T01:49:54+00:00",
+    "market_trading_day": "2026-12-08",
+    "market_tick_time": "09:49:37",
+    "source": "Sina Market Center live request",
+    "cached_quote_used": false
   }
 }

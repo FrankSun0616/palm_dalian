@@ -1,202 +1,86 @@
 {
-  "summary": "基准为本次实时盘口 P0 连续合约 8850.0 元/吨，盘口 ticktime 23:00:00、涨跌幅 -0.67%（相对前结算 8910），盘口交易日归属标签为 2026-12-14（未来归属标签，非未来行情）。日线最新收盘为 2026-12-11 的 8838（较实时晚约 12.5 小时，属延迟日线）。1小时与4小时布林略有分化：1小时位于中轨上方，4小时位于中轨下方，说明短线反弹尚未扭转中期偏弱格局。综合判断，下一个交易时段（北京时间 2026-12-14 早盘 09:00–11:30 起）为震荡偏空，更倾向在反弹至 8870–8900 附近受压后做空；若有效站上 8920 并放量，再考虑短多。",
-  "bias": "震荡偏空",
+  "source": "fallback-rule-analysis",
+  "model": "deepseek-v4-flash",
+  "thinking_mode": "enabled",
+  "reasoning_effort": null,
+  "status": "fallback",
+  "error": "JSONDecodeError: Expecting value: line 1 column 1808 (char 1807)",
+  "generated_at_utc": "2026-12-12T17:43:43+00:00",
+  "latest_date": "2026-12-11",
+  "summary": "DeepSeek 未生成分析，当前显示规则分析摘要。",
+  "bias": "等待AI",
   "analysis": [
-    "实时价位置：本次实时输入 P0 连续合约为 8850.0，盘口 ticktime 23:00:00、涨跌幅 -0.67%，低于前结算 8910、略高于日线前收 8838；买卖盘 8850/8853 而挂量仅 6/22，盘口偏薄，即时流动性需谨慎对待。",
-    "1小时布林：上 9036.87、中 8760.5、下 8484.13，带宽 6.31%，实时价 8850 位于中轨上方约 90 点；1小时 RSI 53.34 中性，ADX 41.27 显示趋势强度尚可但方向未明，属于反弹后靠近中轨上方的震荡格局。",
-    "4小时布林：上 9086.63、中 8853.5、下 8620.37，带宽 5.27%，实时价 8850 略低于中轨 8853.5，处于中轨下沿的临界位置；4小时 RSI 53.66 亦中性，意味着多空在 8850 附近争夺，尚无一侧确认。",
-    "日线布林与均线：日线收 8838 位于 MA10 8857.7 下方、MA20 8668.4 上方、MA60 9197.72 下方，中短期均线呈缠绕下压；日线 RSI14 50.2 完全中性，未进入超买或超卖，属于宽幅震荡的中间地带。",
-    "趋势结构：日线自 11-24 低点 8070 反弹至 12-02 高点 9120 后连续回落，12-10 冲高 8921/次日 9022 未站稳，形成高位滞涨；1小时 EMA20 8823 上方运行但斜率仅 0.27%，短线为弱势修复而非趋势反转。",
-    "量能：日线最新成交量 736948 为 20 日均量 1.35 倍，属放量但收阴，显示上方抛压；1小时 volume_ratio20 仅 0.04，说明抓取的夜间样本量极少，不能据此判断趋势动能，需以日盘实际量能补充。",
-    "支撑与压力：下方第一支撑在 4小时中轨 8853 附近与 1小时低20 8571 之间，关键支撑为 8668（日线 MA20）；上方压力为 8875（今日实时高点）与 8920/9022（近期高点带），突破 9022 才能打开日线级别上行空间。",
-    "多周期共振：1小时中轨上方、4小时中轨下方、日线均线缠绕且 RSI 中性，三周期未形成同向共振，属于方向不明的震荡市；这种结构下追单风险高于回落接单，策略应以区间对待、严格止损。",
-    "合约映射：P0 当前映射到实际主力 P2705（价格 8850、持仓 607742，与连续一致，mapping_verified=true），次主力 P2701 价差 -503（远月贴水 -5.68%），主力持仓占比 59.67%，换月状态稳定（roll_score 27）；下单前仍需在交易软件二次确认具体月份与流动性。"
+    "实时价 8850（盘口交易日归属标签 2026-12-14，最新盘口时间 23:00:00（不是未来行情），当前价 8850，涨跌 -0.67%），最新日线收盘 8838，日涨跌 -0.70%。",
+    "MA10/MA20/MA60 分别为 8858/8668/9198。",
+    "20日区间支撑压力为 8070-9120。"
   ],
   "intraday_strategy": {
-    "bias": "震荡偏空",
-    "entry": "反弹至 8868–8890 区间分批轻仓试空（以实时价 8850 为基准，反弹约 20–40 点后入场）；若下破 8805 后回抽不破 8820 可加空。",
-    "stop": "8920 上方（约 70 点或近 1 个 1小时 ATR 76.64），有效突破 8920 视为做空逻辑失效。",
-    "take_profit": "第一目标 8788（前日低点带），第二目标 8668（日线 MA20）附近；分批止盈。",
-    "invalidation": "若 1小时放量收盘站上 8920 并守住，或 4小时收复中轨 8853 上方持续两小时，则空单逻辑失效转为观望。",
-    "notes": "适用于 2026-12-14 早盘 09:00–11:30 及午盘 13:30–15:00（北京时间），夜盘 21:00–23:00 若量能不足则降低仓位；1小时 volume_ratio20 仅 0.04，抓取样本量过小，切勿将夜间薄量当作趋势确认；P0 为连续合约，实际下单请在软件选择主力 P2705 并确认盘口。若做多，仅当放量突破 8920 后轻仓跟随，目标 9022。不构成投资建议。"
+    "bias": "等待AI",
+    "entry": "等待手动触发 DeepSeek 后生成1小时/2小时策略",
+    "stop": "未给出",
+    "take_profit": "未给出",
+    "invalidation": "未给出",
+    "notes": "当前为规则备用分析"
   },
   "decision_frame": {
-    "confidence": 45,
-    "regime": "宽幅震荡（日线区间 8668–9120，中短期均线缠绕）",
-    "edge": "三周期布林方向不一致（1小时中轨上方、4小时中轨下方、日线中性），唯一可依托的是上方 8875–8920 压力带的回落机会，属区间高抛低吸中的偏空一侧，边际优势有限。",
-    "no_trade_condition": "1）若首目标盈亏比低于 1.5 则不下单；本方案入场 8880、止损 8920、第一目标 8788，盈亏比约 2.3，满足前提，但若入场下移至 8855，盈亏比降至约 1.7 仍可，若滑点使空间压缩至 8810 上方则放弃；2）contract_bridge mapping_verified=true，但仍需下单软件二次确认主力月份与合约；3）若开盘跳空越过 8920 或跌破 8805 未回抽，则不交易；4）model_validation 状态为 rejected（样本外无优势，胜率 28.95%、期望 -0.26R），历史优势未被证实，不得把回测结果当未来胜率，仅作纪律参考。",
-    "long_case": {
-      "trigger": "4小时或1小时放量收盘突破并站稳 8920",
-      "entry_zone": "8925–8940",
-      "stop": "8870",
-      "targets": [
-        "9022，其次 9120"
-      ],
-      "invalidation": "收盘跌回 8890 下方",
-      "risk_reward": "约 1.6"
-    },
-    "short_case": {
-      "trigger": "反弹至 8870–8890 受压回落，或 4小时持续受压于中轨 8853 下方",
-      "entry_zone": "8868–8890",
-      "stop": "8920",
-      "targets": [
-        "8788，其次 8668"
-      ],
-      "invalidation": "放量站上 8920",
-      "risk_reward": "约 2.3"
-    },
-    "event_risks": [
-      "MPOB 8月月报已在此前发布（新闻发布于 2026-12-07，为过去事件），马棕库存创七个月新高的预期与出口回暖（对华出口飙 130%）形成多空拉锯；原油走弱（布伦特 83.67、-4.95%）压制油脂；近期新闻存在相互矛盾（利多与跌穿九个月低点并存），情绪分歧。"
-    ],
+    "confidence": 0,
+    "regime": "数据不足",
+    "edge": "等待 DeepSeek",
+    "no_trade_condition": "AI 未生成时不把规则摘要当作独立交易依据",
+    "long_case": {},
+    "short_case": {},
+    "event_risks": [],
     "data_limits": [
-      "实时盘口为 live 但 ticktime 23:00:00 且挂单极薄（买 6 手、卖 22 手），1小时/4小时 volume_ratio20 约 0.04/0.01 样本不足；日线最新为 2026-12-11 收盘，较实时慢约 12.5 小时；新闻为多日搜索结果，发布时间不一；模型为固定日线基准且被拒。"
+      "当前为备用规则分析"
     ]
   },
-  "news_impact": [
-    "[利空] MPOB 8月月报前瞻显示马棕 8 月库存有望创七个月新高，供给端压力对棕油价格形成中期压制；但新闻同时提到市场紧盯厄尔尼诺，说明天气升水预期与高库存形成拉锯，短期方向不确定性增加，本分析不将其视作单边利空确认。",
-    "[利多] 有报道显示马来西亚对华棕油出口逆势飙升 130%，380 万吨库存或见顶，出口回暖预期对棕油构成支撑；该消息与库存高位预期矛盾，说明市场情绪分歧，需警惕利多兑现后的回落。",
-    "[利空] 新浪网报道马来西亚棕榈油跌穿逾九个月最低谷、全线承压，说明产地现货情绪偏弱；这一外盘弱势对国内 P0 形成向下牵引，与本次实时价 -0.67% 的偏弱盘面一致。",
-    "[中性] 同花顺报道午后油脂板块大涨并传利多，但具体利多内容未在摘要中明确，属情绪面消息；在缺乏数据验证时只能视为短线脉冲，不改变 1小时/4小时尚未共振的技术格局。",
-    "[中性偏空] 菜油价一枝独秀、豆油偏弱震荡，说明油脂板块内部分化，棕油缺少板块共振支撑；若豆油继续偏弱，棕油上行空间受限。",
-    "[利空] 国际原油走弱（布伦特 83.67、-4.95%，WTI 库存累积），原油下跌削弱棕油作为生物柴油原料的边际需求，对价格形成间接压制；需持续跟踪油价能否守住 80 美元。",
-    "[中性] WTI 守住 80 美元支撑的报道与库存累积的利空并存，原油方向不明，对棕油的影响为间接且滞后，不能作为单边交易依据。"
-  ],
-  "news_articles": [
-    {
-      "title": "【MPOB 8月月报前瞻】8月马棕油库存预期有望创七个月新高，为什么市场还在紧盯“厄尔尼诺”？",
-      "source": "金十数据",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB1SnFXazY5S1lhRmI3dFllVHRDTS1sT0E4R0dLZXRpcnppeTBwZDBMMHlKbjRhLW9OOEV4eGc5clh2MHRTMHRBLWM1QTNZNTA?oc=5",
-      "detail": "金十数据 2026-12-07 发布 MPOB 8月月报前瞻，预期马棕油库存有望创七个月新高，供给压力上升。但同时市场关注厄尔尼诺天气对产量的潜在影响，形成多空拉锯。库存高位对棕油价格构成压制，天气升水则提供下方支撑。",
-      "impact": "利空"
-    },
-    {
-      "title": "午后，大涨！油脂板块传来利多？",
-      "source": "同花顺",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1XcHNWU3A5ODBDUUdwRzk0M1dLbVBpVW90UE83R1EtY1BRbmMwRm16MzU1NWlaMDJPXzRTbnVFSHRPMWxpYlhNeUJYNkhiemJ0UEU4b3lnX2ZIM3hwTmkyeEpB?oc=5",
-      "detail": "同花顺 2026-12-10 报道午后油脂板块大涨，市场传有利多消息。摘要未披露具体利多数据，属情绪面驱动。短线脉冲式上涨对棕油有提振，但缺乏基本面验证，持续性存疑。",
-      "impact": "中性"
-    },
-    {
-      "title": "跌穿逾九个月最低谷！马来西亚棕榈油全线承压",
-      "source": "新浪网",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNRTFRdUMteFp5c3VlZ3dqUlYyOFYtQmxUMzVGSnJNelhya0VRMnp2cG1wZzlXWUJoOG9iWVNSdEtRUS1PQks1dklkNzkyM3htamlncVZSVHNsaS1kVkVNbDk4THJpeWpRNGZJNzBEbmNVdl9ORksxZk04T2p0c2V4c0lScw?oc=5",
-      "detail": "新浪网 2026-12-10 报道马来西亚棕榈油跌穿逾九个月最低谷，全线承压。产地价格走弱反映外盘需求疲软与库存压力。外盘弱势对国内 P0 形成向下牵引。",
-      "impact": "利空"
-    },
-    {
-      "title": "菜油价一枝独秀，豆油偏弱震荡",
-      "source": "导油网",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5zRkxpU0FqYl9SVXRfakZBZ3FCN0p6cmh5c2x6VTBrWDZYaXdrVTUzY1VvbUJjU21lZDRtQUpFc1RhWkY0RmZSWndxVzJZcXJNbFRhUzVfLWtiRW96YjJoWg?oc=5",
-      "detail": "导油网 2026-12-10 报道菜油一枝独秀而豆油偏弱震荡，油脂板块内部走势分化。板块缺乏共振意味着棕油难以获得联动支撑。若豆油继续走弱，棕油上方压力增加。",
-      "impact": "中性"
-    },
-    {
-      "title": "对华棕油出口逆势飙130% 370万吨库存料见顶油价看涨",
-      "source": "e南洋",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE12aXBOZlVhZk1QSS1TNFROaGs2ZzFTalhiRXV3UVRCRFQ5VFZtOEQtLVE4WDZaaTdXM0NwTnphSzRRMTQzcWlOdGkwN2pvUkM4RmZCVS1xRXlZX2V1SE9XSTAzVQ?oc=5",
-      "detail": "e南洋 2026-12-11 报道马来西亚对华棕油出口逆势飙升 130%，并称 370 万吨库存料见顶、油价看涨。出口回暖预期构成短期利多。但该观点与库存创新高的报道存在分歧，需以实际数据验证。",
-      "impact": "利多"
-    },
-    {
-      "title": "WTI原油走势：油价陷供需困局，这一点或令油价能否延续跌势？",
-      "source": "Mitrade",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNVHJsaHN4MXZLX0M4Ry1oMzBibE9NZWJ5U2tZUzByM0tYdFZSSmZNY3BvNmdCT0JjVkI2VFc0Zm9XVTlFSV9oRkhjQWlVVHNrTVl6Q1VIUDR0cnpkOV9DRDltX0tOcnQwV1ROdlFacG95RGZBeFlCOW43WmZzbGRkcVlB?oc=5",
-      "detail": "Mitrade 2026-12-06 分析 WTI 原油陷入供需困局，讨论油价能否延续跌势。原油走弱会削弱棕油生物柴油需求的经济性。对棕油构成间接利空。",
-      "impact": "利空"
-    },
-    {
-      "title": "油价展望：美国原油库存持续累积，WTI守住80美元支撑",
-      "source": "汇通财经",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAzTjNpWmVtWnZMclU5ZThQVlVqbTFndTdWcnlpODVBS3FIUGtkOC1FMThCX2lxdmdXMXh0Mm16ZXpBelkwWUpnSjk4VHo3TG9qZEZJNkhlUFBmZEU?oc=5",
-      "detail": "汇通财经 2026-12-10 报道美国原油库存持续累积，WTI 勉强守住 80 美元支撑。库存利空与关键支撑并存，油价方向暂不明朗。对棕油的影响为间接且滞后。",
-      "impact": "中性"
-    },
-    {
-      "title": "UKOIL|布伦特原油|价格:83.670|涨跌幅:-4.950",
-      "source": "TradingKey",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBMTnEwVUJqWVUyX1ZmY1Q2TlhMZG9Rdkl1MEFwZ0pMLWlVQUFPZnVQTlBFdVpMZUwxRUs2dERWc2lJSlVRNk11ckd6Zkp4Y010TmtvN3RvNk1MVUhjRlhEdFFMTXhYcDhYRVpPYQ?oc=5",
-      "detail": "TradingKey 2026-12-10 显示布伦特原油报 83.670，当日跌 4.950，跌幅明显。原油大幅走弱降低棕油生柴掺混吸引力。对棕油构成间接利空。",
-      "impact": "利空"
-    }
-  ],
+  "news_impact": [],
+  "news_articles": [],
   "watch_levels": {
-    "support": 8668.4,
-    "resistance": 8920.0
-  },
-  "normalization_warnings": [],
-  "risk_note": "本分析基于用户提供的实时盘口（P0 连续 8850.0，ticktime 23:00:00，涨跌幅 -0.67%，交易日归属标签 2026-12-14，非未来行情）、1小时/4小时/日线K线及给定舆情，日线为 2026-12-11 延迟收盘，1小时/4小时夜间样本量极小。model_validation 状态为 rejected，历史样本外无优势，任何命中率、胜率均不代表未来概率。P0/Y0 为连续合约分析口径，实际下单须在交易软件确认主力 P2705 的月份、价差与流动性，本内容不构成投资建议。",
-  "source": "DeepSeek API",
-  "model": "deepseek-v4-flash",
-  "thinking_mode": "disabled",
-  "reasoning_effort": null,
-  "deepseek_mode": "no-thinking",
-  "status": "ok",
-  "generated_at_utc": "2026-12-12T02:08:45+00:00",
-  "latest_date": "2026-12-11",
-  "realtime_price": 8850.0,
-  "realtime_note": "盘口交易日归属标签 2026-12-14，最新盘口时间 23:00:00（不是未来行情），当前价 8850，涨跌 -0.67%",
-  "realtime_input": {
-    "status": "live",
-    "fetched_at_utc": "2026-12-12T02:08:27+00:00",
-    "market_trading_day": "2026-12-14",
-    "market_tick_time": "23:00:00",
-    "source": "Sina Market Center live request",
-    "cached_quote_used": false
-  },
-  "news_summary": "[1] 【MPOB 8月月报前瞻】8月马棕油库存预期有望创七个月新高，为什么市场还在紧盯“厄尔尼诺”？ - 金十数据\n来源: 金十数据\n发布时间UTC: 2026-12-07T13:49:36+00:00\nURL: https://news.google.com/rss/articles/CBMiT0FVX3lxTFB1SnFXazY5S1lhRmI3dFllVHRDTS1sT0E4R0dLZXRpcnppeTBwZDBMMHlKbjRhLW9OOEV4eGc5clh2MHRTMHRBLWM1QTNZNTA?oc=5\n摘要: 【MPOB 8月月报前瞻】8月马棕油库存预期有望创七个月新高，为什么市场还在紧盯“厄尔尼诺”？ 金十数据\n\n[2] 午后，大涨！油脂板块传来利多？ - 同花顺\n来源: 同花顺\n发布时间UTC: 2026-12-10T07:47:53+00:00\nURL: https://news.google.com/rss/articles/CBMiYkFVX3lxTE1XcHNWU3A5ODBDUUdwRzk0M1dLbVBpVW90UE83R1EtY1BRbmMwRm16MzU1NWlaMDJPXzRTbnVFSHRPMWxpYlhNeUJYNkhiemJ0UEU4b3lnX2ZIM3hwTmkyeEpB?oc=5\n摘要: 午后，大涨！油脂板块传来利多？ 同花顺\n\n[3] 跌穿逾九个月最低谷！马来西亚棕榈油全线承压 - 新浪网\n来源: 新浪网\n发布时间UTC: 2026-12-10T23:54:40+00:00\nURL: https://news.google.com/rss/articles/CBMigwFBVV95cUxNRTFRdUMteFp5c3VlZ3dqUlYyOFYtQmxUMzVGSnJNelhya0VRMnp2cG1wZzlXWUJoOG9iWVNSdEtRUS1PQks1dklkNzkyM3htamlncVZSVHNsaS1kVkVNbDk4THJpeWpRNGZJNzBEbmNVdl9ORksxZk04T2p0c2V4c0lScw?oc=5\n摘要: 跌穿逾九个月最低谷！马来西亚棕榈油全线承压 新浪网\n\n[4] 菜油价一枝独秀，豆油偏弱震荡 - 导油网\n来源: 导油网\n发布时间UTC: 2026-12-10T03:56:20+00:00\nURL: https://news.google.com/rss/articles/CBMiYEFVX3lxTE5zRkxpU0FqYl9SVXRfakZBZ3FCN0p6cmh5c2x6VTBrWDZYaXdrVTUzY1VvbUJjU21lZDRtQUpFc1RhWkY0RmZSWndxVzJZcXJNbFRhUzVfLWtiRW96YjJoWg?oc=5\n摘要: 菜油价一枝独秀，豆油偏弱震荡 导油网\n\n[5] 对华棕油出口逆势飙130% 370万吨库存料见顶油价看涨 - e南洋\n来源: e南洋\n发布时间UTC: 2026-12-11T03:41:50+00:00\nURL: https://news.google.com/rss/articles/CBMiY0FVX3lxTE12aXBOZlVhZk1QSS1TNFROaGs2ZzFTalhiRXV3UVRCRFQ5VFZtOEQtLVE4WDZaaTdXM0NwTnphSzRRMTQzcWlOdGkwN2pvUkM4RmZCVS1xRXlZX2V1SE9XSTAzVQ?oc=5\n摘要: 对华棕油出口逆势飙130% 370万吨库存料见顶油价看涨 e南洋\n\n[6] WTI原油走势：油价陷供需困局，这一点或令油价能否延续跌势？ - Mitrade\n来源: Mitrade\n发布时间UTC: 2026-12-06T18:50:00+00:00\nURL: https://news.google.com/rss/articles/CBMiggFBVV95cUxNVHJsaHN4MXZLX0M4Ry1oMzBibE9NZWJ5U2tZUzByM0tYdFZSSmZNY3BvNmdCT0JjVkI2VFc0Zm9XVTlFSV9oRkhjQWlVVHNrTVl6Q1VIUDR0cnpkOV9DRDltX0tOcnQwV1ROdlFacG95RGZBeFlCOW43WmZzbGRkcVlB?oc=5\n摘要: WTI原油走势：油价陷供需困局，这一点或令油价能否延续跌势？ Mitrade\n\n[7] 油价展望：美国原油库存持续累积，WTI守住80美元支撑 - 汇通财经\n来源: 汇通财经\n发布时间UTC: 2026-12-10T17:41:00+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTFAzTjNpWmVtWnZMclU5ZThQVlVqbTFndTdWcnlpODVBS3FIUGtkOC1FMThCX2lxdmdXMXh0Mm16ZXpBelkwWUpnSjk4VHo3TG9qZEZJNkhlUFBmZEU?oc=5\n摘要: 油价展望：美国原油库存持续累积，WTI守住80美元支撑 汇通财经\n\n[8] 12月6日凌晨国际原油收盘：WTI、布伦特最新价格整理 - news.qq.com\n来源: news.qq.com\n发布时间UTC: 2026-12-06T02:08:24+00:00\nURL: https://news.google.com/rss/articles/CBMiVkFVX3lxTE5CREZWMy01aGtrWFZiVF9GM0t3YUdiaFhYNlZDUmxzWkluYTVvVEpXR1JpdXFGaVBBaFNfa1dzSUdPUlFoVzJxMXgzQkktdXVyYnQzRVRR?oc=5\n摘要: 12月6日凌晨国际原油收盘：WTI、布伦特最新价格整理 news.qq.com\n\n[9] 库存增加盖过霍尔木兹海峡风险影响，WTI原油大跌 - www.tmgm.com\n来源: www.tmgm.com\n发布时间UTC: 2026-12-04T19:13:45+00:00\nURL: https://news.google.com/rss/articles/CBMi0wFBVV95cUxPbVFYV2p4MlVsajI1VWFzQVBvbWtacG95T2dmODBpeUtzLWdxTElRTFBUX3ZHWjRmd1RtYTNmRFFCX0R6YjBtZGxIZzFUMEY5SDdfMW1kcm9jenBDa3p4cFh4VG5fNzZsS3ZoRkhQZFFaSlo2WEZSYUlVMkJyY3pqWENnWllpZ2hMbm8yZjExN2Y4M2dwdTl4VmtxQ3duSG1KUTVOX19TZld4aGFJQ3pmMjZkRW0wVGswOUlmcUVwYzc2U25qa3JSN1VfbFBPVjNFbm5n?oc=5\n摘要: 库存增加盖过霍尔木兹海峡风险影响，WTI原油大跌 www.tmgm.com\n\n[10] UKOIL|布伦特原油|价格:83.670|涨跌幅:-4.950 - TradingKey\n来源: TradingKey\n发布时间UTC: 2026-12-10T15:52:42+00:00\nURL: https://news.google.com/rss/articles/CBMibEFVX3lxTFBMTnEwVUJqWVUyX1ZmY1Q2TlhMZG9Rdkl1MEFwZ0pMLWlVQUFPZnVQTlBFdVpMZUwxRUs2dERWc2lJSlVRNk11ckd6Zkp4Y010TmtvN3RvNk1MVUhjRlhEdFFMTXhYcDhYRVpPYQ?oc=5\n摘要: UKOIL|布伦特原油|价格:83.670|涨跌幅:-4.950 TradingKey",
-  "symbol": "P0",
-  "instrument_name": "棕榈油",
-  "api_latency_seconds": 18.0,
-  "token_usage": {
-    "prompt_tokens": 15484,
-    "completion_tokens": 4156,
-    "total_tokens": 19640,
-    "prompt_tokens_details": {
-      "cached_tokens": 640
-    },
-    "prompt_cache_hit_tokens": 640,
-    "prompt_cache_miss_tokens": 14844
+    "support": 8070.0,
+    "resistance": 9120.0
   },
   "integrity": {
-    "version": "deterministic-integrity-v2",
-    "checked_at_utc": "2026-12-12T02:08:45+00:00",
-    "score": 85,
-    "status": "caution",
-    "label": "仅供参考",
+    "version": "deterministic-integrity-v1",
+    "checked_at_utc": "2026-12-12T17:43:43+00:00",
+    "score": 0,
+    "status": "blocked",
+    "label": "规则接管",
     "execution_allowed": false,
-    "evidence_confidence": 45,
+    "evidence_confidence": 0,
     "issues": [
       {
-        "code": "low_evidence_confidence",
-        "severity": "medium",
-        "message": "AI 自评证据强度仅 45/100。"
+        "code": "ai_unavailable",
+        "severity": "high",
+        "message": "JSONDecodeError: Expecting value: line 1 column 1808 (char 1807)"
       }
     ],
-    "facts": {
-      "realtime_price": 8850.0,
-      "realtime_fetch_status": "live",
-      "realtime_fetched_at_utc": "2026-12-12T02:08:27+00:00",
-      "realtime_market_tick_time": "23:00:00",
-      "daily_rsi14": 50.2,
-      "one_hour_boll_position": "中轨上方",
-      "four_hour_boll_position": "中轨下方",
-      "realtime_trading_day_label": "2026-12-14",
-      "realtime_label_is_future": true
-    }
+    "facts": {}
   },
+  "risk_note": "本分析仅供行情研究，不构成投资建议。",
+  "symbol": "P0",
+  "instrument_name": "棕榈油",
   "analysis_pipeline": "live-quote-plus-cached-bars-v2",
   "input_freshness": {
     "realtime_fetch_status": "live",
-    "realtime_fetched_at_utc": "2026-12-12T02:08:27+00:00",
+    "realtime_fetched_at_utc": "2026-12-12T17:43:12+00:00",
     "realtime_market_trading_day": "2026-12-14",
     "realtime_market_tick_time": "23:00:00",
     "realtime_source": "Sina Market Center live request",
     "realtime_fetch_error": null,
     "cached_realtime_available_but_not_used": true,
-    "daily_updated_at_utc": "2026-12-11T13:35:16+00:00",
+    "daily_updated_at_utc": "2026-12-12T06:43:04+00:00",
     "daily_fetch_status": "live",
-    "intraday_updated_at_utc": "2026-12-11T13:35:16+00:00",
-    "news_updated_at_utc": "2026-12-11T13:35:12+00:00",
-    "contract_bridge_updated_at_utc": "2026-12-11T13:35:13+00:00"
+    "intraday_updated_at_utc": "2026-12-12T06:43:04+00:00",
+    "news_updated_at_utc": "2026-12-12T06:43:01+00:00",
+    "contract_bridge_updated_at_utc": "2026-12-12T06:43:02+00:00"
+  },
+  "realtime_input": {
+    "status": "live",
+    "fetched_at_utc": "2026-12-12T17:43:12+00:00",
+    "market_trading_day": "2026-12-14",
+    "market_tick_time": "23:00:00",
+    "source": "Sina Market Center live request",
+    "cached_quote_used": false
   }
 }

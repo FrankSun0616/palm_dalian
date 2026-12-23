@@ -1,86 +1,214 @@
 {
-  "source": "fallback-rule-analysis",
-  "model": "deepseek-v4-flash",
-  "thinking_mode": "enabled",
-  "reasoning_effort": null,
-  "status": "fallback",
-  "error": "JSONDecodeError: Expecting ',' delimiter: line 1 column 2591 (char 2590)",
-  "generated_at_utc": "2026-12-23T09:33:37+00:00",
-  "latest_date": "2026-12-22",
-  "summary": "DeepSeek 未生成分析，当前显示规则分析摘要。",
-  "bias": "等待AI",
+  "summary": "本次实时输入为 live：Y0 连续合约最新价 realtime.price=8272.0 元/吨，盘口 ticktime=23:00:00，涨跌幅 -0.64%（相对前结算8325），对应交易日归属标签 2026-12-24 夜盘。当前价处于1小时布林(8389.49/8329.45/8269.41)中轨下方、4小时布林(8432.19/8293.35/8154.51)中轨下方、日线布林中轨 MA20=8333.95 下方，三周期偏空/震荡下沿；但1小时下轨8269.41与盘口8266低点构成即时支撑，跌势在收窄。模型验证 status=rejected（样本外无优势），不构成胜率依据。下一个交易时段（2026-12-24夜盘21:00后）以反弹至8300-8330区间承压偏空为主，跌破8266/8254顺势看8190-8160；若站稳8330上方则转为观望。连续合约非可下单合约，映射主力 Y2705（主力稳定、远月升水130），下单前需二次确认。",
+  "bias": "偏空",
   "analysis": [
-    "实时价 8299（实时行情截至 2026-12-23 15:03:29，当前价 8299，涨跌 -0.80%），最新日线收盘 8335，日涨跌 -0.18%。",
-    "MA10/MA20/MA60 分别为 8298/8340/8669。",
-    "20日区间支撑压力为 8101-8574。"
+    "实时价位置：realtime.price=8272.0，涨跌幅-0.64%，盘口ticktime=23:00:00；低于前结算8325、低于日线MA10(8300.2)与MA20(8333.95)，日内短线处于弱势区，作为入场、止损、目标的当前基准。",
+    "1小时布林：上轨8389.49/中轨8329.45/下轨8269.41，现价8272贴近下轨（通道下沿），带宽1.44%较窄且呈收口，价格自中轨下方运行、无中轨回归，属弱势贴下轨但未有效破下轨。1小时RSI 42.63偏弱、ADX 31.44显示趋势性仍在。",
+    "4小时布林：上轨8432.19/中轨8293.35/下轨8154.51，现价8272处于中轨下方约21点，带宽3.35%中等，价格自12/16低点8101反弹后回落中轨，属区间中性偏弱。4小时RSI 45.85、ADX 22.03（趋势强度一般），2小时布林中轨8283.6紧贴现价，作过渡参考为临界状态。",
+    "日线布林/均线：现价8272低于MA20(8333.95)与MA60(8658.7)，均线空头排列(MA10→MA20→MA60下行)，日线RSI14=43.29未超卖、亦未超买（不属超买/超卖区）；日线处于高20=8525与低20=8101的大区间内偏下沿。",
+    "趋势与量能：日线连续收阴（12/22收8335→12/23收8299，实时8272），vol_ratio_20d=1.03为中性量；夜盘成交(volume 67515、OI 539868)与白天持平，1小时/2小时volume_ratio20=0.03反映末根K线尾盘量能极低（23:00收尾），方向强度犹需次日开盘验证。",
+    "支撑压力：即时支撑8269.41(1H下轨)/8266(实时low)/8254(1H low20)，再下为8190-8154(4H下轨)；压力为8283.6(2H中轨)/8293.35(4H中轨)/8300.2(MA10)/8333.95(MA20)、8389(1H上轨)。现价位于第一支撑带，追空性价比低。",
+    "合约结构与换月：Y0 映射主力 Y2705(8272、OI 539868、份额53.04%，与连续一致，mapping_verified=true)，次主力 Y2703(8402、OI占比24.42%)，价差130（远月升水1.57%），roll_state=stable主力稳定、roll_score 24；换月暂未启动，但远月升水结构对空头跨月不利。"
   ],
   "intraday_strategy": {
-    "bias": "等待AI",
-    "entry": "等待手动触发 DeepSeek 后生成1小时/2小时策略",
-    "stop": "未给出",
-    "take_profit": "未给出",
-    "invalidation": "未给出",
-    "notes": "当前为规则备用分析"
+    "bias": "偏空（反弹沽空为主，不追跌）",
+    "entry": "2026-12-24夜盘21:00开盘后，若反弹至8300-8320（MA10与4H中轨上方附近）滞涨承压，轻仓试空；不在此区间追空。首次触及8293.35(4H中轨)可观察。",
+    "stop": "空单止损8338（站上MA20 8333.95之上约4-5点），或收盘于1H中轨8329.45之上确认结构破坏则离场。",
+    "take_profit": "第一目标8266（实时low）/8269.41(1H下轨)；第二目标8220；激进看8190(4H下轨上方)。",
+    "invalidation": "若价格放量有效突破8340并收于MA20上方，撤销偏空判断，转观望；若跌破8266但快速收回至8272上方则视为假破，不追空。",
+    "notes": "适用时段：2026-12-24夜盘21:00-23:00，并在次日早盘09:00-11:30验证。当前价为尾盘低量收尾，需等次日开盘确认方向；模型验证status=rejected，历史优势未证实，严格遵守止损、轻仓，不构成投资建议。"
   },
   "decision_frame": {
-    "confidence": 0,
-    "regime": "数据不足",
-    "edge": "等待 DeepSeek",
-    "no_trade_condition": "AI 未生成时不把规则摘要当作独立交易依据",
-    "long_case": {},
-    "short_case": {},
-    "event_risks": [],
+    "confidence": 55,
+    "regime": "三周期共振偏空但贴近支撑的震荡下沿（1H贴下轨、4H/日线下中轨）",
+    "edge": "现价贴1H下轨支撑，追空赔率差；反弹至8300-8330承压沽空为主要优势路径，跌破8266顺势为辅",
+    "no_trade_condition": "1) 首目标盈亏比低于1.5；2) 价格放量站上8340(MA20上方)撤销偏空；3) 次日开盘缩量窄幅横盘于8270-8290不介入；4) mapping_verified虽为true但下单前须二次确认主力月份；5) 忽略盘中突发消息冲击时暂停",
+    "long_case": {
+      "trigger": "日内有效站稳8330(1H中轨8329.45上方)且回踩不破8310",
+      "entry_zone": "8315-8330",
+      "stop": "8266（跌破实时low支撑）",
+      "targets": [
+        "8389(1H上轨)",
+        "8432(4H上轨)"
+      ],
+      "invalidation": "收于8266下方或反弹无量滞涨于8340前",
+      "risk_reward": "至首目标8389约差60点、止损约50-64点，赔率约1.0-1.2，不足1.5→触发no_trade，不主动做多"
+    },
+    "short_case": {
+      "trigger": "反弹至8293-8320滞涨承压（4H中轨/MA10复合压力）并出现回落",
+      "entry_zone": "8295-8320",
+      "stop": "8338（MA20上方）",
+      "targets": [
+        "8266",
+        "8220",
+        "8190"
+      ],
+      "invalidation": "放量收于8340上方",
+      "risk_reward": "入8305、止损8338约33点，首目标8266约39点→赔率约1.18；若取第二目标8220约85点→赔率约2.6。首目标赔率不足1.5，故优先等8300以上再空、目标直指8220"
+    },
+    "event_risks": [
+      "南美天气炒作（美豆连涨、极端天气笼罩巴西）可能带来美豆/油脂反弹；春节备货为潜在支撑；原油波动、贸易消息（延长休战、中国增购大豆）影响情绪；需警惕开盘跳空。第[1]条新闻所引8350收盘时点靠后（12/21），仅供参考非当前价。"
+    ],
     "data_limits": [
-      "当前为备用规则分析"
+      "realtime为live(23:00尾盘量能极低)；intraday K线更新时间UTC 14:46(北京时间22:46)无10分钟内延迟但4H最新bar标记时间与盘口存在尾随数据；日线来源于12/23收盘；舆情多为12/20-12/22旧闻存在延迟，仅作定性背景；模型验证为样本外无优势(win_rate 37.66%、expectancy_r -0.059)，不等同当前日内方案、不构成概率或胜率。"
     ]
   },
-  "news_impact": [],
-  "news_articles": [],
+  "news_impact": [
+    "[利多] 南美天气炒作启动、极端天气笼罩巴西，美豆连续四日上涨（[2][7]）。逻辑链条：巴西天气升水→美豆/进口大豆成本抬升→国内豆油成本端支撑增强，对豆油价格方向偏多，但需美豆实际涨势延续验证，当前未反映在Y2705(8272)下跌中，属潜在反弹风险。",
+    "[利空] 海关统计显示中国11月大豆进口量同比骤降24.8%（[4]）。逻辑链条：进口下降→原料供基偏紧理论偏多，但短期需求/到港放缓亦反映下游走弱，对豆油为中性偏空的双向影响；结合盘面连续走低，倾向证实需求偏弱一侧。",
+    "[利多] 特朗普称将延长对华贸易休战期并期待中国增加大豆采购（[5]）。逻辑链条：中美贸易缓和→中国增购美豆预期→进口成本与情绪改善→对豆油偏多，属预期而非事实，需后续采购数据验证。",
+    "[中性] 12月21日豆油期货收盘上涨0.3%报8350元（[1]）。此为12/21旧闻，当前Y0实时8272已明显回落，说明近两个交易日反弹未能延续，趋势仍偏弱；引用仅作情绪基线不构成当前价位判断。",
+    "[中性] 春节备货与南美天气并存（[2]）。逻辑链条：备货为季节性需求支撑，对抗天气成本抬升与季节性需求为多空交织，实际影响需看备货启动强度，当前无量化数据，保持观望倾向。",
+    "[中性] 原油波动：红海航运风险令油价终结七周下跌、WTI一度大涨3.50%（[8][9][10]）。逻辑链条：原油→生物柴油需求与油脂能源溢价传导，油价偏强对豆油是边际利多，但散播时点靠前且幅度未持续，作为辅助变量而非主驱动。"
+  ],
+  "news_articles": [
+    {
+      "title": "12月21日豆油期货收盘上涨0.3%，报8350元_综合资讯",
+      "source": "证券之星",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9hNlFJZDRZT19GekpDREgtRzAyVW5CZEMyckw3V2t5OTU5c0piOXM4LS1MVHZObEd0QUJlbmQ0bDlmempNdTliSGNrTHF4ZkZYMnNvRlZxd3I0Q2ZJT3RSa3AxRmI?oc=5",
+      "detail": "证券之星报道12月21日豆油期货收盘上涨0.3%，报8350元/吨。该时点为两个交易日前，Y0实时价已回落至8272(-0.64%)，显示当时反弹未能延续。仅作情绪基线参考，不用于当前价位判断。",
+      "impact": "中性"
+    },
+    {
+      "title": "南美天气炒作启动，美豆四连涨，恰逢春节备货，国内豆油行情怎么看？",
+      "source": "导油网",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNd21BQVFsVW1nUXZTS09LdlBBemFsQ185cGhxd1RjdFdTNHNwdE9zSVJjNEVnLUFIbzdCWms0cmtadWhSbkw1SGxrZ2ZLc1BRb3g0SGp6OTBCWkZINUVNbzdzblhmdlJLcHhPbzVDQUE1aEdpajJFZExibkNqNVJqQlFjWQ?oc=5",
+      "detail": "导油网指出南美天气炒作启动、美豆连续四日上涨，同时临近春节备货需求。逻辑上美豆上涨抬升进口成本构成成本端利多，备货为季节性需求支撑。两者为预期与季节因素，实际强度需后续验证。",
+      "impact": "利多"
+    },
+    {
+      "title": "美国农业部谷物报价：小麦、玉米和大豆价格｜12月21日",
+      "source": "IndexBox",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNQWRYNXhpUm5JWUtWVTQ0azZ4TGdEcnFRdi1YbTN6MWFIN3llUHRoaDJaNkpDb1JLVjBoeHBmZUR3UXozNVpqejZwZjYwa0JCektFN3FLUDVkeVpldm1IajB6b3hMRmh3b2NiNmprcWk2SFRFaFFkUUhyRUdGVE9QaFR4UlhCUTBRVG12aUlfTVgwNjQ?oc=5",
+      "detail": "IndexBox综整12月21日美国农业部谷物报价，涵盖小麦、玉米与大豆价格。为外盘成本端参考数据，具体数值未在摘要中给出。作为进口成本参照，属中性背景信息。",
+      "impact": "中性"
+    },
+    {
+      "title": "海关统计：中国11月大豆进口量同比骤降24.8%",
+      "source": "导油网",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9PZ0xQbGhtaV84LU1lUGIxd3NrTXhuNERxeFhNdDN2Nzc3QTRDMkN0ZFJhNnV1ZmJ4dzN3WVlIM0FYdmJnaDdXaFFIV3pfZnEtcUFlSndhT1ptV1d6clRpMw?oc=5",
+      "detail": "导油网援引海关统计，中国11月大豆进口量同比骤降24.8%。进口下降在供给端偏紧理论上对豆油偏多，但也反映下游需求与到港节奏放缓。方向具双向性，需结合压榨与库存解读。",
+      "impact": "中性"
+    },
+    {
+      "title": "特朗普称将延长对华贸易休战期 期待中国增加大豆采购",
+      "source": "e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBTRkZ2Z3RoZ1BfR1RVZmZvOVMyTk55dExhenF2WjlRUVJNWmdnQ0QyaWk2ZXpPam13Y19qVU5MakN1cU1wVHZvRFRn?oc=5",
+      "detail": "e南洋报道特朗普称将延长对华贸易休战期并期待中国增加大豆采购。逻辑链为贸易缓和→中国增购美豆预期→进口成本与情绪改善→对豆油偏多。属预期性表态而非已落地采购，需后续数据验证。",
+      "impact": "利多"
+    },
+    {
+      "title": "每年2000亿进口大豆！中国农民为何不种大豆？国产大豆未来咋办？",
+      "source": "搜狐网",
+      "url": "https://news.google.com/rss/articles/CBMijAFVX3lxTE9PNERtWUVaeGd1R0VYbFl3RzRoeXRfSmRxbXJaZWc5RkVnNVNsRG52Z19yQXM5cTZvVmlhVVpfU0w5MXZHMk5EZjNsX1VsazBwZUdPaElldk1lZl9NRlFBc2JJRXZrM0VmbzhKRUcwVW0wS01va0FPNnpoempwcEJPVXhKd24xVkFockl2Vg?oc=5",
+      "detail": "搜狐网讨论中国大豆进口依赖与国产大豆种植困境，提及进口规模相关话题。属产业背景评论，无新增量化数据。对短期豆油价格无直接影响，作宏观背景参考。",
+      "impact": "中性"
+    },
+    {
+      "title": "极端天气料笼罩巴西 大豆期货价格连涨四个交易日",
+      "source": "联合早报",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5YbzFMZ2xxTHdBVXhqUC1wcmhYajhfZnRBU1BNOXowUTdjcTdHWUR0eXhGN0JzcW80NVlNTTNTYkhWRF85MHU3QjA1MVFvZUxXNWpOWXZseWI1dEEtYzViMGw1S2Y0LUN6NUx2RlkzUQ?oc=5",
+      "detail": "联合早报报道极端天气笼罩巴西，大豆期货价格连涨四个交易日。巴西南美天气升水推升美豆，传导至国内进口大豆成本抬升。对豆油成本端为利多，但需美豆涨势延续验证。",
+      "impact": "利多"
+    },
+    {
+      "title": "布伦特原油(现金)期货主连即时走势",
+      "source": "Moomoo",
+      "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxQa0dadDN5NGNIZlBjTUcxVjdUTkVCaHU2UXN6Si1EVm45NEc5OVV1dTNhVlQ2dGpjYXB2M21OOURlb2RkMmR1R0U1STR5Ql9pN3AtNTBfRk55V1VnTVp3dld6ZFVsdlRieFdMSDRsajFSOTFKZDBFWWZPbFdQdTBMMXFrcVdSOGRKeFE5aGd1Zi1RRi1xdlFqUHpIalYyZGhsWDZURzVweTBFOVVVYTFmZGJDSXdWejQzUElkSHhHQlNuM01uUXhFWGRhZWRDd1hWZUpOSVJZS1hBWWVfSHRoenpjTFdTSV9ZVlZXR21NWDBHazQ4Y2NiYWJYblJpcVpkTy1UU25HdWRfaktwczdLMzkzM01NaU9LZXRGOU9jeFNWVng3ZmxNU09LRnJvOVkwdnF3MUxueU9PUQ?oc=5",
+      "detail": "Moomoo提供布伦特原油期货主连即时走势数据。原油通过生物柴油需求与油脂能源溢价传导至豆油，油价走强为边际利多。但仅行情展示、无明确方向数据。",
+      "impact": "中性"
+    },
+    {
+      "title": "WTI原油走势：区域航运风险蔓延至红海，油价终结连续七周下跌",
+      "source": "Mitrade",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQYUVURnlXTHpzTlRGVlE3SFY5NE0wbmZGbDJoMVF6VWJKdHQ2Mmk5N2hRc2JzeTh3YXFwblVvOEFWN2s2ajVBNXJTcy1LODU1eHl4alh6bFRCX2VqbUx6OG1icHoxRXpTbmhVLUtoWHVJRFlfYW1EVXpSVXRMbHhzNU9n?oc=5",
+      "detail": "Mitrade指出红海区域航运风险蔓延，WTI油价终结连续七周下跌。油价止跌回升对油脂能源需求为边际利多。时点靠前且驱动为地缘风险，持续性不确定。",
+      "impact": "利多"
+    },
+    {
+      "title": "WTI原油大涨3.50%,美元指数升至106.57,美债收益率走高",
+      "source": "CEO Economy",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1MekxQZThtQUFHS190dlE5Y3U1UzRqQnkyUjJhX05NYm8xT1RnU0hJUWFhWE9QZEYwSC1TWFkxZmxWemlkdzdoVUd0STdQNE1BeDhVSFZ0OVpQWUcxczd4M0Z1dU44VGJw?oc=5",
+      "detail": "CEO Economy报道WTI原油大涨3.50%，美元指数升至106.57、美债收益率走高。油价上涨利多油脂能源溢价，但美元走强压制商品整体估值。多空交织，整体对豆油影响偏中性。",
+      "impact": "中性"
+    }
+  ],
   "watch_levels": {
-    "support": 8101.0,
-    "resistance": 8574.0
+    "support": 8266.0,
+    "resistance": 8300.2
   },
-  "integrity": {
-    "version": "deterministic-integrity-v1",
-    "checked_at_utc": "2026-12-23T09:33:37+00:00",
-    "score": 0,
-    "status": "blocked",
-    "label": "规则接管",
-    "execution_allowed": false,
-    "evidence_confidence": 0,
-    "issues": [
-      {
-        "code": "ai_unavailable",
-        "severity": "high",
-        "message": "JSONDecodeError: Expecting ',' delimiter: line 1 column 2591 (char 2590)"
-      }
-    ],
-    "facts": {}
+  "normalization_warnings": [],
+  "risk_note": "本分析基于用户提供的实时盘口与K线数据，realtime为live(23:00:00、-0.64%、基准8272)。已明确区分1小时/4小时/日线布林与实时价位置；模型验证为样本外无优势不构成未来概率。Y0为连续合约非可下单合约，映射主力Y2705、下单前请在交易软件二次确认。舆情多为12/20-12/22旧闻存在延迟仅作定性背景。不构成投资建议，交易需自行承担风险。",
+  "source": "DeepSeek API",
+  "model": "deepseek-v4-flash",
+  "thinking_mode": "disabled",
+  "reasoning_effort": null,
+  "deepseek_mode": "no-thinking",
+  "status": "ok",
+  "generated_at_utc": "2026-12-23T18:39:14+00:00",
+  "latest_date": "2026-12-23",
+  "realtime_price": 8272.0,
+  "realtime_note": "实时行情截至 2026-12-24 23:00:00，当前价 8272，涨跌 -0.64%",
+  "realtime_input": {
+    "status": "live",
+    "fetched_at_utc": "2026-12-23T18:38:52+00:00",
+    "market_trading_day": "2026-12-24",
+    "market_tick_time": "23:00:00",
+    "source": "Sina Market Center live request",
+    "cached_quote_used": false
   },
-  "risk_note": "本分析仅供行情研究，不构成投资建议。",
+  "news_summary": "[1] 12月21日豆油期货收盘上涨0.3%，报8350元_综合资讯 - 证券之星\n来源: 证券之星\n发布时间UTC: 2026-12-21T07:31:13+00:00\nURL: https://news.google.com/rss/articles/CBMiZEFVX3lxTE9hNlFJZDRZT19GekpDREgtRzAyVW5CZEMyckw3V2t5OTU5c0piOXM4LS1MVHZObEd0QUJlbmQ0bDlmempNdTliSGNrTHF4ZkZYMnNvRlZxd3I0Q2ZJT3RSa3AxRmI?oc=5\n摘要: 12月21日豆油期货收盘上涨0.3%，报8350元_综合资讯 证券之星\n\n[2] 南美天气炒作启动，美豆四连涨，恰逢春节备货，国内豆油行情怎么看？ - 导油网\n来源: 导油网\n发布时间UTC: 2026-12-22T07:02:26+00:00\nURL: https://news.google.com/rss/articles/CBMigwFBVV95cUxNd21BQVFsVW1nUXZTS09LdlBBemFsQ185cGhxd1RjdFdTNHNwdE9zSVJjNEVnLUFIbzdCWms0cmtadWhSbkw1SGxrZ2ZLc1BRb3g0SGp6OTBCWkZINUVNbzdzblhmdlJLcHhPbzVDQUE1aEdpajJFZExibkNqNVJqQlFjWQ?oc=5\n摘要: 南美天气炒作启动，美豆四连涨，恰逢春节备货，国内豆油行情怎么看？ 导油网\n\n[3] 美国农业部谷物报价：小麦、玉米和大豆价格｜12月21日 - 新闻和统计 - IndexBox\n来源: IndexBox\n发布时间UTC: 2026-12-21T19:13:43+00:00\nURL: https://news.google.com/rss/articles/CBMikwFBVV95cUxNQWRYNXhpUm5JWUtWVTQ0azZ4TGdEcnFRdi1YbTN6MWFIN3llUHRoaDJaNkpDb1JLVjBoeHBmZUR3UXozNVpqejZwZjYwa0JCektFN3FLUDVkeVpldm1IajB6b3hMRmh3b2NiNmprcWk2SFRFaFFkUUhyRUdGVE9QaFR4UlhCUTBRVG12aUlfTVgwNjQ?oc=5\n摘要: 美国农业部谷物报价：小麦、玉米和大豆价格｜12月21日 - 新闻和统计 IndexBox\n\n[4] 海关统计：中国11月大豆进口量同比骤降24.8% - 导油网\n来源: 导油网\n发布时间UTC: 2026-12-21T01:17:33+00:00\nURL: https://news.google.com/rss/articles/CBMiYEFVX3lxTE9PZ0xQbGhtaV84LU1lUGIxd3NrTXhuNERxeFhNdDN2Nzc3QTRDMkN0ZFJhNnV1ZmJ4dzN3WVlIM0FYdmJnaDdXaFFIV3pfZnEtcUFlSndhT1ptV1d6clRpMw?oc=5\n摘要: 海关统计：中国11月大豆进口量同比骤降24.8% 导油网\n\n[5] 特朗普称将延长对华贸易休战期 期待中国增加大豆采购 - e南洋\n来源: e南洋\n发布时间UTC: 2026-12-17T10:36:22+00:00\nURL: https://news.google.com/rss/articles/CBMiSkFVX3lxTFBTRkZ2Z3RoZ1BfR1RVZmZvOVMyTk55dExhenF2WjlRUVJNWmdnQ0QyaWk2ZXpPam13Y19qVU5MakN1cU1wVHZvRFRn?oc=5\n摘要: 特朗普称将延长对华贸易休战期 期待中国增加大豆采购 e南洋\n\n[6] 每年2000亿进口大豆！中国农民为何不种大豆？国产大豆未来咋办？ - 搜狐网\n来源: 搜狐网\n发布时间UTC: 2026-12-21T04:15:00+00:00\nURL: https://news.google.com/rss/articles/CBMijAFBVV95cUxPNERtWUVaeGd1R0VYbFl3RzRoeXRfSmRxbXJaZWc5RkVnNVNsRG52Z19yQXM5cTZvVmlhVVpfU0w5MXZHMk5EZjNsX1VsazBwZXdPaElldk1lZl9NRlFBc2JJRXZrM0VmbzhKRUcwVW0wS01va0FPNnpoempwcEJPVXhKd24xVkFockl2Vg?oc=5\n摘要: 每年2000亿进口大豆！中国农民为何不种大豆？国产大豆未来咋办？ 搜狐网\n\n[7] 极端天气料笼罩巴西 大豆期货价格连涨四个交易日 - 联合早报\n来源: 联合早报\n发布时间UTC: 2026-12-21T04:21:05+00:00\nURL: https://news.google.com/rss/articles/CBMib0FVX3lxTE5YbzFMZ2xxTHdBVXhqUC1wcmhYajhfZnRBU1BNOXowUTdjcTdHWUR0eXhGN0JzcW80NVlNTTNTYkhWRF85MHU3QjA1MVFvZUxXNWpOWXZseWI1dEEtYzViMGw1S2Y0LUN6NUx2RlkzUQ?oc=5\n摘要: 极端天气料笼罩巴西 大豆期货价格连涨四个交易日 联合早报\n\n[8] 布伦特原油(现金)期货主连 (2703) (BZMAIN) 期货即時走势 - Moomoo\n来源: Moomoo\n发布时间UTC: 2026-12-22T02:03:00+00:00\nURL: https://news.google.com/rss/articles/CBMiugJBVV95cUxQa0dadDN5NGNIZlBjTUcxVjdUTkVCaHU2UXN6Si1EVm45NEc5OVV1dTNhVlQ2dGpjYXB2M21OOURlb2RkMmR1R0U1STR5Ql9pN3AtNTBfRk55V1VnTVp3dld6ZFVsdlRieFdMSDRsajFSOTFKZDBFWWZPbFdQdTBMMXFrcVdSOGRKeFE5aGd1Zi1RRi1xdlFqUHpIalYyZGhsWDZURzVweTBFOVVVYTFmZGJDSXdWejQzUElkSHhHQlNuM01uUXhFWGRhZWRDd1hWZUpOSVJZS1hBWWVfSHRoenpjTFdTSV9ZVlZXR21NWDBHazQ4Y2NiYWJYblJpcVpkTy1UU25HdWRfaktwczdLMzkzM01NaU9LZXRGOU9jeFNWVng3ZmxNU09LRnJvOVkwdnF3MUxueU9PUQ?oc=5\n摘要: 布伦特原油(现金)期货主连 (2703) (BZMAIN) 期货即時走势 Moomoo\n\n[9] WTI原油走势：区域航运风险蔓延至红海，油价终结连续七周下跌 - Mitrade\n来源: Mitrade\n发布时间UTC: 2026-12-20T18:11:00+00:00\nURL: https://news.google.com/rss/articles/CBMiggFBVV95cUxQYUVURnlXTHpzTlRGVlE3SFY5NE0wbmZGbDJoMVF6VWJKdHQ2Mmk5N2hRc2JzeTh3YXFwblVvOEFWN2s2ajVBNXJTcy1LODU1eHl4alh6bFRCX2VqbUx6OG1icHoxRXpTbmhVLUtoWHVJRFlfYW1EVXpSVXRMbHhzNU9n?oc=5\n摘要: WTI原油走势：区域航运风险蔓延至红海，油价终结连续七周下跌 Mitrade\n\n[10] WTI原油大涨3.50%,美元指数升至106.57,美债收益率走高 - CEO Economy\n来源: CEO Economy\n发布时间UTC: 2026-12-16T22:45:00+00:00\nURL: https://news.google.com/rss/articles/CBMiaEFVX3lxTE1MekxQZThtQUFHS190dlE5Y3U1UzRqQnkyUjJhX05NYm8xT1RnU0hJUWFhWE9QZEYwSC1TWFkxZmxWemlkdzdoVUd0STdQNE1BeDhVSFZ0OVpQWUcxczd4M0Z1dU44VGJw?oc=5\n摘要: WTI原油大涨3.50%,美元指数升至106.57,美债收益率走高 CEO Economy",
   "symbol": "Y0",
   "instrument_name": "豆油",
+  "api_latency_seconds": 21.5,
+  "token_usage": {
+    "prompt_tokens": 15677,
+    "completion_tokens": 5037,
+    "total_tokens": 20714,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 14781
+  },
+  "integrity": {
+    "version": "deterministic-integrity-v2",
+    "checked_at_utc": "2026-12-23T18:39:14+00:00",
+    "score": 100,
+    "status": "passed",
+    "label": "通过",
+    "execution_allowed": true,
+    "evidence_confidence": 55,
+    "issues": [],
+    "facts": {
+      "realtime_price": 8272.0,
+      "realtime_fetch_status": "live",
+      "realtime_fetched_at_utc": "2026-12-23T18:38:52+00:00",
+      "realtime_market_tick_time": "23:00:00",
+      "daily_rsi14": 43.29,
+      "one_hour_boll_position": "中轨下方",
+      "four_hour_boll_position": "中轨下方",
+      "realtime_trading_day_label": "2026-12-24",
+      "realtime_label_is_future": false
+    }
+  },
   "analysis_pipeline": "live-quote-plus-cached-bars-v2",
   "input_freshness": {
     "realtime_fetch_status": "live",
-    "realtime_fetched_at_utc": "2026-12-23T09:32:47+00:00",
-    "realtime_market_trading_day": "2026-12-23",
-    "realtime_market_tick_time": "15:03:29",
+    "realtime_fetched_at_utc": "2026-12-23T18:38:52+00:00",
+    "realtime_market_trading_day": "2026-12-24",
+    "realtime_market_tick_time": "23:00:00",
     "realtime_source": "Sina Market Center live request",
     "realtime_fetch_error": null,
     "cached_realtime_available_but_not_used": true,
-    "daily_updated_at_utc": "2026-12-23T07:05:42+00:00",
+    "daily_updated_at_utc": "2026-12-23T14:46:32+00:00",
     "daily_fetch_status": "live",
-    "intraday_updated_at_utc": "2026-12-23T07:05:42+00:00",
-    "news_updated_at_utc": "2026-12-23T07:05:39+00:00",
-    "contract_bridge_updated_at_utc": "2026-12-23T07:05:39+00:00"
-  },
-  "realtime_input": {
-    "status": "live",
-    "fetched_at_utc": "2026-12-23T09:32:47+00:00",
-    "market_trading_day": "2026-12-23",
-    "market_tick_time": "15:03:29",
-    "source": "Sina Market Center live request",
-    "cached_quote_used": false
+    "intraday_updated_at_utc": "2026-12-23T14:46:32+00:00",
+    "news_updated_at_utc": "2026-12-23T14:46:29+00:00",
+    "contract_bridge_updated_at_utc": "2026-12-23T14:46:31+00:00"
   }
 }

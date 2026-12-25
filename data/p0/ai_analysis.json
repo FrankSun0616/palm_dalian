@@ -1,187 +1,196 @@
 {
-  "summary": "本次分析基准为 UTC 2026-12-24T18:17:27 抓取的大商所棕榈油 P0 连续合约实时盘口（input_freshness.realtime_fetch_status=live），最新价 realtime.price=9445.0，盘口 ticktime=23:00:00，涨跌幅 +0.99%（相对前结算 9352）。该 ticktime 对应 2026-12-25 交易日归属标签的夜盘 23:00 收盘时刻，并非未来行情。当前价格位于 1 小时布林上轨 9409.69 之上（中轨 9359.2，下轨 9308.71），4 小时布林上轨 9582.93、中轨 9167.6、下轨 8752.27，日线价格远高于 MA10/20/60 与日线布林中轨（约 8990），三个尺度均呈中轨上方偏多排列。但 1 小时与 4 小时 K 线数据 updated_at_utc=2026-12-24T13:42:11Z，大幅延迟，量能字段（volume_ratio20 仅 0.02/0.04）不能代表 23:00 真实成交，日内方向判断应以实时价 9445 为核心基准。contract_bridge 显示 P0 映射主力 P2705（持仓 639670，主力持仓占比 64.51%），次主力 P2709 价差 +6 元（远月升水），持仓比 0.263，换月状态 stable，mapping_verified=true。模型验证状态 rejected（样本外无优势），历史日线突破-回踩模型不构成当前日内方案优势。下一个交易时段为 2026-12-25 早盘 09:00–11:30（夜盘已于 23:00 收盘），策略为回调至 9420-9445 区间轻仓偏多，跌破 9405 止损，第一目标 9498（前高），该目标盈亏比约 2:1；若开盘直接跳空高于 9500 则不追多。不构成投资建议。",
+  "summary": "本次分析基准时刻为北京时间2026-12-25 08:53:39，实时行情为本次实时输入（realtime_fetch_status=live，抓取于UTC 2026-12-25T00:53:39），P0连续合约最新价realtime.price=9445.0元/吨，盘口ticktime=23:00:00，涨跌幅+0.99%。该ticktime属于已结束的夜盘时段，基准时刻处于早盘开盘前，因此以下策略针对今日早盘09:00-11:30展开，并以9445作为入场区间、止损、目标位及布林位置判断的当前基准。1小时、2小时、4小时及日线K线均更新于UTC 2026-12-24T23:45:38，距基准时刻约68分钟，属于缓存K线，已标注延迟；日线最新数据为2026-12-24。日线RSI14为62.9，接近超买但未超买。多周期共振偏多，但价格已突破1小时布林上轨且4小时RSI14（70.72）与2小时RSI14（70.69）均处高位，追多性价比有限，建议回调至1小时中轨上方再考虑轻仓短多，不追高。",
   "bias": "偏多",
   "analysis": [
-    "1小时布林：最新 1 小时收盘 9393（22:00 数据，延迟），上轨 9409.69、中轨 9359.2、下轨 9308.71，当前实时价 9445.0（ticktime 23:00:00，+0.99%）已站上 1 小时上轨 9409.69 约 35 点，处于通道上沿之外；带宽 0.0108 偏窄，属上轨外运行但带宽未扩张，需回踩确认而非直接追多。",
-    "4小时布林：4 小时上轨 9582.93、中轨 9167.6、下轨 8752.27，实时价 9445 位于中轨上方约 277 点、距上轨尚有约 138 点空间，带宽 0.0906 属正常偏扩，价格沿中轨上方运行且未触上轨，4 小时趋势偏多但尚未超买（4小时 RSI 68.62，接近超买）。",
-    "日线布林/均线：日线 close 9385（2026-12-24，非当前价），MA10=9151.3、MA20=8988.0、MA60=9086.92，当前实时价 9445 高于全部均线；按日线收盘 9385 与 20 日中轨约 8990 估算，价格运行于日线布林中轨上方约 395 点，日线 RSI 62.9 接近超买，未构成超买。",
-    "实时价位置与量能：realtime.price=9445.0，ticktime=23:00:00，涨跌幅 +0.99%，为本次 live 输入；但 1 小时 volume_ratio20=0.02、4 小时=0.04，明显是缓存 K 线量能（intraday updated_at_utc 为 13:42Z，延迟超一小时），不能据此判断放量突破，突破 9498 需待 12-25 早盘量能验证。",
-    "趋势与动量：日线 ADX 未给出但 4 小时 ADX 57.8、2 小时 ADX 59.05 显示趋势强度高；1 小时 EMA20=9335.56 且 slope 为正，实时价 9445 在其上方约 109 点，短中期趋势一致偏多，但 1 小时价格已偏离 EMA20 较多，存在均值回归风险。",
-    "支撑压力：上方压力参考 1 小时 high20=9498.0 及日线 high20=9431.0（已被实时价 9445 越过）；下方支撑参考 1 小时中轨 9359.2、日线前高区域 9431、1 小时 EMA20=9335.56 及日线 MA10=9151.3，短线关键支撑在 9410-9430。",
-    "多周期共振：1 小时上轨外、4 小时中轨上方、日线中轨上方且站上均线，三尺度方向一致偏多；但 1 小时与 4 小时 K 线延迟且量能不可信，实时价 9445 已超过 1 小时上轨，追多性价比下降，宜等回踩 9420-9445 确认后再入场。",
-    "连续合约映射：contract_bridge 确认 P0 当前价与持仓与 P2705 一致（mapping_verified=true），主力持仓占比 64.51%，次主力 P2709 价格 9451、价差 +6（远月升水），持仓比 0.263，换月状态 stable。下单须在交易软件二次确认具体月份，不可直接以连续合约代码下单。"
+    "1小时布林：据缓存1小时K线（最新2026-12-24 23:00，延迟约68分钟），上轨9430.76、中轨9364.15、下轨9297.54，带宽1.42%较窄；实时价9445.0位于上轨上方，属于突破上轨状态，未回归中轨。1小时RSI14为66.09接近超买，但未达70，动能偏强而短线有超买压力。",
+    "4小时布林：4小时最新时间为2026-12-25 11:15（缓存K线，非实时），上轨9591.91、中轨9170.25、下轨8748.59，带宽9.20%处于扩张状态；实时价9445.0位于中轨上方、上轨下方，距上轨约147点，未突破上轨也未回归中轨。4小时RSI14为70.72已进入超买区，ADX14为57.8显示强趋势，但追多需警惕高位回撤。",
+    "日线布林与均线：日线数据截至2026-12-24，MA10=9151.3、MA20=8988.0、MA60=9086.92，价格9385（日线close，非实时基准）位于均线上方，均线多头排列；日线RSI14为62.9接近超买但未超买。实时价9445.0已高于日线close 9385，日线摆动指标使用2026-12-24收盘口径。",
+    "实时价位置与趋势：实时价9445.0较昨收9385上涨93点（+0.99%），较昨结算9352上涨1.0%，盘口ticktime=23:00:00，已收于夜盘高点附近；1小时、2小时、4小时、日线四个尺度趋势均向上，短中期共振偏多。2小时布林上轨9489.47、中轨9281.45作为过渡参考，实时价位于中轨上方，上方9498为近期高点压力。",
+    "量能与持仓：日线2026-12-24成交量535081，20日量比0.96，量能平稳；日线持仓624392较12月21日高点650032有所回落。夜盘实时成交量309078、持仓639670，较日盘持仓回升，1小时持仓变化为-2147，显示夜盘拉升中部分减仓，追涨资金持续性待早盘验证。K线与实时数据均有时效差异，不能把缓存成交量当作刚刚成交。",
+    "支撑与压力：下方支撑参考1小时中轨9364及12月23-24日低点9300-9325区域，强支撑在日线MA10（9151.3）附近；上方压力为1小时高20的9498.0及4小时上轨9591.91。若跌破9364并回归1小时中轨，偏多结构转弱。",
+    "模型验证：固定日线基准模型daily-trend-breakout-pullback-v1样本外状态为rejected（样本外无优势），76笔交易胜率28.95%、期望值-0.26R，历史优势未被证实；该结果不等同于本次日内方案，也不代表未来概率。",
+    "合约映射：contract_bridge显示P0连续合约当前映射至主力P2705（价格9445与P2705一致，mapping_verified=true），主力持仓占比64.51%，次主力P2709价格9451、次主力价差6（远月升水约0.06%），次主力持仓比0.263，换月状态stable（主力稳定）。连续合约不是可直接下单的具体月份，下单前须在软件中二次确认合约月份与盘口。"
   ],
   "intraday_strategy": {
     "bias": "偏多",
-    "entry": "9420-9445（以实时价 9445 为当前基准，回调至 1 小时上轨 9409.69 上方 9420-9445 区间分批轻仓试多）",
-    "stop": "9405（跌破 1 小时上轨 9409.69 下方并失守 9410 确认失败）",
-    "take_profit": "第一目标 9498（1 小时 high20 前高），第二目标 9550（4 小时上轨 9582.93 下方）",
-    "invalidation": "价格有效跌破 9405 或开盘直接跳空高于 9500 则本计划失效；1 小时 K 线收盘重回布林中轨 9359.2 下方则多头逻辑破坏",
-    "notes": "适用 2026-12-25 早盘 09:00-11:30 开盘后关注（夜盘已于 23:00 收盘，当前处于休市）。若早盘高开超过 9500 不追多，等回踩 9430-9450 再评估；若低开跌破 9405 则观望，等待 1 小时重新站稳 9409 上轨再加。所有执行以交易软件实时价为准，入场前核对 P2705 具体合约盘口与滑点；1 小时/4 小时 K 线数据延迟，须以早盘实时成交确认量能。"
+    "entry": "策略适用今日早盘09:00-11:30。以实时价9445.0为基准，不追高；若早盘回踩9380-9400（1小时中轨9364上方）企稳并出现1小时阳线收回，可轻仓短多；若早盘直接开在9450上方并站稳9498前高，则等回踩9450不破再考虑跟进。",
+    "stop": "跌破9360（1小时中轨9364下方）即止损离场，对应实时价9445约-85点（约-0.9%）；激进者可放宽至9300（1小时低20附近），但盈亏比下降。",
+    "take_profit": "首目标9498（1小时高20/夜盘高点），第二目标9590附近（4小时布林上轨9591.91）；到达首目标后可上移止损至成本。",
+    "invalidation": "若早盘开在9364下方并持续回归1小时中轨以下、或跌破9300（12月23-24日低点区），则偏多判断失效，当日观望。",
+    "notes": "本次实时ticktime=23:00:00属于已收盘的夜盘，早盘09:00需重新确认开盘价与量能；1小时K线延迟约68分钟，须待早盘首根1小时K线更新后再确认共振。4小时RSI14=70.72与2小时RSI14=70.69已超买，不追高。合约对应主力P2705，下单前在交易软件二次确认具体合约月份与盘口。本策略不构成投资建议。"
   },
   "decision_frame": {
-    "confidence": 56,
-    "regime": "多周期偏多趋势中的高位震荡，实时价 9445 位于 1 小时上轨外，量能数据延迟无法确认放量",
-    "edge": "1 小时上轨外 + 4 小时中轨上方 + 日线均线多头排列的共振偏多，但实时价已偏离 1 小时 EMA20 约 109 点，追多赔率一般，回踩 9420-9445 入场可改善盈亏比至约 2:1",
-    "no_trade_condition": "开盘直接跳空高于 9500 不追多；跌破 9405 不接多；1 小时/4 小时 K 线延迟且量能不可信，若早盘首小时无成交量配合突破 9498，则取消多头计划观望；历史日线模型 status=rejected（样本外无优势），不得据此加仓",
+    "confidence": 62,
+    "regime": "多周期共振上行趋势（日线均线多头、4小时强趋势ADX 57.8），但短线处于布林上轨突破后的高位超买区",
+    "edge": "趋势方向明确，但当前价位追多缺乏盈亏比；优势在于回踩1小时中轨上方的低吸机会，而非追高",
+    "no_trade_condition": "1) 早盘开盘直接急涨至9498上方且量能不配合时不开多；2) 首目标9498对应回调入场盈亏比若低于1.5（例如入场高于9445追多）则不交易；3) 1小时K线未更新确认共振前、或盘中跌破9364回归中轨则转为观望；4) 下单前必须人工复核合约映射（P2705）与具体月份盘口，未复核不交易。",
     "long_case": {
-      "trigger": "早盘回踩 9420-9445 企稳且 1 小时重新收在 9409.69 上轨上方",
-      "entry_zone": "9420-9445",
-      "stop": "9405",
+      "trigger": "早盘（09:00-11:30）回踩9380-9400区域企稳，1小时收阳并站稳1小时中轨9364上方",
+      "entry_zone": "9380-9400（以实时价9445为基准的回调区间）",
+      "stop": "9360",
       "targets": [
-        "9498",
-        "9550"
+        "9498，其次9590"
       ],
-      "invalidation": "跌破 9405 或收盘失守 1 小时中轨 9359.2",
-      "risk_reward": "以入场 9440、止损 9405（35 点）、第一目标 9498（58 点）计，约 1.66:1；若入场 9430 则约 2.27:1"
+      "invalidation": "跌破9360并收在1小时中轨9364下方",
+      "risk_reward": "以入场9400、止损9360（风险40点）、首目标9498（收益98点）计，盈亏比约2.45；若以当前实时价9445追多，止损9360（风险85点）、首目标9498（收益53点），盈亏比约0.62，低于1.5，已写入不交易条件，不得在9445以上追多。"
     },
     "short_case": {
-      "trigger": "1 小时收在高位后跌破 9409.69 上轨并放量回落，或冲击 9498 未果出现长上影",
-      "entry_zone": "9490-9500 遇阻或跌破 9405 后反抽 9410-9420",
-      "stop": "9520（上方）或 9445（反抽做空时）",
+      "trigger": "早盘冲高至9498-9520受阻并出现1小时长上影或跌破1小时中轨9364后反抽不过",
+      "entry_zone": "9490-9520（反弹受阻区）",
+      "stop": "9550",
       "targets": [
-        "9359.2（1 小时中轨）",
-        "9335.56（1 小时 EMA20）"
+        "9380，其次9364"
       ],
-      "invalidation": "重新站回 9498 上方或突破 9500",
-      "risk_reward": "以 9495 空、止损 9520（25 点）、目标 9359.2（136 点）计约 5.4:1，但触发条件苛刻，属备选方案，未触发不做空"
+      "invalidation": "站稳9550并突破4小时上轨9591",
+      "risk_reward": "以入场9500、止损9550（风险50点）、首目标9380（收益120点）计，盈亏比约2.4；但逆4小时强趋势做空风险高，仅作受阻短空预案。"
     },
     "event_risks": [
-      "MPOB 10 月月报前瞻显示出口预期暴增但库存创新高，报告数据实际值可能超预期，造成盘面波动",
-      "印尼大宗商品出口核查收费引发行业担忧，可能影响印尼出口节奏与升贴水",
-      "厄尔尼诺持续增强至 2027 年及 1 月触及顶峰预期，天气升水可能反复扰动",
-      "欧盟与印尼自贸协定棕榈油关税利好为中长期因素，短线影响有限",
-      "马来西亚 12 月 25 日圣诞假期，外盘马棕承销清淡，国内夜盘流动性风险需留意"
+      "1) MPOB 10月月报前瞻显示库存创新高、出口预期暴增四成但累库压力仍在（金十数据，发布UTC 2026-12-18），实际报告数据若超预期累库将压制棕榈油；2) 欧盟与印尼自贸协定带来关税利好（汇通财经，发布UTC 2026-12-22），若正式落地细节不及预期可能利多兑现；3) 厄尔尼诺1月触及顶峰预期（七禾网，发布UTC 2026-12-23）被多家媒体讨论，存在天气炒作反复；4) 印尼生物柴油战略对棕榈油需求预期（腾讯新闻，发布UTC 2026-12-22）影响中远期供需。"
     ],
     "data_limits": [
-      "realtime 为 live 输入（fetched_at 2026-12-24T18:17:27Z，ticktime 23:00:00），但其 tradedate 为 2026-12-25 交易日归属标签，非未来行情",
-      "1 小时/2 小时/4 小时 K 线 updated_at_utc=2026-12-24T13:42:11Z，延迟超过 4 小时，量能字段（volume_ratio20 0.02/0.04）不可信，仅作形态参考",
-      "日线数据 updated_at_utc 同为 13:42:11Z，close 9385 为 12-24 收盘，非当前价，仅作背景",
-      "model_validation status=rejected，日线基准模型样本外无优势，不构成日内方案优势",
-      "P0 为连续合约分析口径，mapping_verified=true 映射 P2705，但下单必须交易软件二次确认具体月份"
+      "1) 实时行情为live输入（抓取UTC 2026-12-25T00:53:39，ticktime=23:00:00），但ticktime为已收盘夜盘，非早盘实时；2) 1小时/2小时/4小时K线更新于UTC 2026-12-24T23:45:38，延迟约68分钟，属缓存K线，不能描述为刚刚成交；3) 日线最新为2026-12-24，且日线RSI/MA基于日线close 9385，非实时价9445；4) 日线基准模型样本外状态rejected，历史优势未被证实；5) 舆情来自搜索结果，发布时间最早为UTC 2026-12-18，属历史信息，非早间新增新闻；6) 连续合约历史可能含换月跳空。"
     ]
   },
   "news_impact": [
-    "[利多] 欧盟与印尼签署自贸协定（汇通财经，2026-12-22），棕榈油出口迎关税利好。逻辑链：欧盟是印尼棕榈油重要出口目的地，关税下调可直接降低出口成本、提升印尼棕榈油在欧盟的竞争力，利多马棕与内盘棕榈油的长期出口需求预期。但协定落实到实际出口量需时间，对短线盘面影响有限，更多体现为远月升水支撑（P2709 对 P2705 升水 6 元）。",
-    "[利空] 印尼大宗商品出口核查收费引发行业担忧（新浪财经，2026-12-23）。逻辑链：出口核查收费增加企业出口成本与流程不确定性，若实际执行趋严，可能阶段性抑制印尼棕榈油出口节奏；但收费也可能推高出口报价，对价格方向影响需视执行力度。整体偏向扰动而非趋势性利空。",
-    "[利空] MPOB 10 月月报前瞻显示出口预期暴增四成仍挡不住库存创新高（金十数据，2026-12-18）。逻辑链：出口大增但库存仍累至新高，说明产量增长更快，马棕仍处累库周期，供应宽松格局对价格构成压制；但该报告为前瞻预期，实际月报数据公布前存在预期差，且近日期价已反弹至高位，累库利好已部分被消化。",
-    "[利多] 厄尔尼诺扰动未消，棕榈油 2027 年涨势仍可期（中国金融信息网，2026-12-22；七禾网 2026-12-23 提及厄尔尼诺 1 月触及顶峰）。逻辑链：厄尔尼诺导致东南亚降雨异常，影响油棕果产量与出油率，2027 年供应存在收缩预期，中长线天气升水对远月合约（P2709 升水）构成支撑。属于中长期预期而非即时基本面事实。",
-    "[中性] 印尼生物柴油战略遇考，棕榈油不够用了？（腾讯新闻，2026-12-22）。逻辑链：生物柴油掺混提升国内棕榈油消耗，减少可出口量，理论上利多出口报价；但若原料不足导致政策执行受限，则实际需求增量可能不及预期。多空因素并存，方向待政策执行细节明确。",
-    "[中性] 黄金回调、豆粕强势等早间评论（同花顺财经，2026-12-22）与全球粮食供应威胁至 2027 年（Medcom.id，2026-12-24）更多反映宏观农产品联动情绪。逻辑链：厄尔尼诺担忧扩散至大米、豆粕等品种，可能通过油脂油料板块联动情绪影响棕榈油，但不构成棕榈油自身供需的直接驱动。"
+    "[利多] 欧盟与印尼签署自贸协定（汇通财经，发布UTC 2026-12-22）。自贸协定可能降低印尼棕榈油对欧出口关税，打开欧盟需求增量，逻辑上支撑棕榈油出口与价格预期；但协定细节与实际执行进度仍需验证，属对中远期的结构性利好。",
+    "[利空] MPOB 10月月报前瞻显示出口预期暴增四成仍挡不住库存创新高（金十数据，发布UTC 2026-12-18）。库存累积意味着马棕油供需仍偏宽松，若实际月报兑现累库，将对近月价格形成压制；与天气和生物柴油题材形成多空拉锯。",
+    "[利多] 厄尔尼诺扰动未消、2027年涨势仍可期（中国金融信息网，发布UTC 2026-12-22；ThePaper.cn，发布UTC 2026-12-20）。若厄尔尼诺影响东南亚棕榈油单产，远期供应收缩预期将抬升价格曲线；但属天气情景推演，确定性低于实际减产数据。",
+    "[利多] 厄尔尼诺1月触及顶峰、农产品或变天（七禾网，发布UTC 2026-12-23），以及摩根大通警告厄尔尼诺风险可能被低估（财联社，发布UTC 2026-12-21）。天气风险升温可能引发资金对油脂板块的避险或炒作性买盘，短线情绪偏多；但炒作易反复，需以盘面确认。",
+    "[中性] 印尼生物柴油战略遇考（腾讯新闻，发布UTC 2026-12-22）。生物柴油掺混提升理论上增加棕榈油国内消耗，但原料不足与政策执行存不确定性，对价格影响方向取决于实际掺混量落地，暂按中性偏多观察。",
+    "[利多] 两大利好抵销库存增加冲击，棕油期货涨势延续（KLSE Screener，发布UTC 2026-12-21）。马盘在库存压力下仍走强，显示市场更交易生物柴油与出口前景；外盘强势通过情绪和进口成本传导，对国内P0偏多。",
+    "[中性] 布兰特原油实时价格与走势图（ThinkMarkets，发布UTC 2026-12-23）。原油价格影响生物柴油经济性与棕榈油能源属性溢价，但该条为行情页而非明确价格数据，无法定量，仅作监测项；若原油走强则对棕榈油偏多。"
   ],
   "news_articles": [
     {
       "title": "欧盟与印尼签署自贸协定，棕榈油出口迎关税利好",
       "source": "汇通财经",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9QQ1pFa3ZrNy11WUozV1ZTTG9MM1hxUWkzRTNBYng3WWJPZ01ZN2RXMmVaQWxtcy1wVVVRZWVMNFJuLXNZUERGZ08xaV9VUmF5R0hDQUt5NXNLWkU?oc=5",
-      "detail": "欧盟与印尼正式签署自贸协定，棕榈油出口将获关税优惠。关税下调直接降低印尼棕榈油出口欧盟的成本，提升其市场份额竞争力。该协定属中长期贸易安排，实际出口量兑现需时间，短线主要影响远月合约升水预期。",
+      "detail": "欧盟与印尼签署自贸协定，报道称棕榈油出口迎来关税利好。若关税下调落地，印尼对欧棕榈油出口成本下降，有利于需求扩张。该事件发布于UTC 2026-12-22，属近期舆情，但具体税率与生效时间需以官方文本核实。",
       "impact": "利多"
-    },
-    {
-      "title": "【环球财经】印尼大宗商品出口核查收费引发行业担忧",
-      "source": "新浪财经",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQeXM0d0liMU9jYm1Bd1NnVmltQWQzQTluYTJTa0ZGME8wb2xUdkFjWENTNkJ5TzVTU2JwVTFoRUVBQ1czbGQ1X3JXTXczNFg2Ny02NGVOS2p4UEZPcFgtNFRqcHJUS1AwT0tHd3BZSkNoTVdyUUtUSGJvR1V0RUNvSw?oc=5",
-      "detail": "印尼对大宗商品出口实施核查收费，引发出口行业担忧。收费增加企业合规成本与流程不确定性，可能阶段性影响棕榈油出口节奏。该因素方向偏空但执行力度未明，更多体现为出口报价扰动。",
-      "impact": "利空"
     },
     {
       "title": "【MPOB 10月月报前瞻】出口预期暴增四成仍挡不住库存创新高，马棕油何时才能走出“累库泥潭”？",
       "source": "金十数据",
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9OS0tsSWlzUjF2Tjd5N1J3aGNSa3ZfSXcwczhKQWhQR3h0a00yMmlFUzdzajB4cGhEbmNyZHFEUTZMOHhlNWtlV3FZSEMtNEE?oc=5",
-      "detail": "MPOB 10 月月报前瞻预计出口环比暴增约四成，但库存仍将创新高，显示产量增长更快。累库格局对马来西亚棕榈油价格构成中期压制。前瞻数据与实际公布值可能有预期差，需待月报正式数据确认。",
+      "detail": "金十数据前瞻称MPOB 10月月报出口预期暴增四成，但库存仍创新高。出口强劲与累库并存，反映产量与前期库存压力较大，供需偏宽松。发布于UTC 2026-12-18，实际月报数据需以MPOB官方发布为准。",
       "impact": "利空"
     },
     {
       "title": "【财经分析】厄尔尼诺扰动未消棕榈油2027年涨势仍可期",
       "source": "中国金融信息网",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBaN2dkMHdiWDZuQjhpeGxLQlVUeEhaX1ZHdFRVaDZVTTBndlFWZURERm1yandCUThsUHpYc1RZVTRIODZKMGd2N0J6R0VPamo3ZHhHcWpBNEdkbzhUbEN6bGp3Ylk1b2s?oc=5",
-      "detail": "分析指出厄尔尼诺扰动尚未消退，棕榈油 2027 年仍具上涨潜力。逻辑为异常天气影响东南亚油棕果产量与出油率，2027 年供应存在收缩预期。属于中长期天气升水预期，而非即时供需事实。",
+      "detail": "中国金融信息网分析认为厄尔尼诺扰动未消，棕榈油2027年涨势仍可期。逻辑是天气异常可能影响东南亚单产，从而收紧远期供应。发布于UTC 2026-12-22，属于情景分析而非确定减产数据。",
       "impact": "利多"
     },
     {
       "title": "2026超强厄尔尼诺年终观察｜最后一船棕榈油",
       "source": "ThePaper.cn",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE44Z2Y4X2VOWDlJLUFxSHJKVDZyVlE2V1VJOWxDcUMtaE15U2x0YUNXWkRkQU94a0x6eERIVlNpWDBMOE5PZloweGVVQ21VZzlaUGVLaFgyM3k0aVVlTnlmQQ?oc=5",
-      "detail": "报道以“最后一船棕榈油”观察 2026 年超强厄尔尼诺对棕榈油供应的影响。报道聚焦天气对产地供应节奏的扰动。属于中长期供应题材，短线影响需结合现货与出口数据验证。",
+      "detail": "澎湃新闻报道以‘最后一船棕榈油’为切入点观察2026超强厄尔尼诺对棕榈油供应的影响。报道强调天气对产量与运输的潜在扰动，市场情绪偏多。发布于UTC 2026-12-20，具体产量数据未在摘要中给出。",
       "impact": "利多"
     },
     {
       "title": "厄尔尼诺1月触及顶峰！农产品要变天？",
       "source": "七禾网",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBWNEF0SGZrdHI0TF9DQmhGT0dkTFVnamF0UlBDWTVjcnlSRUxhZGFkRWx5blpCaUNIS1FtbUVURDAybFRZYUxrUGFsMXJhNFl1UTJKNQ?oc=5",
-      "detail": "报道指出厄尔尼诺预计在 1 月触及顶峰，提示农产品板块可能受扰动。天气峰值预期增强油脂油料板块的天气升水交易。属于预期层面因素，对盘面的实际影响需跟踪产地降雨与产量数据。",
+      "detail": "七禾网称厄尔尼诺预计1月触及顶峰，可能影响农产品供需格局。对棕榈油而言，天气炒作可能带来短线情绪买盘。发布于UTC 2026-12-23，属预期性报道，需关注实际气象与产地数据。",
       "impact": "利多"
     },
     {
       "title": "厄尔尼诺持续增强：全球粮食供应面临威胁至2027年",
       "source": "Medcom.id",
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBUUGE4X1A3N19DSlhRMHotRmhuaWZ2SWF0SWJKaGdzNEN3RENvYzJDTFc5b0t3Znh2S0pwbXhSNWwxWl9Ja2RSalduYkpINFUwWVNHRTRsV1JKWU5vWFpab0RCa0hTQQ?oc=5",
-      "detail": "报道称厄尔尼诺持续增强，全球粮食供应受威胁或延续至 2027 年。该信息通过宏观粮食供应担忧传导至油脂油料板块情绪。属于情绪与预期驱动，不构成棕榈油自身供需的直接变化。",
-      "impact": "中性"
+      "detail": "Medcom.id报道厄尔尼诺持续增强，全球粮食供应或受威胁至2027年。若涉及东南亚棕榈油产区减产，将抬升远月价格预期。发布于UTC 2026-12-24，为海外媒体观点，需交叉验证。",
+      "impact": "利多"
+    },
+    {
+      "title": "海外研选 | 大米年内涨91%，摩根大通警告厄尔尼诺风险或仍被低估",
+      "source": "财联社",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBqWDlQQUNFVjAxY1FibEpsMVpaZ2M2ZjhCN3hocldnbkhTQVU0Z2ZWcmxCMnNnY0M0dlRJZW42eVRnTGlZLUU0Zg?oc=5",
+      "detail": "财联社海外研选引述摩根大通观点，称大米年内涨91%，并警告厄尔尼诺风险可能被低估。该观点强化农产品天气溢价逻辑，间接支撑棕榈油情绪。发布于UTC 2026-12-21，属机构观点而非实际供需数据。",
+      "impact": "利多"
     },
     {
       "title": "棕榈油不够用了？印尼生物柴油战略遇考",
       "source": "腾讯新闻",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB1bVN6VDdWRHkwYnlUSXktSHJjN3ZKMkJyRmQxRWctM2N1ZWpxVjlERzlCUVZsX3c1akxUampJcWNIck9jVnR2d3ZpLURObENZMk54ajB3?oc=5",
-      "detail": "报道关注印尼生物柴油战略面临的棕榈油原料不足问题。生物柴油掺混提升国内消耗、减少出口可供应量，理论利多出口报价；但原料不足可能限制政策执行，需求增量不确定。多空因素交织，方向待政策细节明确。",
+      "detail": "腾讯新闻报道印尼生物柴油战略面临原料是否充足的考验。若生物柴油掺混提升，将增加棕榈油国内需求；但原料不足或政策调整亦可能带来不确定。发布于UTC 2026-12-22，影响方向取决于实际掺混执行。",
       "impact": "中性"
+    },
+    {
+      "title": "两大利好抵销库存增加冲击 棕油期货涨势延续",
+      "source": "KLSE Screener",
+      "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxNM2ZGdHNFdUxYd3g2X0JuZC0yZVpGZTZqd3R5UnZHV01VX2tmTTJGUnE1U0NhbnBCQ3hieU52Nml5WTBMaVYyZzJGSzRtS09kVFBkWV9oX252RElwNkM4YmlkbzJLNXpQNkVTeExybU1UUGlsRmhsMzdSY3ZOMXFsWURYaVljbk1MT2w4SzNYeDBoRkZnVTFQbmhEVzIwUTk4YlgyTEFEMXJBNVdjRUc0SldCMk1wVGxJa0VTMHVhc1Z2Nm5taUhOUlItUXA3WE96LXdmZTdISzc1VjJ0dm9pYXhBakRkTVNUaXhZNFVWWmJGSEJtdDk5ZGo5eC1DMUwwUjhranJ1Q0EySTRHLUpKaEhqN1V2aXpkZEQ0eWswMXdnYkhVS010S0NRbi1ubDF3Y2RwOFZHd3lBRFpYcG9tOHpEbVZSQ0lkWnVBdjZlUkc?oc=5",
+      "detail": "KLSE Screener报道两大利好抵销库存增加冲击，棕榈油期货涨势延续。市场在累库压力下仍交易需求与生物柴油等利多，显示外盘情绪偏强。发布于UTC 2026-12-21，报道未列明两大利好的具体数值。",
+      "impact": "利多"
     }
   ],
   "watch_levels": {
-    "support": 9405.0,
+    "support": 9364.15,
     "resistance": 9498.0
   },
   "normalization_warnings": [],
-  "risk_note": "不构成投资建议。P0 为连续合约分析口径，contract_bridge 确认映射主力 P2705（mapping_verified=true，主力持仓占比 64.51%，次主力 P2709 升水 6 元，换月状态 stable），但下单前必须在交易软件二次确认具体月份合约并核对盘口流动性与滑点。本次实时输入为 live（fetched_at 2026-12-24T18:17:27Z，ticktime 23:00:00，价格 9445，+0.99%），其 tradedate 2026-12-25 为交易日归属标签；1 小时/4 小时 K 线及日线数据存在超 4 小时延迟，量能字段不可信。model_validation 状态 rejected，历史日线模型样本外无优势，不得作为加仓依据。马来西亚 12 月 25 日圣诞假期外盘清淡，夜盘流动性与跳空风险需留意。仓位管理优先，严格止损。",
+  "risk_note": "本分析为基于给定行情与舆情的风险分析，不构成投资建议。P0为连续合约分析口径，当前映射主力P2705（mapping_verified=true），下单前须在交易软件二次确认具体月份合约与盘口，未复核不交易。实时行情为live输入但ticktime=23:00:00属已收盘夜盘；1小时/2小时/4小时K线延迟约68分钟且为缓存K线；日线为2026-12-24数据；日线基准模型样本外无优势，历史结果不代表未来概率。行情波动可能导致止损滑点，请控制仓位与风险。",
   "source": "DeepSeek API",
   "model": "deepseek-v4-flash",
   "thinking_mode": "disabled",
   "reasoning_effort": null,
   "deepseek_mode": "no-thinking",
   "status": "ok",
-  "generated_at_utc": "2026-12-24T18:17:47+00:00",
+  "generated_at_utc": "2026-12-25T00:54:01+00:00",
   "latest_date": "2026-12-24",
   "realtime_price": 9445.0,
   "realtime_note": "实时行情截至 2026-12-25 23:00:00，当前价 9445，涨跌 +0.99%",
   "realtime_input": {
     "status": "live",
-    "fetched_at_utc": "2026-12-24T18:17:27+00:00",
+    "fetched_at_utc": "2026-12-25T00:53:39+00:00",
     "market_trading_day": "2026-12-25",
     "market_tick_time": "23:00:00",
     "source": "Sina Market Center live request",
     "cached_quote_used": false
   },
-  "news_summary": "[1] 欧盟与印尼签署自贸协定，棕榈油出口迎关税利好 - 汇通财经\n来源: 汇通财经\n发布时间UTC: 2026-12-22T16:13:00+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTE9QQ1pFa3ZrNy11WUozV1ZTTG9MM1hxUWkzRTNBYng3WWJPZ01ZN2RXMmVaQWxtcy1wVVVRZWVMNFJuLXNZUERGZ08xaV9VUmF5R0hDQUt5NXNLWkU?oc=5\n摘要: 欧盟与印尼签署自贸协定，棕榈油出口迎关税利好 汇通财经\n\n[2] 【环球财经】印尼大宗商品出口核查收费引发行业担忧 - 新浪财经\n来源: 新浪财经\n发布时间UTC: 2026-12-23T09:21:22+00:00\nURL: https://news.google.com/rss/articles/CBMigAFBVV95cUxQeXM0d0liMU9jYm1Bd1NnVmltQWQzQTluYTJTa0ZGME8wb2xUdkFjWENTNkJ5TzVTU2JwVTFoRUVBQ1czbGQ1X3JXTXczNFg2Ny02NGVOS2p4UEZPcFgtNFRqcHJUS1AwT0tHd3BZSkNoTVdyUUtUSGJvR1V0RUNvSw?oc=5\n摘要: 【环球财经】印尼大宗商品出口核查收费引发行业担忧 新浪财经\n\n[3] 【MPOB 10月月报前瞻】出口预期暴增四成仍挡不住库存创新高，马棕油何时才能走出“累库泥潭”？ - 金十数据\n来源: 金十数据\n发布时间UTC: 2026-12-18T09:11:59+00:00\nURL: https://news.google.com/rss/articles/CBMiT0FVX3lxTE9OS0tsSWlzUjF2Tjd5N1J3aGNSa3ZfSXcwczhKQWhQR3h0a00yMmlFUzdzajB4cGhEbmNyZHFEUTZMOHhlNWtlV3FZSEMtNEE?oc=5\n摘要: 【MPOB 10月月报前瞻】出口预期暴增四成仍挡不住库存创新高，马棕油何时才能走出“累库泥潭”？ 金十数据\n\n[4] 【财经分析】厄尔尼诺扰动未消棕榈油2027年涨势仍可期- 中国金融信息网 - 中国金融信息网\n来源: 中国金融信息网\n发布时间UTC: 2026-12-22T08:46:00+00:00\nURL: https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBaN2dkMHdiWDZuQjhpeGxLQlVUeEhaX1ZHdFRVaDZVTTBndlFWZURERm1yandCUThsUHpYc1RZVTRIODZKMGd2N0J6R0VPamo3ZHhHcWpBNEdkbzhUbEN6bGp3Ylk1b2s?oc=5\n摘要: 【财经分析】厄尔尼诺扰动未消棕榈油2027年涨势仍可期- 中国金融信息网 中国金融信息网\n\n[5] 2026超强厄尔尼诺年终观察｜最后一船棕榈油 - ThePaper.cn\n来源: ThePaper.cn\n发布时间UTC: 2026-12-20T23:31:00+00:00\nURL: https://news.google.com/rss/articles/CBMiYEFVX3lxTE44Z2Y4X2VOWDlJLUFxSHJKVDZyVlE2V1VJOWxDcUMtaE15U2x0YUNXWkRkQU94a0x6eERIVlNpWDBMOE5PZloweGVVQ21VZzlaUGVLaFgyM3k0aVVlTnlmQQ?oc=5\n摘要: 2026超强厄尔尼诺年终观察｜最后一船棕榈油 ThePaper.cn\n\n[6] 黄金回调，豆粕强势：申万期货早间评论-20261222 - 同花顺财经\n来源: 同花顺财经\n发布时间UTC: 2026-12-22T04:53:08+00:00\nURL: https://news.google.com/rss/articles/CBMiYkFVX3lxTE9OTjhVSVlxSVhZNFJiQTZCZ1dnbFpqNWY3TkpzZzd0endLUnJzeTV4dTlXLWtRc1FBdEthSC1xUUFhckJQR09JS0c5aTVxSjVIdEFfeDJQVkhpRGNUa2VFbF9B?oc=5\n摘要: 黄金回调，豆粕强势：申万期货早间评论-20261222 同花顺财经\n\n[7] 厄尔尼诺1月触及顶峰！农产品要变天？ - 七禾网\n来源: 七禾网\n发布时间UTC: 2026-12-23T10:11:26+00:00\nURL: https://news.google.com/rss/articles/CBMiVEFVX3lxTFBWNEF0SGZrdHI0TF9DQmhGT0dkTFVnamF0UlBDWTVjcnlSRUxhZGFkRWx5blpCaUNIS1FtbUVURDAybFRZYUxrUGFsMXJhNFl1UTJKNQ?oc=5\n摘要: 厄尔尼诺1月触及顶峰！农产品要变天？ 七禾网\n\n[8] 厄尔尼诺持续增强：全球粮食供应面临威胁至2027年 - Medcom.id\n来源: Medcom.id\n发布时间UTC: 2026-12-24T08:03:56+00:00\nURL: https://news.google.com/rss/articles/CBMiZkFVX3lxTFBUUGE4X1A3N19DSlhRMHotRmhuaWZ2SWF0SWJKaGdzNEN3RENvYzJDTFc5b0t3Znh2S0pwbXhSNWwxWl9Ja2RSalduYkpINFUwWVNHRTRsV1JKWU5vWFpab0RCa0hTQQ?oc=5\n摘要: 厄尔尼诺持续增强：全球粮食供应面临威胁至2027年 Medcom.id\n\n[9] 海外研选 | 大米年内涨91%，摩根大通警告厄尔尼诺风险或仍被低估 - 财联社\n来源: 财联社\n发布时间UTC: 2026-12-21T11:59:22+00:00\nURL: https://news.google.com/rss/articles/CBMiSEFVX3lxTFBqWDlQQUNFVjAxY1FibEpsMVpaZ2M2ZjhCN3hocldnbkhTQVU0Z2ZWcmxCMnNnY0M0dlRJZW42eVRnTGlZLUU0Zg?oc=5\n摘要: 海外研选 | 大米年内涨91%，摩根大通警告厄尔尼诺风险或仍被低估 财联社\n\n[10] 棕榈油不够用了？印尼生物柴油战略遇考 - 腾讯新闻\n来源: 腾讯新闻\n发布时间UTC: 2026-12-22T09:30:58+00:00\nURL: https://news.google.com/rss/articles/CBMiVkFVX3lxTFB1bVN6VDdWRHkwYnlUSXktSHJjN3ZKMkJyRmQxRWctM2N1ZWpxVjlERzlCUVZsX3c1akxUampJcWNIck9jVnR2d3ZpLURObENZMk54ajB3?oc=5\n摘要: 棕榈油不够用了？印尼生物柴油战略遇考 腾讯新闻",
+  "news_summary": "[1] 欧盟与印尼签署自贸协定，棕榈油出口迎关税利好 - 汇通财经\n来源: 汇通财经\n发布时间UTC: 2026-12-22T16:13:00+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTE9QQ1pFa3ZrNy11WUozV1ZTTG9MM1hxUWkzRTNBYng3WWJPZ01ZN2RXMmVaQWxtcy1wVVVRZWVMNFJuLXNZUERGZ08xaV9VUmF5R0hDQUt5NXNLWkU?oc=5\n摘要: 欧盟与印尼签署自贸协定，棕榈油出口迎关税利好 汇通财经\n\n[2] 【MPOB 10月月报前瞻】出口预期暴增四成仍挡不住库存创新高，马棕油何时才能走出“累库泥潭”？ - 金十数据\n来源: 金十数据\n发布时间UTC: 2026-12-18T09:11:59+00:00\nURL: https://news.google.com/rss/articles/CBMiT0FVX3lxTE9OS0tsSWlzUjF2Tjd5N1J3aGNSa3ZfSXcwczhKQWhQR3h0a00yMmlFUzdzajB4cGhEbmNyZHFEUTZMOHhlNWtlV3FZSEMtNEE?oc=5\n摘要: 【MPOB 10月月报前瞻】出口预期暴增四成仍挡不住库存创新高，马棕油何时才能走出“累库泥潭”？ 金十数据\n\n[3] 【财经分析】厄尔尼诺扰动未消棕榈油2027年涨势仍可期- 中国金融信息网 - 中国金融信息网\n来源: 中国金融信息网\n发布时间UTC: 2026-12-22T08:46:00+00:00\nURL: https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBaN2dkMHdiWDZuQjhpeGxLQlVUeEhaX1ZHdFRVaDZVTTBndlFWZURERm1yandCUThsUHpYc1RZVTRIODZKMGd2N0J6R0VPamo3ZHhHcWpBNEdkbzhUbEN6bGp3Ylk1b2s?oc=5\n摘要: 【财经分析】厄尔尼诺扰动未消棕榈油2027年涨势仍可期- 中国金融信息网 中国金融信息网\n\n[4] 2026超强厄尔尼诺年终观察｜最后一船棕榈油 - ThePaper.cn\n来源: ThePaper.cn\n发布时间UTC: 2026-12-20T23:31:00+00:00\nURL: https://news.google.com/rss/articles/CBMiYEFVX3lxTE44Z2Y4X2VOWDlJLUFxSHJKVDZyVlE2V1VJOWxDcUMtaE15U2x0YUNXWkRkQU94a0x6eERIVlNpWDBMOE5PZloweGVVQ21VZzlaUGVLaFgyM3k0aVVlTnlmQQ?oc=5\n摘要: 2026超强厄尔尼诺年终观察｜最后一船棕榈油 ThePaper.cn\n\n[5] 厄尔尼诺1月触及顶峰！农产品要变天？ - 七禾网\n来源: 七禾网\n发布时间UTC: 2026-12-23T10:11:26+00:00\nURL: https://news.google.com/rss/articles/CBMiVEFVX3lxTFBWNEF0SGZrdHI0TF9DQmhGT0dkTFVnamF0UlBDWTVjcnlSRUxhZGFkRWx5blpCaUNIS1FtbUVURDAybFRZYUxrUGFsMXJhNFl1UTJKNQ?oc=5\n摘要: 厄尔尼诺1月触及顶峰！农产品要变天？ 七禾网\n\n[6] 厄尔尼诺持续增强：全球粮食供应面临威胁至2027年 - Medcom.id\n来源: Medcom.id\n发布时间UTC: 2026-12-24T08:03:56+00:00\nURL: https://news.google.com/rss/articles/CBMiZkFVX3lxTFBUUGE4X1A3N19DSlhRMHotRmhuaWZ2SWF0SWJKaGdzNEN3RENvYzJDTFc5b0t3Znh2S0pwbXhSNWwxWl9Ja2RSalduYkpINFUwWVNHRTRsV1JKWU5vWFpab0RCa0hTQQ?oc=5\n摘要: 厄尔尼诺持续增强：全球粮食供应面临威胁至2027年 Medcom.id\n\n[7] 海外研选 | 大米年内涨91%，摩根大通警告厄尔尼诺风险或仍被低估 - 财联社\n来源: 财联社\n发布时间UTC: 2026-12-21T11:59:22+00:00\nURL: https://news.google.com/rss/articles/CBMiSEFVX3lxTFBqWDlQQUNFVjAxY1FibEpsMVpaZ2M2ZjhCN3hocldnbkhTQVU0Z2ZWcmxCMnNnY0M0dlRJZW42eVRnTGlZLUU0Zg?oc=5\n摘要: 海外研选 | 大米年内涨91%，摩根大通警告厄尔尼诺风险或仍被低估 财联社\n\n[8] 棕榈油不够用了？印尼生物柴油战略遇考 - 腾讯新闻\n来源: 腾讯新闻\n发布时间UTC: 2026-12-22T09:30:58+00:00\nURL: https://news.google.com/rss/articles/CBMiVkFVX3lxTFB1bVN6VDdWRHkwYnlUSXktSHJjN3ZKMkJyRmQxRWctM2N1ZWpxVjlERzlCUVZsX3c1akxUampJcWNIck9jVnR2d3ZpLURObENZMk54ajB3?oc=5\n摘要: 棕榈油不够用了？印尼生物柴油战略遇考 腾讯新闻\n\n[9] 两大利好抵销库存增加冲击 棕油期货涨势延续 - KLSE Screener\n来源: KLSE Screener\n发布时间UTC: 2026-12-21T12:24:00+00:00\nURL: https://news.google.com/rss/articles/CBMi0AJBVV95cUxNM2ZGdHNFdUxYd3g2X0JuZC0yZVpGZTZqd3R5UnZHV01VX2tmTTJGUnE1U0NhblBCQ3hieU52Nml5WTBMaVYyZzJGSzRtS09kVFBkWV9oX252RElwNkM4YmlkbzJLNXpQNkVTeExybU1UUGlsRmhsMzdSY3ZOMXFsWURYaVljbk1MT2w4SzNYeDBoRkZnVTFQbmhEVzIwUTk4YlgyTEFEMXJBNVdjRUc0SldCMk1wVGxJa0VTMHVhc1Z2Nm5taUhOUlItUXA3WE96LXdmZTdISzc1VjJ0dm9pYXhBakRkTVNUaXhZNFVWWmJGSEJtdDk5ZGo5eC1DMUwwUjhranJ1Q0EySTRHLUpKaEhqN1V2aXpkZEQ0eWswMXdnYkhVS010S0NRbi1ubDF3Y2RwOFZHd3lBRFpYcG9tOHpEbVZSQ0lkWnVBdjZlUkc?oc=5\n摘要: 两大利好抵销库存增加冲击 棕油期货涨势延续 KLSE Screener\n\n[10] 布兰特原油实时价格与走势图｜Brent原油行情报价 - ThinkMarkets\n来源: ThinkMarkets\n发布时间UTC: 2026-12-23T13:18:00+00:00\nURL: https://news.google.com/rss/articles/CBMibkFVX3lxTE5RdU9nYXc2NGszRDg3NG5ueFp6RlVfaUJ0VmNoYXRFTjQ4RVBxTzlFeS1OWU9leDR0VTNDODFpVUMzT0JOOE5MYW54TWJCdGIwbFF6SjdvbVVkMFRlZEhFLTZzS01iOERsRktrWVBR?oc=5\n摘要: 布兰特原油实时价格与走势图｜Brent原油行情报价 ThinkMarkets",
   "symbol": "P0",
   "instrument_name": "棕榈油",
-  "api_latency_seconds": 19.3,
+  "api_latency_seconds": 21.9,
   "token_usage": {
-    "prompt_tokens": 15331,
-    "completion_tokens": 5315,
-    "total_tokens": 20646,
+    "prompt_tokens": 15523,
+    "completion_tokens": 5423,
+    "total_tokens": 20946,
     "prompt_tokens_details": {
-      "cached_tokens": 384
+      "cached_tokens": 640
     },
     "completion_tokens_details": {
       "reasoning_tokens": 0,
       "safety_tokens": 0
     },
-    "prompt_cache_hit_tokens": 384,
-    "prompt_cache_miss_tokens": 14947
+    "prompt_cache_hit_tokens": 640,
+    "prompt_cache_miss_tokens": 14883
   },
   "integrity": {
     "version": "deterministic-integrity-v2",
-    "checked_at_utc": "2026-12-24T18:17:47+00:00",
-    "score": 100,
-    "status": "passed",
-    "label": "通过",
-    "execution_allowed": true,
-    "evidence_confidence": 56,
-    "issues": [],
+    "checked_at_utc": "2026-12-25T00:54:01+00:00",
+    "score": 35,
+    "status": "blocked",
+    "label": "规则接管",
+    "execution_allowed": false,
+    "evidence_confidence": 62,
+    "issues": [
+      {
+        "code": "false_rsi_overbought",
+        "severity": "high",
+        "message": "文本声称 RSI 超买，但1小时 RSI 为 66.1。"
+      },
+      {
+        "code": "1小时_boll_mismatch",
+        "severity": "high",
+        "message": "文本的1小时布林位置与确定性计算不一致，当前应为上轨上方。"
+      }
+    ],
     "facts": {
       "realtime_price": 9445.0,
       "realtime_fetch_status": "live",
-      "realtime_fetched_at_utc": "2026-12-24T18:17:27+00:00",
+      "realtime_fetched_at_utc": "2026-12-25T00:53:39+00:00",
       "realtime_market_tick_time": "23:00:00",
       "daily_rsi14": 62.9,
       "one_hour_boll_position": "上轨上方",
@@ -193,16 +202,16 @@
   "analysis_pipeline": "live-quote-plus-cached-bars-v2",
   "input_freshness": {
     "realtime_fetch_status": "live",
-    "realtime_fetched_at_utc": "2026-12-24T18:17:27+00:00",
+    "realtime_fetched_at_utc": "2026-12-25T00:53:39+00:00",
     "realtime_market_trading_day": "2026-12-25",
     "realtime_market_tick_time": "23:00:00",
     "realtime_source": "Sina Market Center live request",
     "realtime_fetch_error": null,
     "cached_realtime_available_but_not_used": true,
-    "daily_updated_at_utc": "2026-12-24T13:42:11+00:00",
+    "daily_updated_at_utc": "2026-12-24T23:45:38+00:00",
     "daily_fetch_status": "live",
-    "intraday_updated_at_utc": "2026-12-24T13:42:11+00:00",
-    "news_updated_at_utc": "2026-12-24T13:42:09+00:00",
-    "contract_bridge_updated_at_utc": "2026-12-24T13:42:10+00:00"
+    "intraday_updated_at_utc": "2026-12-24T23:45:38+00:00",
+    "news_updated_at_utc": "2026-12-24T23:45:36+00:00",
+    "contract_bridge_updated_at_utc": "2026-12-24T23:45:36+00:00"
   }
 }

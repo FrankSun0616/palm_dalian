@@ -1,178 +1,225 @@
 {
-  "summary": "本次分析基准为北京时间2026-12-28 18:50:39，实时输入为 live：Y0 连续合约 realtime.price=8095，盘口 ticktime=15:03:38，涨跌幅 -2.08%（相对前结算价8267；相对前收盘8225为-1.58%）。该 tick 为今日日盘收盘后抓取，今晚夜盘尚未开始，行情处于盘后状态。1小时、4小时、日线三个尺度同向偏空，价格均位于各自布林通道下轨附近或下方，但1小时 RSI 28.17、4小时 RSI 31.83 已进入低位，日线 RSI 33.49 未达超卖，短线追空性价比不佳。综合判断为偏空但暂以观望为主，等待夜盘21:00开盘后确认。日线基准模型 model_validation 状态为 rejected（样本外无优势），历史结果不构成未来概率。Y0 连续合约映射到主力 Y2705（mapping_verified=true，主力持仓占比56.52%，与次主力Y2703价差91点、远月升水），下单前须在交易软件二次确认具体月份合约。本分析不构成投资建议。",
+  "summary": "基准时刻为北京时间2026-12-29 05:57:48（UTC 2026-12-28T21:57:48Z）。本次实时输入 realtime 为 live：Y0 连续合约 realtime.price=8157.0，盘口 ticktime=23:00:00（大商所交易日归属标签 2026-12-29，非未来日期），涨跌幅 -0.05%（相对前结算 8161）。该 tick 实际对应 2026-12-28 夜盘收盘，距分析基准约 7 小时，属于已收盘的最近有效盘口，不是当前刚成交报价。1小时/4小时最新 K 线时间标签虽为 2026-12-28 23:00 / 2026-12-29 11:15，但更新于 UTC 2026-12-28T20:39:27，均属缓存 K 线（延迟约 78 分钟），日线最新为 2026-12-28（延迟约 5 小时 18 分），舆情为历史搜索结果（2026-12-22 至 12-28）。当前连续合约映射实际主力 Y2705（映射已验证，主力稳定，次主力 Y2703 价差 +103 远月升水，持仓比 56.58% vs 22.23%，换月状态 stable）。多周期结论：日线空头趋势明确（收盘 8095 低于 MA10/20/60，RSI14 33.49 接近超卖但未达 30），1小时/4小时均在中轨下方、带宽温和扩张后略有收敛，实时价 8157 处于 1H 布林下轨 8090.9 与中轨 8234.45 之间偏下区域（约 25% 位置）、4H 下轨 8091.67 与中轨 8256.1 之间偏下区域（约 24% 位置）。综合为偏空但短线超跌反弹后的震荡：不宜追空、不宜激进做多。适用于下一交易时段（北京时间 2026-12-29 早盘 09:00-11:30）以观望为主，等待 8120-8130 企稳信号或反弹 8230-8250 受阻后的短空机会。model_validation 状态为 rejected（样本外无优势，期望值 -0.059R，胜率仅 37.66%），历史优势未被证实，本分析不把历史结果当作未来概率，且该日线基准模型不等同于当前日内方案。合约口径为 Y0 连续分析，下行下单需在交易软件对 Y2705 具体月份二次确认；不构成投资建议。",
   "bias": "偏空",
   "analysis": [
-    "1小时尺度：布林上轨8390.76、中轨8248.65、下轨8106.54，带宽3.45%；实时价8095位于下轨下方（数据标注“跌破下轨”），较下轨低约11点，处于通道极度下沿，价格未回归中轨。1小时 EMA20 为8227.82 且5根斜率 -0.65%，ADX 44.29 显示短线趋势强度较高，但1小时 RSI 28.17 已偏低，追空需防下轨附近的超跌反抽。",
-    "4小时尺度：布林上轨8419.24、中轨8257.2、下轨8095.16，带宽3.92%；实时价8095几乎贴住下轨（略低于下轨0.16点），数据标注“跌破下轨”，远离中轨约162点。4小时 EMA20 为8261.4 且斜率为负，但 ADX 仅16.74，趋势强度中等，意味着4小时更可能是震荡下行而非单边加速，反弹至中轨附近仍会构成压力。",
-    "日线尺度：以今日日线数据计算，价格8095低于 MA10 8254.1、MA20 8306.0、MA60 8623.03，均线空头排列；日线 RSI14 为33.49，接近超卖但未达30，不构成超卖信号。日线布林以20日波动估算，中轨约8306、下轨约8060附近（按给定日线数据推算），当前价处于通道下部贴近下轨区域；带宽近期因今日大跌而扩张，属于向下突破后带宽放大，而非收口回归。",
-    "实时价位置与盘口：realtime.price=8095，盘口 ticktime=15:03:38，涨跌幅 -2.08%（前结算8267），买一8095/12手、卖一8096/26手，买卖价差1点，盘口整体偏薄，反映盘后挂单稀疏而非真实成交活跃度；今日最高8285、最低8075，收在日内低位附近，全天振幅约2.5%，呈放量下行。",
-    "趋势与量能：日线成交量387003手，为20日均量的1.69倍，持仓量605442手较前一日548990手明显增加，属于放量增仓下跌，说明空头主动增仓而非多头减仓离场，偏空信号较强；但今日日盘已收，量能尚未包含今晚夜盘。1小时最新K线成交量466手、量比0.02，为盘后非活跃数据，不能作为量能确认。",
-    "支撑与压力：下方支撑关注今日低点8075与整数关口8000–8020区域（次主力Y2703、Y2709等远月今日低点参考）；上方压力先看1小时下轨8106–日内高8123，再看1小时中轨8248与4小时/日线中轨8257–8306一带，更强压力为日线MA10 8254与MA20 8306的叠加区。",
-    "多周期共振结论：1小时、4小时、日线均在布林中轨之下且贴近或跌破下轨，方向共振偏空；但1小时 RSI 28.17、4小时 RSI 31.83 处于低位，三个尺度均未出现回归中轨的确认信号，因此“顺势空”需等待反弹至压力位或跌破今日低点确认，“抄底多”缺乏企稳证据，暂不成立。"
+    "实时价位置：本次实时输入 realtime.price=8157.0（盘口 ticktime=23:00:00，涨跌幅 -0.05%），相对前结算 8161 贴水 4 元。1小时布林（中轨 8234.45、上轨 8378、下轨 8090.9）中，8157 位于中轨下方、下轨上方，距下轨约 66 点、距中轨约 77 点，处于通道约 23% 偏下区域；1小时 RSI 39.98，未超卖但偏弱，ADX 39.72 显示短线趋势强度仍不低。",
+    "1小时结构：1小时布林带宽 0.0349，由前期高位回落过程中温和扩张，但最近夜盘反弹使带宽略有收敛；价格在 12-28 白天跌破中轨并下探 8076 后，于夜盘回升重返下轨上方，属于跌破后的弱反弹而非突破中轨，中轨 8234 形成当日第一压力。1小时 EMA20=8216.69 且斜率 -0.007 向下，量能方面 1小时 volume_ratio20=0.0（缓存 K 线成交量字段异常/尾盘清淡），持仓变化 -4011 显示夜盘减仓反弹，反弹质量一般。",
+    "4小时结构：4小时布林上轨 8420.53、中轨 8256.1、下轨 8091.67，实时价 8157 位于下轨上方、中轨下方约 24% 位置，带宽 0.0398 较前值略微走平；4小时 RSI 39.2、ADX 19.81 偏弱，趋势强度不足；价格自 8398 高点回落跌破中轨后一直未收复中轨，4小时仍未出现回归中轨的确认。EMA20=8251.46 斜率向下，与 1小时中轨 8234 及 4小时中轨 8256 共同构成 8230-8260 区域的压力带。",
+    "日线布林/均线：日线收盘 8095 低于 MA10=8254.1、MA20=8306、MA60=8623.03，均线呈空头排列；日线 RSI14=33.49 接近超卖但未达 30 阈值（不得写成超卖）。日线 12-28 录得 -1.58%、成交量 387003（20日量比 1.69）、长下影（最低 8075 收 8095），显示 8075 一带有承接但空头动能仍主导。",
+    "日线布林与支撑压力：以最近日线波动测算，价格自 8500 高点一路回落至 20 日低点 8075，位于日线布林下轨附近偏下区域（下轨约 8050-8090 估算区间），带宽在下跌中走阔；日线尚未出现回归中轨（MA20≈8306，对应日线布林中轨附近）的任何迹象。关键支撑 8075/8090，上方压力 8225-8260（前收盘与4小时中轨），强压力 8306（MA20）。",
+    "趋势与量能共振：日线空头、4小时空头、1小时偏空但短线超跌反弹，三尺度方向一致偏空，但 1小时/4小时均处于下轨附近，追空风险回报不佳；12-28 放量下跌（量比 1.69）说明空头主动性强，但尾盘收出下影与夜盘小幅反弹，需防短线技术性修复。综合判断为偏空震荡，反弹至中轨压力带受阻才是较优空点。",
+    "合约与流动性提示：Y0 映射实际主力 Y2705（priced 8157 与连续一致，映射已验证），次主力 Y2703 价差 +103（远月升水，spread_ratio 1.26%），主力持仓占比 56.58% vs 次主力 22.23%，换月稳定（roll_score 22）。盘口 bid 8157×8 / ask 8158×189，卖压略厚，实盘下单需对 Y2705 具体月份与盘口深度二次确认；连续合约不等于可直接下单的具体月份合约。"
   ],
   "intraday_strategy": {
     "bias": "偏空",
-    "entry": "反抽做空为主：今晚夜盘21:00开盘后，若价格反抽至8120–8160区域（1小时下轨8106上方、日内高8123附近）承压且1小时不站上8248中轨，可轻仓试空，入场参考8120–8160；若开盘直接跌破8075并放量收于8070下方，可小仓位顺势追空，入场参考8060–8075。",
-    "stop": "反抽空单止损8190（8120–8160入场区间上方约30–70点，超过1小时下轨并接近4小时下轨上方）；跌破追空止损8130（约回到今日日内高位下方）。",
-    "take_profit": "首目标8030（接近整数关口下方），第二目标7980（按今日日内跌幅延伸估算）；触及首目标后可减仓并推保护。",
-    "invalidation": "若1小时收盘重新站上8248中轨（1小时布林中轨）或4小时收盘回到8257中轨上方，则空头思路失效，转为观望；若价格在8075–8100形成明确止跌企稳形态（如1小时连续两根阳线收复8106并站稳），空单离场。",
-    "notes": "适用今晚夜盘21:00–23:00，若夜盘未触达入场区间则次日早盘09:00–11:30继续观察，不追单。以实时价8095为基准，当前价已在下轨下方且1小时 RSI 28.17、4小时 RSI 31.83 偏低，不宜直接市价追空。Y0为连续合约，实际下单请使用Y2705并在交易软件二次确认月份与盘口。夜盘成交薄，慎用市价单，注意主力持仓占比56.52%、远月升水91点的结构。模型样本外无优势，本策略不保证胜率。"
+    "entry": "观望优先。若早盘反弹至 8230-8250（1小时中轨 8234 / 4小时中轨 8256 / 前收盘 8225 压力带）受阻并出现1小时阴线吞没或长上影，可轻仓短空；若早盘直接下探 8100-8120 并快速收回、1小时收盘站回 8120 上方且放量，则不追空，转为区间观望或等待 8157 附近企稳的短线多（需严格止损，非主策略）。",
+    "stop": "短空止损设在 8265 上方（高于 4小时中轨 8256.1 与 EMA20 8251.46 之外，对应 1小时 ATR14 49.5 的约 1.5 倍缓冲）；短线多止损设在 8085 下方（低于 1小时布林下轨 8090.9 与日低 8075）。所有止损为参考点位，非保证成交。",
+    "take_profit": "短空第一目标 8120（夜盘低点区），第二目标 8090-8095（1小时/4小时布林下轨与12-28收盘区），第三目标 8075（20日低点）；短线多第一目标 8225-8240（1小时中轨下沿），第二目标 8300（日线 MA20 附近）。",
+    "invalidation": "短空失效条件：1小时收盘站上 8260 且持稳、或4小时收盘突破 8270，则空头逻辑失效应离场；短线多失效条件：跌破 8075 且不能快速收回，则多头逻辑失效。此外若实时盘口（realtime）价格与上述区间出现 >1% 跳空缺口，需重新评估而非机械执行。",
+    "notes": "适用时段：北京时间 2026-12-29 早盘 09:00-11:30 为主，午盘 13:30-15:00 视早盘走势延续执行；今晚夜盘（21:00-23:00）已发生并收盘（ticktime 23:00:00、涨跌 -0.05%），不作为下一执行时段。以 realtime.price=8157 为基准，注意当前为收盘缓存价而非开盘后即时价，开盘前需刷新盘口。model_validation 为 rejected（历史无优势），日内执行须完全依赖价格行为与止损纪律，不可依赖历史胜率。所有点位为连续合约口径，实盘请对应 Y2705 并在交易软件二次确认；不构成投资建议。"
   },
   "decision_frame": {
-    "confidence": 58,
-    "regime": "日线级别空头趋势中的放量增仓下跌，1小时/4小时低位贴下轨，属于顺势偏空但短线超跌待修复的组合。",
-    "edge": "边缘主要来自多周期布林中轨之下的方向共振与放量增仓，但1小时与4小时 RSI 偏低削弱了即时追空的性价比，因此仅支持“反弹承压后做空”而非市价追空。",
-    "no_trade_condition": "1）夜盘开盘后价格未反抽至8120–8160且未跌破8075，区间内震荡时不交易；2）1小时收盘站上8248中轨或4小时站上8257中轨则转入观望；3）若以8095现价直接追空且首目标8030，盈亏比约(8095-8030)/(8190-8095)=0.68，低于1.5，不得在此位置追空；4）Y2705下单软件未二次确认、盘口价差异常扩大或流动性明显不足时不交易。",
+    "confidence": 48,
+    "regime": "日线空头趋势 + 1小时/4小时超跌震荡（偏空但下轨附近，追空性价比低）",
+    "edge": "中等偏弱。多周期方向偏空但价格贴近1小时/4小时布林下轨，实时价 8157 已从日低 8075 反弹约 82 点，短线追空风险回报不足；优势主要来自反弹至 8230-8260 压力带后的回落机会，而非当前价直接开仓。",
+    "no_trade_condition": "首目标盈亏比低于1.5：若在 8157 附近直接做空、止损 8265、首目标 8120，风险约 108 点、收益约 37 点，盈亏比约 0.34（远低于1.5），因此当前价（8157）附近禁止立即开空；同理 8157 直接做多至 8230、止损 8085，风险约 72 点、收益约 73 点，盈亏比约 1.01 亦不足 1.5。故在价格未进入 8230-8250（空）或 8100-8120 缩量企稳（多）区间前，维持不交易/观望。另：mapping_verified=true 但若下单软件无法确认 Y2705 具体月份或盘口深度异常，列为不交易条件；输入为缓存 K 线/收盘盘口，开盘前未刷新实时价亦不交易。",
     "long_case": {
-      "trigger": "价格下探8000–8030后出现1小时放量长下影或连续两根阳线收复8106下轨，且1小时 RSI 从28回升至35以上。",
-      "entry_zone": "8000–8040企稳后的右侧入场，参考8020附近。",
-      "stop": "7960（跌破8000关口下方40点）。",
+      "trigger": "早盘下探 8100-8120 后快速收回，1小时收盘站回 8120 上方且出现放量阳线，或 4小时在 8090 下轨附近形成长下影锤子线。",
+      "entry_zone": "8100-8130",
+      "stop": "8085",
       "targets": [
-        "8106（1小时下轨）",
-        "8248（1小时中轨）"
+        "8225-8240（1小时中轨下沿）、8300（日线 MA20 附近）"
       ],
-      "invalidation": "跌破7960或反弹至8106后再度收阴吞没前一根阳线。",
-      "risk_reward": "以8020入场、7960止损、首目标8106计算约1.43，低于1.5，因此多头仅在企稳信号明确、且以第二目标8248计算（盈亏比约3.8）时方可考虑，首目标不满足则不开仓。"
+      "invalidation": "跌破 8075 且不能快速收回；1小时收盘低于 8080。",
+      "risk_reward": "按入场 8115、止损 8085（风险30）、首目标 8235（收益120），盈亏比约 4.0（需触发条件成立才成立；若在 8157 直接做多则盈亏比仅约1.01，不满足，故须等回落区）。"
     },
     "short_case": {
-      "trigger": "夜盘反抽至8120–8160承压，或放量跌破8075今日低点。",
-      "entry_zone": "反抽空8120–8160；破位追空8060–8075。",
-      "stop": "反抽空8190；破位追空8130。",
+      "trigger": "早盘反弹至 8230-8250 压力带后受阻，1小时出现阴线吞没或长上影且量能配合，或 4小时在中轨 8256 附近遇阻回落。",
+      "entry_zone": "8230-8250",
+      "stop": "8265",
       "targets": [
-        "8030",
-        "7980"
+        "8120、8090-8095、8075"
       ],
-      "invalidation": "1小时收盘站上8248中轨或4小时站上8257中轨。",
-      "risk_reward": "以8140入场、8190止损、首目标8030计算约2.2，满足不低于1.5的要求；追空方案以8070入场、8130止损、8030目标约0.67，不达标，故仅在反抽方案中执行。"
+      "invalidation": "1小时收盘站上 8260 且持稳；4小时收盘突破 8270。",
+      "risk_reward": "按入场 8240、止损 8265（风险25）、首目标 8120（收益120），盈亏比约 4.8；第二目标 8095（收益145），盈亏比约 5.8。按 8157 直接做空则首目标盈亏比约0.34，不满足，故须等反弹区。"
     },
     "event_risks": [
-      "外部大豆天气与贸易消息可能通过进口大豆成本传导至豆油，如巴西天气风险、中阿大豆贸易与货币互换讨论、印尼大豆政策与价格传闻，均为搜索摘要级信息，未经原始报告核实；夜盘流动性偏低时消息易放大波动。"
+      "南美天气炒作与美豆连涨（导油网2026-12-22）：若天气升水延续，可能带动豆油反弹至 8230-8300 压力带，短空需防踏空拉升。",
+      "春节备货预期：备货题材可能阶段性支撑现货与远月，弱化单边空头逻辑。",
+      "原油与生柴政策关联：布伦特原油相关报道（2026-12-25 约103美元、2026-12-27 美伊俄乌局势巨震）显示能源波动大，豆油通过生柴需求受间接扰动，可能放大日内振幅。",
+      "美中关税与贸易政策（RFI 2026-12-25 报道关税战暂缓难解科技对抗）：若贸易政策出现新表述，豆系进口成本与情绪可能快速变化。",
+      "合约换月与流动性：主力 Y2705 稳定但次主力价差 103（远月升水），若换月信号增强，连续合约跳空风险需同步评估。"
     ],
     "data_limits": [
-      "realtime为live但ticktime=15:03:38为日盘收盘后抓取，今晚夜盘21:00尚未开盘；1小时/4小时/日线数据更新于10:01:33 UTC，距分析时刻约49分钟，属于盘后缓存K线而非实时成交；今日日线尚未包含夜盘。日线基准模型model_validation状态为rejected，样本外无优势，不可作为未来概率。Y0为连续合约，映射Y2705需下单软件二次确认。"
+      "realtime 为 live 但 ticktime=23:00:00，实为 2026-12-28 夜盘收盘价，距分析基准（北京时间 2026-12-29 05:57:48）约 7 小时，非当前刚成交报价；早盘开盘前需刷新。",
+      "1小时/4小时 K 线更新于 UTC 2026-12-28T20:39:27，属缓存延迟约 78 分钟，且 volume_ratio20=0.0 显示尾盘成交量字段异常，量能判断受限。",
+      "日线最新为 2026-12-28，延迟约 5 小时 18 分；舆情为 2026-12-22 至 12-28 历史搜索结果，非实时快讯。",
+      "Y0 为连续合约分析口径，非可直接下单的具体月份；model_validation=rejected（样本外无优势），历史结果未证实，不得当作未来概率。",
+      "分析基准时刻 2026-12-29 05:57:48 时夜盘已收盘，'今晚夜盘'已发生，策略仅适用于下一交易日 2026-12-29 早盘/午盘；所有点位为参考，不构成投资建议。"
     ]
   },
   "news_impact": [
-    "[利多] CBOT大豆因巴西天气风险上涨（AASTOCKS，2026-12-24）：若南美产区天气风险持续，美豆及进口大豆成本抬升，理论上通过压榨原料成本传导对国内豆油形成成本支撑；但该消息发布于12月24日且为摘要级，尚未在今日盘面中体现为支撑，需关注后续南美降雨预报是否逆转。",
-    "[中性] 中国口粮自给与饲料油料进口结构（新浪财经，2026-12-27）：该文属宏观产业结构讨论，无具体价格或供需数据，对豆油短期定价影响有限，仅提示国内油料对外依存度高、进口成本敏感，属于背景性信息。",
-    "[中性] 中阿大豆牛肉可对接中方需求与货币互换（News.QQ.com，2026-12-23）：若贸易推动南美大豆对华出口路径变化，中长期可能改变进口成本结构，但当前仅为外交与贸易议题讨论，未涉及具体数量与价格，对豆油日内方向无直接可交易影响。",
-    "[中性] 印尼计划2029年停止进口并出口大豆（每日印尼，2026-12-25）：属于长周期产业规划，远月影响为主，且印尼主要涉及大豆而非豆油，对国内豆油期货短期定价影响甚微，仅作为全球大豆贸易格局的远期变量记录。",
-    "[利空] 大豆价格飙升挤压印尼豆豉生产商利润（IDNFinancials，2026-12-28）：东南亚大豆价格高企反映全球豆类成本抬升，理论上对豆油成本偏多；但该文强调需求端受抑制，可能削弱压榨与油脂需求，对豆油方向影响中性偏谨慎，不能直接推导为利多，属间接推断。",
-    "[中性] 综合舆情定性：以上五条搜索均为摘要级信息，无一提供国内豆油库存、开机率或现货基差等直接驱动，且均非今日发布，证据强度不足以改变技术面偏空判断，交易决策仍应以量价结构与实时盘口为准。"
+    "[利多] 导油网 2026-12-22 报道南美天气炒作启动、美豆四连涨并叠加春节备货，逻辑链条为天气升水→美豆成本抬升→国内豆油进口成本与备货需求预期改善，对豆油构成阶段性支撑；但该舆情为 12-22 历史搜索，已滞后约 6 天，且当前盘面 12-28 放量下跌至 8095，说明市场暂未充分反映或已消化，需观察早盘是否借题材在 8230 一带形成反弹压力而非立即转多。",
+    "[利空] 日线 12-28 录得 -1.58%、成交量 387003（20日量比 1.69）、收盘 8095 跌破 MA10/20，说明空头主动性在最近交易日占优；这与备货与天气题材形成对冲，说明当前价格更多由资金与趋势主导。对豆油短线偏空，但跌至 8075 后收回，需防消息面反复放大波动。",
+    "[中性] RFI 2026-12-25 报道美中关税战暂缓难解科技对抗，属于贸易政策与地缘层面的背景信息，未直接给出豆系具体数据；逻辑上影响大豆进口预期与风险偏好，方向不确定，需跟踪是否出现新的关税或采购表述，对豆油短线视为中性扰动。",
+    "[利空] 新浪财经/News.QQ 等 2026-12-23 至 12-27 报道涉及中国口粮自给、大豆牛肉对接与中阿货币互换等宏观贸易题材，无直接豆油供需数据；其含义是进口来源多元化、供给端预期宽松，对豆油上行形成弱压制，但证据链间接，仅列为中性偏空的背景因素。",
+    "[中性] 原油相关报道（Moomoo 布伦特主连走势 2026-12-22、汽车之家 2026-12-25 油价冲上103美元、Mitrade 2026-12-27 美伊俄乌局势致原油巨震）显示能源波动剧烈；逻辑链条为原油→生柴需求→豆油间接受益，但方向随油价摇摆，对豆油影响为中性且可能放大日内振幅，短空需预留波动空间。",
+    "[中性] 印尼计划2029年停止进口并出口大豆（每日印尼 2026-12-25）及大豆价格飙升挤压印尼豆豉生产商（IDNFinancials 2026-12-28）为区域大豆供需信息，时间跨度与政策落地远期长，对当前豆油盘面影响有限，列为中性背景；若印尼政策预期强化全球大豆贸易重构，中长期或影响豆系情绪，需持续跟踪。"
   ],
   "news_articles": [
     {
-      "title": "CBOT大豆上涨，因巴西天气风险显现",
-      "source": "AASTOCKS.com",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNUFBIMmliOURZZloyaG5sR3hWNk9RTUsxSlZWTXNzT3NwVmFSZTktRFptVk4tLUZYWTMwUFVOUzBRZEs4dDQ5TGtybUhXN2lvcU5NQjNUZW95OFNfV01XclM4TXJpeTZwSGxBRWdLb21LMnZVeTVlR1EzX29hR29NLXdBb1c?oc=5",
-      "detail": "摘要显示CBOT大豆因巴西天气风险显现而上涨，发布时间为UTC 2026-12-24 00:04。该信息属于外盘大豆成本端驱动，若南美天气风险持续将通过进口大豆压榨成本向豆油传导。搜索结果仅提供标题与摘要，未给出具体涨幅、降雨偏差或产区数据，需以原始报道核实。",
+      "title": "南美天气炒作启动，美豆四连涨，恰逢春节备货，国内豆油行情怎么看？",
+      "source": "导油网",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE84WkdnbzhFRTNxc2tDVlFRcHZPdi13VmFfcDR4U3N4TGR4N3kwM3loY3VrcWZhYnE0SzAyazBJaU5uYmVDYzF3d2lnT1RhMThvbU5xVGxsS0lWRGhjMERDSw?oc=5",
+      "detail": "导油网于UTC 2026-12-22T07:02:26发布，指出南美天气炒作启动、美豆出现四连涨，并叠加春节前备货窗口，提出对国内豆油行情的探讨。文章属于题材性分析，未提供具体供需数字，但明确传递成本端（美豆）与需求端（备货）双向支撑的市场预期。该信息为历史搜索，已滞后约6天，需与当前盘面对照。",
       "impact": "利多"
     },
     {
       "title": "同为十四亿人口，中国口粮自给并进口饲料油料，印度为何出口粮食",
       "source": "新浪财经",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE92MjhpSUlyZ3JVQVRTTjkyUXhCWWpXUTI0MkF0YlUweUlzZlVtYzFQWWhqQTNOYlN1dTBXWTNKTk00UHVDVzVEWXRkYnpyZ0hjMWRqbnNqVlNWa2xMblJGT3RHc0p5RHBESG1YbUNONA?oc=5",
-      "detail": "发布时间为UTC 2026-12-27 00:44:14，内容为比较中印粮食自给与进口结构的宏观讨论。文章强调中国在口粮自给的同时依赖进口饲料与油料，指向国内对进口大豆的持续需求。该文不含具体供需数字或价格预测，属背景性解读，对豆油短期定价影响中性。",
+      "detail": "新浪财经于UTC 2026-12-27T00:44:14发布，对比中国口粮自给、进口饲料油料与印度粮食出口的结构差异。文章为宏观粮食安全与贸易结构讨论，未给出豆油具体数据，对豆系影响为间接背景。时间较新但关联度较弱，不宜作为方向依据。",
       "impact": "中性"
     },
     {
       "title": "大豆牛肉可对接中方需求，中阿货币互换，跳出美元单一循环",
       "source": "News.QQ.com",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1HeTBMNHd3SG05aUpkX0NJVFR2OXFuLW5saW5vUWZJNHluSUZTUVNFN3R1UUNpN1pxNWw3MFlidUJqckVuZ1FFWDdsbXZKREVZRE1LdlVn?oc=5",
-      "detail": "发布时间为UTC 2026-12-23 22:10:21，内容涉及阿根廷大豆牛肉可对接中方需求以及中阿货币互换安排。若贸易便利化推进，长期可能影响南美大豆对华出口成本与结算方式。当前信息为外交贸易议题，未披露具体进口数量、价格或时间表，对豆油短期方向无直接可交易含义。",
+      "detail": "News.QQ.com于UTC 2026-12-23T22:10:21发布，讨论大豆与牛肉对接中方需求及中阿货币互换安排。逻辑上涉及大豆进口来源多元化与结算方式变化，可能影响供给端预期，但未给出采购量或时间表等具体数据。对豆油为间接偏空背景，证据链不完整。",
       "impact": "中性"
     },
     {
       "title": "印尼计划2029年停止进口并出口大豆",
       "source": "每日印尼",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAyWEVzVDFnbHh1TVhMU2xuRDFSdTZIOGtrRzBwLUFmb0FyZ3dnYlZyX2htdXJpdHBwQ3pJU3pJdU5SRnlOYmVQb0txZXJzWHpiejhYNUFkNHdUcmc?oc=5",
-      "detail": "发布时间为UTC 2026-12-25 06:56:00，报道印尼计划在2029年停止进口并转向出口大豆。该规划时间跨度较长，且印尼在大豆贸易中并非核心定价力量，主要影响远期全球大豆贸易格局。对当前国内豆油期货的短期供需与价格几乎无直接传导。",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAyWEVzVDFnbGd4dU1YTFNlblIxRDFSdTZIOGtrRzBwLUFmb0FyZ3dnYlZyX2htdXJpdHBwQ3pJU3pJdU5SRnlOYmVQb0txZXJzWHpiejhYNUFkNHdUcmc?oc=5",
+      "detail": "每日印尼于UTC 2026-12-25T06:56:00发布，报道印尼计划在2029年停止进口并转向出口大豆。政策落地时点远在2029年，对当前豆油盘面影响有限，但若市场提前交易全球大豆贸易流重构，或对大豆与油脂情绪形成远期扰动。当前列为中性远期背景。",
       "impact": "中性"
     },
     {
       "title": "大豆价格飙升挤压印尼豆豉生产商，利润空间收窄",
       "source": "IDNFinancials",
       "url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxQTGFuLS1JTm5YSW9Yd3ZpWjljNTZTRlpxUU9ObnFVMXlFVnd3bG1TTnMwTjQxMFduMEZETjhKVmp6amlFcDFSbTVVUngzRzRSdW9hcGhadWhuS3hHTUV0cGEtLXBmZVpzbnhSSUt5UW1QdkVudnV2NlY4VjN2LW9IeDd3UlZISkxZa29FakF0WXpUYm9zOENSZU5fb0F4NUZPa3NFS0VONVFKcnlYZ1NKN0ZWLU54ZWdBWjIybTBFTjJWalFuSEw5dExoWmNlYVVGN0oyQjVyX3pnQnRQdkpWWVNsZ0ZyUUtGeWhDSEFRLUpVQnE0Nlk5MUFpLXBJSW8xN2VKdm1wMk1QMWoxbW02QTB4eEFnRkxrSDFkQ0pKNHlQcUI0elNHUVVlTnYyZ21TcTBqWnloVXFydUYxdG9NaWYxR3RXM0hVVU5wQTNrVE0waXM?oc=5",
-      "detail": "发布时间为UTC 2026-12-28 01:00:00，报道东南亚大豆价格飙升挤压印尼豆豉生产商利润。文章反映原料成本上行对下游需求形成抑制，属需求端负面信号。对豆油而言，成本端偏多与需求端偏空相互抵消，无法据此给出明确方向，需结合国内压榨与库存数据判断。",
+      "detail": "IDNFinancials于UTC 2026-12-28T01:00:00发布，指出大豆价格飙升挤压印尼豆豉生产商利润。该报道侧面印证全球大豆价格处于相对高位，与美豆走强背景一致，对豆油成本端构成潜在支撑。但属区域消费端现象，未给出豆油直接数据，影响为中性偏背景。",
+      "impact": "中性"
+    },
+    {
+      "title": "美国专栏 - 美中关税战暂缓难解科技对抗",
+      "source": "RFI",
+      "url": "https://news.google.com/rss/articles/CBMixAJFVX95cUxPMExhVG9ESExYWVVhTklTX2VMOGIzRWpURE15RHRMN2U2SngxOF9zS2V0LU90eW1XRlFtNXdVNERHZVVuUVRxeEU4VUl2WHpaY2dkdW9VZ29XSTM1S2lyUkFPdUpoSU1PeGgxcFJ5WWxOakN6ZDdtY0ZOWFdTSnJKc01YRlk1Q3ZraDhtRG12aU85YWZkT2s1UkQwQnJDbXU3b0c0Ym94alNmVTdzaHRsT2xWa3BvbmRENW5hamtaZk5lOEVKM0cyd21SaUZ1djkzb2Jvc2h4LXJnejU0cXhDb1E3MTdfSE1uM1lQT3pPXzVEbkJ3Y21zTC12cVd4MUxhdDFBOUttaThWa1NqdjREV2VPTF9BbTB1Z2ZxMmJUNUI3WU95b0VNaldfTEVSSG9KWk1kSngyMUg2dEdWTjdJZWFiam4?oc=5",
+      "detail": "RFI于UTC 2026-12-25T10:55:23发布，栏目讨论美中关税战暂缓但科技对抗难解。文章为地缘与贸易政策评论，未提及大豆或豆油具体数据；逻辑上关税缓和预期可能降低进口成本扰动，但科技对抗延续令风险偏好不确定。对豆油方向影响中性，需关注后续是否出现农产品相关表述。",
+      "impact": "中性"
+    },
+    {
+      "title": "布伦特原油(现金)期货主连 (2703) (BZMAIN) 期货即時走势",
+      "source": "Moomoo",
+      "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxQa0dadDN5NGNIZlBjTUcxVjdUTkVCaHU2UXN6Si1EVm45NHE5OVV1dTNhVlQ2dGpjYXB2M21OOURlb2RkMmR1R0U1STR5Ql9pN3AtNTBfRk55V1VnTVp3dld6ZFVsdlRieFdMSDRsajFSOTFKZDBFWWZPbFdQdTBMMXFrcVdSOGRKeFE5aGd1Zi1RRi1xdlFqUHpIalYyZGhsWDZURzVweTBFOVVVYTFmZGJDSXdWejQzUElkSHhHQlNuM01uUXhFWGRhZWRDd1hWZUpOSVJZS1hBWWVfSHRoenpjTFdTSV9ZVlZXR21NWDBHazQ4Y2NiYWJYblJpcVpkTy1UU25HdWRfaktwczdLMzkzM01NaU9LZXRGOU9jeFNWVng3ZmxNU09LRnJvOVkwdnF3MUxueU9PUQ?oc=5",
+      "detail": "Moomoo于UTC 2026-12-22T02:03:00发布布伦特原油（现金）期货主连行情页。原油是生柴与油脂间接受益链条的关键变量，油价走强理论上抬升生柴掺混经济性、间接支撑豆油。但页面为走势工具而非分析，未提供明确方向结论，对豆油影响为中性偏波动源。",
+      "impact": "中性"
+    },
+    {
+      "title": "年终盘点之大宗商品：地缘冲突、美联储转鹰与AI热潮交织！能源与贵金属“一喜一悲”，工业金属上演“锌强铜弱”",
+      "source": "同花顺财经",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5GUlFBZWFkM0VLTFdkenBDVFpNZ3UzdF9Wa1I4eGhyT2swbW5zSzlENGRJWUE2Z2FET0NsS2FUazFUTmlUTElaNFZqOG4yRDlLMXhqWUpLUFFYUmM4OFJxX3pB?oc=5",
+      "detail": "同花顺财经于UTC 2026-12-27T14:27:02发布大宗商品年终盘点，总结地缘冲突、美联储转鹰与AI热潮对能源、贵金属及工业金属的分化影响。文中提及美联储转鹰与能源波动，逻辑上通过宏观风险偏好与美元路径间接影响豆系，但未涉及豆油具体数据。对豆油为中性宏观扰动，若美元走强或压制大宗商品估值。",
+      "impact": "中性"
+    },
+    {
+      "title": "国际油价深夜大涨，布伦特单价冲上103美元，油价能否下调已成谜",
+      "source": "汽车之家",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5zcUhhcVVXSTlKY0NEcUJpOXRnUzhIZjFVdEpIbmF6MlZoWEU0TlhETU13WUkwZEFYU1AwX3pTZlJrbkZmOC04b1V2QjhPbTZJOXdjRHhzVW5rTW8?oc=5",
+      "detail": "汽车之家于UTC 2026-12-25T09:24:44发布，称国际油价深夜大涨、布伦特单价冲上103美元，油品调价前景存疑。原油走强理论上有利于生物柴油需求并间接支撑豆油，但同时抬升整体通胀与波动预期。该报道为油价相关转述，非豆油直接数据，对豆油为中性偏间接利多。",
+      "impact": "中性"
+    },
+    {
+      "title": "美伊、俄乌局势现转机？多空博弈，原油价格巨震！",
+      "source": "Mitrade",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNMXUxRDAxUHZOVEMwQnI4c1JxSERpb1phTVcydEZFUGFsQXFsVFNYZGNjY09mUElXWS1sZlNzV002Um4xNElxdVh5cGxOZGoyeDF0QlBqU2hCMDI0Y0szcWphSnNNSmN1Zm1JZjlpT2FFMG5fNzRjNENjMEo2VEpWTnhhaw?oc=5",
+      "detail": "Mitrade于UTC 2026-12-27T14:28:00发布，讨论美伊、俄乌局势出现转机背景下原油多空博弈与价格巨震。原油剧烈波动通过生柴需求与风险偏好间接传导至豆油，可能放大日内振幅，但不构成明确方向。对豆油列为中性，提示短线策略需为油价相关波动留出止损缓冲。",
       "impact": "中性"
     }
   ],
   "watch_levels": {
-    "support": 8030.0,
-    "resistance": 8123.0
+    "support": 8075.0,
+    "resistance": 8234.0
   },
   "normalization_warnings": [],
-  "risk_note": "本分析基于用户提供的实时盘口、1小时/2小时/4小时/日线数据及搜索结果，不构成投资建议。Y0为连续合约分析口径，实际交易请以Y2705为主力并对月份、盘口和保证金进行交易软件二次确认；次主力Y2703与主力价差91点、远月升水，跨月结构需另行评估。realtime 为 live 但 ticktime 15:03:38 系日盘收盘后抓取，今晚夜盘21:00尚未开始，1小时/4小时/日线为盘后缓存K线，存在约49分钟延迟。日线基准模型 model_validation 状态为 rejected（样本外无优势），历史命中率与期望值不代表未来概率。舆情均为摘要级且多为数日前信息，未经原始报告核实，事件驱动存在突发反转风险。",
+  "risk_note": "本分析基于用户提供的数据与指定舆情搜索结果的公开信息，基准时刻为北京时间2026-12-29 05:57:48；realtime.price=8157、盘口 ticktime=23:00:00、涨跌幅 -0.05% 为本次 live 实时输入，但对应2026-12-28夜盘收盘，距基准约7小时，1小时/4小时K线与日线均为缓存数据（延迟约78分钟至5小时18分），开盘前须刷新。Y0为连续合约分析口径，非可直接下单具体月份，映射主力 Y2705 需在交易软件二次确认；model_validation 为 rejected（样本外无优势），历史表现不是未来概率。本内容仅用于风险分析与信息整理，不构成任何投资建议；期货交易存在杠杆与波动风险，请独立判断并严格止损。",
   "source": "DeepSeek API",
   "model": "deepseek-v4-flash",
   "thinking_mode": "disabled",
   "reasoning_effort": null,
   "deepseek_mode": "no-thinking",
   "status": "ok",
-  "generated_at_utc": "2026-12-28T10:50:59+00:00",
+  "generated_at_utc": "2026-12-28T21:58:18+00:00",
   "latest_date": "2026-12-28",
-  "realtime_price": 8095.0,
-  "realtime_note": "实时行情截至 2026-12-28 15:03:38，当前价 8095，涨跌 -2.08%",
+  "realtime_price": 8157.0,
+  "realtime_note": "实时行情截至 2026-12-29 23:00:00，当前价 8157，涨跌 -0.05%",
   "realtime_input": {
     "status": "live",
-    "fetched_at_utc": "2026-12-28T10:50:39+00:00",
-    "market_trading_day": "2026-12-28",
-    "market_tick_time": "15:03:38",
+    "fetched_at_utc": "2026-12-28T21:57:48+00:00",
+    "market_trading_day": "2026-12-29",
+    "market_tick_time": "23:00:00",
     "source": "Sina Market Center live request",
     "cached_quote_used": false
   },
-  "news_summary": "[1] CBOT大豆上涨，因巴西天气风险显现 - AASTOCKS.com\n来源: AASTOCKS.com\n发布时间UTC: 2026-12-24T00:04:00+00:00\nURL: https://news.google.com/rss/articles/CBMihAFBVV95cUxNUFBIMmliOURZZloyaG5sR3hWNk9RTUsxSlZWTXNzT3NwVmFSZTktRFptVk4tLUZYWTMwUFVOUzBRZEs4dDQ5TGtybUhXN2lvcU5NQjNUZW95OFNfV01XclM4TXJpeTZwSGxBRWdLb21LMnZVeTVlR1EzX29hR29NLXdBb1c?oc=5\n摘要: CBOT大豆上涨，因巴西天气风险显现 AASTOCKS.com\n\n[2] 同为十四亿人口，中国口粮自给并进口饲料油料，印度为何出口粮食 - 新浪财经\n来源: 新浪财经\n发布时间UTC: 2026-12-27T00:44:14+00:00\nURL: https://news.google.com/rss/articles/CBMib0FVX3lxTE92MjhpSUlyZ3JVQVRTTjkyUXhCWWpXUTI0MkF0YlUweUlzZlVtYzFQWWhqQTNOYlN1dTBXWTNKTk00UHVDVzVEWXRkYnpyZ0hjMWRqbnNqVlNWa2xMblJGT3RHc0p5RHBESG1YbUNONA?oc=5\n摘要: 同为十四亿人口，中国口粮自给并进口饲料油料，印度为何出口粮食 新浪财经\n\n[3] 大豆牛肉可对接中方需求，中阿货币互换，跳出美元单一循环 - News.QQ.com\n来源: News.QQ.com\n发布时间UTC: 2026-12-23T22:10:21+00:00\nURL: https://news.google.com/rss/articles/CBMiVkFVX3lxTE1HeTBMNHd3SG05aUpkX0NJVFR2OXFuLW5saW5vUWZJNHluSUZTUVNFN3R1UUNpN1pxNWw3MFlidUJqckVuZ1FFWDdsbXZKREVZRE1LdlVn?oc=5\n摘要: 大豆牛肉可对接中方需求，中阿货币互换，跳出美元单一循环 News.QQ.com\n\n[4] 印尼计划2029年停止进口并出口大豆 - 每日印尼\n来源: 每日印尼\n发布时间UTC: 2026-12-25T06:56:00+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTFAyWEVzVDFnbHh1TVhMU2xuRDFSdTZIOGtrRzBwLUFmb0FyZ3dnYlZyX2htdXJpdHBwQ3pJU3pJdU5SRnlOYmVQb0txZXJzWHpiejhYNUFkNHdUcmc?oc=5\n摘要: 印尼计划2029年停止进口并出口大豆 每日印尼\n\n[5] 大豆价格飙升挤压印尼豆豉生产商，利润空间收窄 - IDNFinancials\n来源: IDNFinancials\n发布时间UTC: 2026-12-28T01:00:00+00:00\nURL: https://news.google.com/rss/articles/CBMi0wJBVV95cUxQTGFuLS1JTm5YSW9Yd3ZpWjljNTZTRlpxUU9ObnFVMXlFVnd3bG1TTnMwTjQxMFduMEZETjhKVmp6amlFcDFSbTVVUngzRzRSdW9hcGhadWhuS3hHTUV0cGEtLXBmZVpzbnhSSUt5UW1QdkVudnV2NlY4VjN2LW9IeDd3UlZISkxZa29FakF0WXpUYm9zOENSZU5fb0F4NUZPa3NFS0VONVFKcnlYZ1NKN0ZWLU54ZWdBWjIybTBFTjJWalFuSEw5dExoWmNlYVVGN0oyQjVyX3pnQnRQdkpWWVNsZ0ZyUUtGeWhDSEFRLUpVQnE0Nlk5MUFpLXBJSW8xN2VKdm1wMk1QMWoxbW02QTB4eEFnRkxrSDFkQ0pKNHlQcUI0elNHUVVlTnYyZ21TcTBqWnloVXFydUYxdG9NaWYxR3RXM0hVVU5wQTNrVE0waXM?oc=5\n摘要: 大豆价格飙升挤压印尼豆豉生产商，利润空间收窄 IDNFinancials",
+  "news_summary": "[1] 南美天气炒作启动，美豆四连涨，恰逢春节备货，国内豆油行情怎么看？ - 导油网\n来源: 导油网\n发布时间UTC: 2026-12-22T07:02:26+00:00\nURL: https://news.google.com/rss/articles/CBMiYEFVX3lxTE84WkdnbzhFRTNxc2tDVlFRcHZPdi13VmFfcDR4U3N4TGR4N3kwM3loY3VrcWZhYnE0SzAyazBJaU5uYmVDYzF3d2lnT1RhMThvbU5xVGxsS0lWRGhjMERDSw?oc=5\n摘要: 南美天气炒作启动，美豆四连涨，恰逢春节备货，国内豆油行情怎么看？ 导油网\n\n[2] 同为十四亿人口，中国口粮自给并进口饲料油料，印度为何出口粮食 - 新浪财经\n来源: 新浪财经\n发布时间UTC: 2026-12-27T00:44:14+00:00\nURL: https://news.google.com/rss/articles/CBMib0FVX3lxTE92MjhpSUlyZ3JVQVRTTjkyUXhCWWpXUTI0MkF0YlUweUlzZlVtYzFQWWhqQTNOYlN1dTBXWTNKTk00UHVDVzVEWXRkYnpyZ0hjMWRqbnNqVlNWa2xMblJGT3RHc0p5RHBESG1YbUNONA?oc=5\n摘要: 同为十四亿人口，中国口粮自给并进口饲料油料，印度为何出口粮食 新浪财经\n\n[3] 大豆牛肉可对接中方需求，中阿货币互换，跳出美元单一循环 - News.QQ.com\n来源: News.QQ.com\n发布时间UTC: 2026-12-23T22:10:21+00:00\nURL: https://news.google.com/rss/articles/CBMiVkFVX3lxTE1HeTBMNHd3SG05aUpkX0NJVFR2OXFuLW5saW5vUWZJNHluSUZTUVNFN3R1UUNpN1pxNWw3MFlidUJqckVuZ1FFWDdsbXZKREVZRE1LdlVn?oc=5\n摘要: 大豆牛肉可对接中方需求，中阿货币互换，跳出美元单一循环 News.QQ.com\n\n[4] 印尼计划2029年停止进口并出口大豆 - 每日印尼\n来源: 每日印尼\n发布时间UTC: 2026-12-25T06:56:00+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTFAyWEVzVDFnbHh1TVhMU2xuRDFSdTZIOGtrRzBwLUFmb0FyZ3dnYlZyX2htdXJpdHBwQ3pJU3pJdU5SRnlOYmVQb0txZXJzWHpiejhYNUFkNHdUcmc?oc=5\n摘要: 印尼计划2029年停止进口并出口大豆 每日印尼\n\n[5] 大豆价格飙升挤压印尼豆豉生产商，利润空间收窄 - IDNFinancials\n来源: IDNFinancials\n发布时间UTC: 2026-12-28T01:00:00+00:00\nURL: https://news.google.com/rss/articles/CBMi0wJBVV95cUxQTGFuLS1JTm5YSW9Yd3ZpWjljNTZTRlpxUU9ObnFVMXlFVnd3bG1TTnMwTjQxMFduMEZETjhKVmp6amlFcDFSbTVVUngzRzRSdW9hcGhadWhuS3hHTUV0cGEtLXBmZVpzbnhSSUt5UW1QdkVudnV2NlY4VjN2LW9IeDd3UlZISkxZa29FakF0WXpUYm9zOENSZU5fb0F4NUZPa3NFS0VONVFKcnlYZ1NKN0ZWLU54ZWdBWjIybTBFTjJWalFuSEw5dExoWmNlYVVGN0oyQjVyX3pnQnRQdkpWWVNsZ0ZyUUtGeWhDSEFRLUpVQnE0Nlk5MUFpLXBJSW8xN2VKdm1wMk1QMWoxbW02QTB4eEFnRkxrSDFkQ0pKNHlQcUI0elNHUVVlTnYyZ21TcTBqWnloVXFydUYxdG9NaWYxR3RXM0hVVU5wQTNrVE0waXM?oc=5\n摘要: 大豆价格飙升挤压印尼豆豉生产商，利润空间收窄 IDNFinancials\n\n[6] 美国专栏 - 美中关税战暂缓难解科技对抗 - RFI\n来源: RFI\n发布时间UTC: 2026-12-25T10:55:23+00:00\nURL: https://news.google.com/rss/articles/CBMixAJBVV95cUxPMExhVG9ESExYWVVhTklTX2VMOGIzRWpURE15RHRMN2U2SngxOF9zS2V0LU90eW1XRlFtNXdVNERHZVVuUVRxeEU4VUl2WHpaY2dkdW9VZ29XSTM1S2lyUkFPdUpoSU1PeGgxcFJ5WWxOakN6ZDdtY0ZOWFdTSnJKc01YRlk1Q3ZraDhtRG12aU85YWZkT2s1UkQwQnJDbXU3b0c0Ym94alNmVTdzaHRsT2xWa3BvbmRENW5hamtaZk5lOEVKM0cyd21SaUZ1djkzb2Jvc2h4LXJnejU0cXhDb1E3MTdfSE1uM1lQT3pPXzVEbkJ3Y21zTC12cVd4MUxhdDFBOUttaThWa1NqdjREV2VPTF9BbTB1Z2ZxMmJUNUI3WU95b0VNaldfTEVSSG9KWk1kSngyMUg2dEdWTjdJZWFiam4?oc=5\n摘要: 美国专栏 - 美中关税战暂缓难解科技对抗 RFI\n\n[7] 布伦特原油(现金)期货主连 (2703) (BZMAIN) 期货即時走势 - Moomoo\n来源: Moomoo\n发布时间UTC: 2026-12-22T02:03:00+00:00\nURL: https://news.google.com/rss/articles/CBMiugJBVV95cUxQa0dadDN5NGNIZlBjTUcxVjdUTkVCaHU2UXN6Si1EVm45NEc5OVV1dTNhVlQ2dGpjYXB2M21OOURlb2RkMmR1R0U1STR5Ql9pN3AtNTBfRk55V1VnTVp3dld6ZFVsdlRieFdMSDRsajFSOTFKZDBFWWZPbFdQdTBMMXFrcVdSOGRKeFE5aGd1Zi1RRi1xdlFqUHpIalYyZGhsWDZURzVweTBFOVVVYTFmZGJDSXdWejQzUElkSHhHQlNuM01uUXhFWGRhZWRDd1hWZUpOSVJZS1hBWWVfSHRoenpjTFdTSV9ZVlZXR21NWDBHazQ4Y2NiYWJYblJpcVpkTy1UU25HdWRfaktwczdLMzkzM01NaU9LZXRGOU9jeFNWVng3ZmxNU09LRnJvOVkwdnF3MUxueU9PUQ?oc=5\n摘要: 布伦特原油(现金)期货主连 (2703) (BZMAIN) 期货即時走势 Moomoo\n\n[8] 年终盘点之大宗商品：地缘冲突、美联储转鹰与AI热潮交织！能源与贵金属“一喜一悲”，工业金属上演“锌强铜弱” - 同花顺财经\n来源: 同花顺财经\n发布时间UTC: 2026-12-27T14:27:02+00:00\nURL: https://news.google.com/rss/articles/CBMiYkFVX3lxTE5GUlFBZWFkM0VLTFdkenBDVFpNZ3UzdF9Wa1I4eGhyT2swbW5zSzlENGRJWUE2Z2FET0NsS2FUazFUTmlUTElaNFZqOG4yRDlLMXhqWUpLUFFYUmM4OFJxX3pB?oc=5\n摘要: 年终盘点之大宗商品：地缘冲突、美联储转鹰与AI热潮交织！能源与贵金属“一喜一悲”，工业金属上演“锌强铜弱” 同花顺财经\n\n[9] 国际油价深夜大涨，布伦特单价冲上103美元，油价能否下调已成谜 - 汽车之家\n来源: 汽车之家\n发布时间UTC: 2026-12-25T09:24:44+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTE5zcUhhcVVXSTlKY0NEcUJpOXRnUzhIZjFVdEpIbmF6MlZoWEU0TlhETU13WUkwZEFYU1AwX3pTZlJrbkZmOC04b1V2QjhPbTZJOXdjRHhzVW5rTW8?oc=5\n摘要: 国际油价深夜大涨，布伦特单价冲上103美元，油价能否下调已成谜 汽车之家\n\n[10] 美伊、俄乌局势现转机？多空博弈，原油价格巨震！ - Mitrade\n来源: Mitrade\n发布时间UTC: 2026-12-27T14:28:00+00:00\nURL: https://news.google.com/rss/articles/CBMigwFBVV95cUxNQXUxRDAxUHZOVEMwQnI4c1JxSERpb1phTVcydEZFUGFsQXFsVFNYZGNjY09mUElXWS1sZlNzV002Um4xNElxdVh5cGxOZGoyeDF0QlBqU2hCMDI0Y0szcWphSnNNSmN1Zm1JZjlpT2FFMG5fNzRjNENjMEo2VEpWTnhhaw?oc=5\n摘要: 美伊、俄乌局势现转机？多空博弈，原油价格巨震！ Mitrade",
   "symbol": "Y0",
   "instrument_name": "豆油",
-  "api_latency_seconds": 19.3,
+  "api_latency_seconds": 30.3,
   "token_usage": {
-    "prompt_tokens": 14603,
-    "completion_tokens": 4517,
-    "total_tokens": 19120,
+    "prompt_tokens": 16017,
+    "completion_tokens": 7527,
+    "total_tokens": 23544,
     "prompt_tokens_details": {
-      "cached_tokens": 640
+      "cached_tokens": 896
     },
     "completion_tokens_details": {
       "reasoning_tokens": 0,
       "safety_tokens": 0
     },
-    "prompt_cache_hit_tokens": 640,
-    "prompt_cache_miss_tokens": 13963
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 15121
   },
   "integrity": {
     "version": "deterministic-integrity-v2",
-    "checked_at_utc": "2026-12-28T10:50:59+00:00",
-    "score": 100,
-    "status": "passed",
-    "label": "通过",
-    "execution_allowed": true,
-    "evidence_confidence": 58,
-    "issues": [],
+    "checked_at_utc": "2026-12-28T21:58:18+00:00",
+    "score": 85,
+    "status": "caution",
+    "label": "仅供参考",
+    "execution_allowed": false,
+    "evidence_confidence": 48,
+    "issues": [
+      {
+        "code": "low_evidence_confidence",
+        "severity": "medium",
+        "message": "AI 自评证据强度仅 48/100。"
+      }
+    ],
     "facts": {
-      "realtime_price": 8095.0,
+      "realtime_price": 8157.0,
       "realtime_fetch_status": "live",
-      "realtime_fetched_at_utc": "2026-12-28T10:50:39+00:00",
-      "realtime_market_tick_time": "15:03:38",
+      "realtime_fetched_at_utc": "2026-12-28T21:57:48+00:00",
+      "realtime_market_tick_time": "23:00:00",
       "daily_rsi14": 33.49,
-      "one_hour_boll_position": "下轨下方",
-      "four_hour_boll_position": "下轨下方",
-      "realtime_trading_day_label": "2026-12-28",
+      "one_hour_boll_position": "中轨下方",
+      "four_hour_boll_position": "中轨下方",
+      "realtime_trading_day_label": "2026-12-29",
       "realtime_label_is_future": false
     }
   },
   "analysis_pipeline": "live-quote-plus-cached-bars-v2",
   "input_freshness": {
     "realtime_fetch_status": "live",
-    "realtime_fetched_at_utc": "2026-12-28T10:50:39+00:00",
-    "realtime_market_trading_day": "2026-12-28",
-    "realtime_market_tick_time": "15:03:38",
+    "realtime_fetched_at_utc": "2026-12-28T21:57:48+00:00",
+    "realtime_market_trading_day": "2026-12-29",
+    "realtime_market_tick_time": "23:00:00",
     "realtime_source": "Sina Market Center live request",
     "realtime_fetch_error": null,
     "cached_realtime_available_but_not_used": true,
-    "daily_updated_at_utc": "2026-12-28T10:01:33+00:00",
+    "daily_updated_at_utc": "2026-12-28T20:39:27+00:00",
     "daily_fetch_status": "live",
-    "intraday_updated_at_utc": "2026-12-28T10:01:33+00:00",
-    "news_updated_at_utc": "2026-12-28T10:01:31+00:00",
-    "contract_bridge_updated_at_utc": "2026-12-28T10:01:32+00:00"
+    "intraday_updated_at_utc": "2026-12-28T20:39:27+00:00",
+    "news_updated_at_utc": "2026-12-28T20:39:24+00:00",
+    "contract_bridge_updated_at_utc": "2026-12-28T20:39:25+00:00"
   }
 }

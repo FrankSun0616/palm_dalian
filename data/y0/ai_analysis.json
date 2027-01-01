@@ -1,188 +1,201 @@
 {
-  "summary": "本次分析基准为 UTC 2026-12-31T21:11:19，对应北京时间 2027-01-01T05:11:19。最新可用的 Y0 连续合约实时输入来自 Sina Market Center 实时抓取（realtime_fetch_status=live），realtime.price=8216.0，盘口 ticktime=15:03:47，涨跌幅=+0.44%（相对前结算价 8180.0，前收盘 8143.0）。这是 2026-12-31 日盘收盘后的盘口快照，并非夜盘刚成交的实时行情；下一个可交易时段为 2027-01-01 之后的首个工作日早盘 09:00–11:30。1小时布林带显示价格已回升至中轨上方（收于 8216，中轨 8169.95，上轨 8235.24），但尚未有效突破上轨；4小时与日线布林带均显示价格仍处于中轨下方，日线均线空头排列（MA10<MA20<MA60），因此短线反弹与中期下行趋势并存，属于超跌修复而非趋势反转。综合判断为震荡偏空：1小时级别偏多修复，4小时与日线级别偏空，多周期未形成共振。Y0 连续合约当前映射到实际主力 Y2705（mapping_verified=true，持仓占比 56.36%，主力稳定），次主力 Y2703 升水 142 点，远月升水结构。模型验证状态为 rejected（样本外无优势），历史结果不构成未来概率。建议夜盘/早盘以反弹至压力区做空或等待回落至支撑区轻仓短多为主，不宜在 8216 附近追多，因首目标盈亏比不足 1.5，需严格设置无效条件。",
+  "summary": "本次分析基准时刻为北京时间2027-01-01 13:20（UTC 05:20）。最新可用实时盘口为豆油连续Y0在2026-12-31交易日15:03:47的tick，realtime.price=8216，较前结算8180上涨+0.44%（数据源live，但行情时点为上一交易日午后收盘，非当前正在成交的实时盘；当前处于元旦假期，最近交易时段为2027-01-04早盘09:00）。以realtime.price=8216为基准：1小时布林中轨上方（上轨8235、中轨8170、下轨8105），4小时中轨8247下方（上轨8412、中轨8247、下轨8082），日线价格亦位于MA20（8269）与MA60（8586）之下、接近MA10（8239）。多周期未形成共振：短线1小时偏强、4小时与日线偏弱，方向以震荡为主。Y0连续当前映射实际主力Y2705（映射已验证），次主力Y2703升水142点（+1.73%），远月升水结构，主力稳定。固定日线基准模型样本外状态为rejected（无优势），不得据此把任何方向包装成高胜率。策略上建议下一交易时段以1小时+4小时为主的区间/突破确认思路，不预设方向，等待关键位确认。",
   "bias": "震荡",
   "analysis": [
-    "【实时价与盘口】realftime.price=8216.0，盘口 ticktime=15:03:47，涨跌幅=+0.44%（相对前结算 8180），买一 8216 卖一 8218，卖盘挂单 66 手明显大于买盘 9 手，显示 8216 附近存在即时抛压。该价格为 2026-12-31 日盘收盘后快照，下一个交易时段为 2027 年首个工作日，不能视为夜盘实时成交。",
-    "【1小时布林】1小时布林上轨 8235.24、中轨 8169.95、下轨 8104.66，带宽 1.6% 偏窄。当前价 8216 位于中轨上方、靠近上轨，属中轨上方运行但未突破上轨；价格从 12 月 30 日低点 8104 附近回归中轨后继续上探，1小时 RSI14=53.85 处于中性偏强，短线有惯性上冲 8235 的可能。",
-    "【4小时布林】4小时布林上轨 8411.64、中轨 8247.0、下轨 8082.36，带宽 3.99% 较宽。当前价 8216 仍位于中轨 8247 下方，属中轨下方反弹；4小时 ADX14=27.53 显示有一定趋势强度，方向偏下，EMA20=8223.73 走平略降，价格尚未站上 EMA20，反弹力度受限。",
-    "【日线布林与均线】日线 MA10=8239.2、MA20=8269.1、MA60=8586.03 呈空头排列，价格 8216 低于 MA10 与 MA20；日线 RSI14=43.16 处于中性偏弱区间（未达超卖）。日线级别自 11 月高点 8574 回落至 12 月 28 日低点 8075 后小幅修复，但均线压制明显，趋势仍偏空，反弹首先面临 MA10（8239）与 MA20（8269）双重压力。",
-    "【趋势与量能】1小时最新 bar 成交量 27330，volume_ratio20=1.93 放量上行，但持仓量减少 3533 手，显示反弹伴随减仓而非增仓推动，多头持续性存疑。日线成交量 243213、volume_ratio_20d=1.0 属正常水平，未出现明显放量突破；12 月 28 日放量下跌后连续两日缩量反弹，量价配合偏弱。",
-    "【支撑压力】下方支撑：1小时下轨 8104.66、12 月 28 日低点 8075.0（20 日低点）、4小时下轨 8082.36，构成 8075–8104 支撑带。上方压力：1小时上轨 8235.24、日线 MA10 8239.2、4小时中轨 8247.0、日线 MA20 8269.1，构成 8235–8269 密集压力带。",
-    "【2小时过渡参考】2小时布林中轨 8217.85 几乎与当前价 8216 重合，价格位于中轨下方一步之遥，2小时 K 线收于 8216 显示多空在该位置争夺。2小时 ADX14=34.62 趋势性较强但 EMA20 斜率 -0.003 向下，说明中期趋势仍向下，2小时反弹尚未扭转方向。",
-    "【连续合约与换月】Y0 当前行情与 Y2705 价格、持仓完全一致，mapping_verified=true，主力持仓占比 56.36%，次主力 Y2703 价差 142 点（远月升水 1.73%），roll_state=stable。下单前需在交易软件二次确认 Y2705 具体月份合约及流动性，连续合约价格不可直接作为下单标的；模式验证 rejected，历史胜率不构成当前概率。"
+    "【实时价与盘口】本次分析以live实时输入realtime.price=8216为基准，盘口ticktime为2026-12-31 15:03:47（交易日归属标签2026-12-31，非未来标签），涨跌幅为+0.44%（较前结算8180）。该tick距今已跨假期，属上一交易日收盘行情，不能描述为假期中刚刚成交的盘口；买卖盘为8216/8218，bid_volume 9、ask_volume 66。",
+    "【1小时布林】1小时上轨8235.24、中轨8169.95、下轨8104.66，带宽约1.60%；realtime.price=8216位于中轨上方、接近上轨下沿（距上轨约19点）。近期价格由下轨区域回升并站上中轨，属于回归中轨后向上沿测试，尚未有效突破上轨；1小时rsi14为53.85，中性偏强，非超买。",
+    "【4小时布林】4小时上轨8411.64、中轨8247.00、下轨8082.36，带宽约3.99%；realtime.price=8216位于中轨下方约31点、靠近通道中部。4小时仍处于中轨下方，呈现下跌后向中轨回归的修复状态，尚未收复中轨；4小时rsi14为47.31，中性偏弱，adx14为27.53，显示趋势强度尚存但方向未确认。",
+    "【日线布林/均线】日线数据未提供布林轨道，改以均线与区间评估：MA10=8239.2、MA20=8269.1、MA60=8586.03，realtime.price=8216低于MA10/MA20/MA60，处于空头排列下沿。日线rsi14=43.16，中性略偏弱，既非超买也非超卖；近20日区间为8075–8460，当前价位于区间中下部。",
+    "【趋势与共振】1小时（中轨上方）与4小时/日线（中轨或均线下方）方向不一致，缺乏多周期共振。1小时ema20=8186.61、4小时ema20=8223.73（价格略低于4小时ema20），短周期反弹但中期均线仍压制，判断为下跌后的区间修复而非趋势反转。",
+    "【量能与持仓】日线成交量243213、volume_ratio_20d=1.0，为常态量能；1小时volume_ratio20=1.93、4小时2.33，最后一小时反弹伴随放量，但open_interest_change在1小时/4小时均为-8578，显示反弹更多由空头减仓/短线平仓驱动而非新增多头建仓，持续性需观察。",
+    "【支撑压力】以realtime.price=8216为基准，下方近端支撑看1小时中轨8170与日线低点区8075–8105（4小时下轨8082），上方压力看1小时上轨8235/日线MA10 8239、4小时中轨8247、日线MA20 8269。只有站上并站稳8247–8269才能缓解中期弱势；跌破8082则重回下行。",
+    "【合约映射与换月】Y0连续当前价格与主力Y2705完全一致（mapping_verified=true），主力持仓占比56.36%，次主力Y2703持仓比21.9%，价差142点（+1.73%）远月升水，roll_state=stable（主力稳定）。Y0仅作连续分析口径，下单须在交易软件二次确认具体月份合约（如Y2705）及其盘口与保证金。"
   ],
   "intraday_strategy": {
-    "bias": "震荡偏空（1小时反弹修复、4小时与日线仍偏空，多周期未共振）",
-    "entry": "夜盘 21:00 或次工作日早盘 09:00 开盘后，若价格反弹至 8235–8250 压力区（1小时上轨 8235.24 与日线 MA10 8239.2、4小时中轨 8247）出现滞涨或卖盘挂单增厚，可轻仓试空，入场参考 8240 附近；若价格回落至 8104–8120 支撑区（1小时下轨、4小时下轨）企稳，可轻仓短多，入场参考 8115 附近。",
-    "stop": "空单止损 8275 上方（突破日线 MA20 8269.1 则空头逻辑失效）；多单止损 8068 下方（跌破 12 月 28 日低点 8075 则短多失效）。",
-    "take_profit": "空单第一目标 8170（1小时中轨），第二目标 8105（1小时下轨）；多单第一目标 8235（1小时上轨），第二目标 8265（日线 MA20）。",
-    "invalidation": "若早盘/夜盘放量突破 8275 并站稳于日线 MA20 8269 上方且持仓量同步增加，空头逻辑失效，转为观望；若跌破 8075 且放量，多单逻辑失效，等待下一支撑。1小时收盘价有效突破 8235 上轨且持仓上升，空单应止损离场。",
-    "notes": "适用时段：夜盘 21:00–23:00 及次工作日早盘 09:00–11:30。当前价 8216 位于 1小时上轨与 4小时中轨之间，直接追多至 8235 的盈亏比不足 1.5，不宜在 8216 附近追多。优先等待反弹至 8240 附近做空，或回落至 8115 附近短多。持仓量在反弹中减少，反弹持续性需成交量与持仓量配合验证。Y0 为连续合约口径，下单须二次确认 Y2705 具体合约。"
+    "bias": "震荡（区间修复，等待确认；不预设方向）",
+    "entry": "以realtime.price=8216为基准。下一交易日（2027-01-04）早盘09:00–11:30：若开盘回落至8170–8180（1小时中轨附近）企稳并重新站上1小时中轨，可轻仓试多；若反弹至8247–8269（4小时中轨/日线MA20）受阻回落并跌破1小时中轨，可轻仓试空。不追高、不追空。",
+    "stop": "试多止损设于8080（4小时下轨8082与近端支撑下方）；试空止损设于8280（日线MA20上方）。",
+    "take_profit": "试多目标先看8235–8247（1小时上轨/4小时中轨），站稳后看8269；试空目标先看8170（1小时中轨），再看8105–8082。",
+    "invalidation": "1小时收盘有效跌破8082或4小时收盘站上8247–8269使当前区间判断失效；或出现跳空/政策、外盘大豆消息致盘口剧烈波动时，撤销挂单重新评估。",
+    "notes": "适用时段：下一交易日早盘09:00–11:30为主，午盘13:30–15:00与夜盘21:00–23:00可依同样关键位跟踪。当前数据为假期前上一个交易日收盘tick（2026-12-31 15:03:47），并非当下成交盘，需在2027-01-04开盘后核对最新实时价、成交量与主力合约Y2705盘口再执行。因多周期不共振、日线基准模型样本外无优势（rejected），建议仓位轻、以区间高抛低吸+突破确认应对，不做趋势性重仓。"
   },
   "decision_frame": {
-    "confidence": 62,
-    "regime": "日线空头排列下的超跌反弹修复，1小时偏多、4小时与日线偏空，多周期未共振",
-    "edge": "主要优势在于日线均线空头排列与 4小时价格位于中轨下方构成的反弹遇阻概率，反弹至 8235–8269 压力带的空头机会盈亏比相对合理；短多仅在 8104–8120 支撑区具备一定赔率，但趋势逆势、空间有限。",
-    "no_trade_condition": "1）若价格在 8216 附近直接追多，至首目标 8235 的盈亏比约 0.3:1，远低于 1.5，禁止追多。2）若 1小时收盘有效站上 8235 上轨且持仓量增加、或放量突破 8275，空头方案失效，转为观望。3）若跌破 8075 且放量，短多方案失效。4）连续合约映射若经复核发现与 Y2705 不一致（当前 mapping_verified=true，但仍需下单前二次确认），暂停交易。5）模型验证状态 rejected，不得依据历史胜率加仓或放大仓位。",
+    "confidence": 55,
+    "regime": "下跌后区间震荡修复：1小时偏强、4小时与日线偏弱，未形成共振",
+    "edge": "边际优势有限——1小时布林中轨上方且反弹放量提供短线偏多线索，但4小时仍在布林中轨下方、日线均线空头排列，且反弹伴随持仓减少而非增仓，稳妥做法是等待8247–8269或8082的边界确认再顺势。",
+    "no_trade_condition": "1）小时线或新闻数据超过10分钟延迟且未能核对最新盘口时；2）开盘跳空使realprice脱离8216基准超过一个4小时ATR（约72点）而无法确认方向时；3）1小时与4小时在关键位（8247或8082）附近反向闪烁、首目标盈亏比低于1.5时；4）contract_bridge映射未经二次确认或下单软件月份与Y2705不一致时。",
     "long_case": {
-      "trigger": "价格回落至 8104–8120 支撑区（1小时下轨 8104.66、4小时下轨 8082.36）出现止跌信号（如 1小时收盘收出下影线或缩量企稳）。",
-      "entry_zone": "8115 附近（8110–8120 区间中值）",
-      "stop": "8068",
+      "trigger": "1小时收盘重新站上中轨且回踩8170–8180不破，或放量突破8247并站稳",
+      "entry_zone": "8170–8216（以realtime.price=8216为基准的回踩或突破确认区）",
+      "stop": "8080",
       "targets": [
-        "8170（1小时中轨）",
-        "8235（1小时上轨）"
+        "8247",
+        "8269"
       ],
-      "invalidation": "跌破 8075 且放量，或 1小时收盘跌破 8080。",
-      "risk_reward": "入场 8115、止损 8068、首目标 8170，风险 47 点、收益 55 点，盈亏比约 1.17:1；至第二目标 8235 盈亏比约 2.55:1。首目标盈亏比低于 1.5，因此短多仅适合轻仓博弈第二目标，不作为主推方向。"
+      "invalidation": "1小时收盘跌破8082",
+      "risk_reward": "以8180入场、止损8080、首目标8247计，约0.7R，低于1.5，故列入不交易/需等待更优位置条件"
     },
     "short_case": {
-      "trigger": "价格反弹至 8235–8250 压力带（1小时上轨 8235.24、日线 MA10 8239.2、4小时中轨 8247）出现滞涨、卖盘挂单增厚或 1小时冲高回落。",
-      "entry_zone": "8240 附近（8235–8250 区间中值）",
-      "stop": "8275",
+      "trigger": "反弹至8247–8269（4小时中轨/日线MA20）受阻，1小时跌回中轨下方",
+      "entry_zone": "8247–8269（以realtime.price=8216为基准的反弹压力区）",
+      "stop": "8285",
       "targets": [
-        "8170（1小时中轨）",
-        "8105（1小时下轨）"
+        "8170",
+        "8105"
       ],
-      "invalidation": "放量突破 8275 并站稳日线 MA20 8269 上方且持仓量增加。",
-      "risk_reward": "入场 8240、止损 8275、首目标 8170，风险 35 点、收益 70 点，盈亏比约 2.0:1；至第二目标 8105 盈亏比约 3.86:1。首目标盈亏比高于 1.5，空头方案具备可执行性。"
+      "invalidation": "4小时收盘站稳8269上方",
+      "risk_reward": "以8255入场、止损8285、首目标8170计，约2.8R，但入场依赖压力区反弹确认，若在8216直接追空首目标盈亏比不足，故需等反弹确认"
     },
     "event_risks": [
-      "1）中国买家持续采购美国大豆的舆情若演变为更明确的采购放量或关税政策变化，可能对豆油形成阶段性利多脉冲。2）厄尔尼诺相关粮食安全报道属宏观主题，短期对豆油影响中性但可能增加波动。3）2027 年元旦后首个交易日流动性恢复情况及夜盘开盘跳空风险。4）大商所交易规则调整（合约乘数 10 吨/手、最小变动 1 元/吨，自 2026-04-10 生效）需关注保证金与涨跌停变化。"
+      "元旦假期后首个交易日（2027-01-04）可能跳空，8216为假期前收盘基准，开盘价与基准偏离会改变所有挂单与止损有效性。",
+      "中美大豆采购消息（近期超70万吨美国大豆采购、2500万吨目标）属美国大豆供应与贸易层面消息，对豆油的影响主要通过进口成本传导，方向非线性，不宜简单线性做多或做空。",
+      "印尼2029年停止进口并出口大豆计划与豆油/棕榈油替代关系存在长期预期扰动，但当前尚未兑现。",
+      "日线固定基准模型样本外状态rejected（期望-0.0666R、盈亏因子0.8957、最大回撤-12.5997R），历史优势未被证实，不得作为方向概率依据。"
     ],
     "data_limits": [
-      "1）实时行情为 2026-12-31 15:03:47 日盘收盘后快照，非夜盘实时成交，分析基准时刻为北京时间 2027-01-01 05:11，距下一个可交易时段已隔元旦假期，存在跳空风险。2）小时线、日线数据更新时间为 UTC 2026-12-31T18:59，均为 12 月 31 日收盘数据，非 1 月 1 日盘中数据。3）Y0 为连续合约口径，历史可能含换月跳空，不可直接作为具体月份合约下单。4）模型验证 rejected，样本外无优势，历史结果不构成未来概率。5）舆情搜索结果时间跨度为 2026-12-25 至 2026-12-31，部分报道时效性需注意。"
+      "realtime为当日最新可用live输入，但ticktime为2026-12-31 15:03:47，属上一交易日收盘行情，距分析时刻约22小时（跨假期），不可当作当前正在成交的盘口。",
+      "1小时/2小时/4小时与日线数据updated_at均为2027-01-01 05:04 UTC抓取，但在假期无新成交，均反映2026-12-31收盘，属节假日期间无更新的正常状态，需在2027-01-04开盘后重取。",
+      "日线数据未提供日线布林轨道，布林位置以1小时/4小时布林与日线均线结合判断。",
+      "realtime.change_pct=+0.44%为较前结算8180计；数据字段中另有+0.90%为日线收盘比较口径，两者口径不同，本次统一以实时盘口change_pct=+0.44%为准。"
     ]
   },
   "news_impact": [
-    "[利多] 中国买家采购超过 70 万吨美国大豆（[6][9][10]），据报为川习会后首次大规模采购，分析指晶片出口管制未明显冲击两国农产品贸易。逻辑链条为美豆采购增加→大豆进口成本与到港节奏变化→豆油压榨原料端成本支撑，短期对豆油形成情绪面偏多支撑，但实际供需传导需看压榨利润与开机率，不宜过度线性外推。",
-    "[中性] 光大期货 12 月 30 日农产品日报（[1]）为常规机构观点汇总，摘要未提供明确方向性结论。该报道本身不构成交易信号，仅作为机构跟踪参考，需结合具体盘面验证。",
-    "[中性] 中国粮食扛得住超强厄尔尼诺冲击（[2]）属宏观粮食安全主题报道，关注厄尔尼诺对全球谷物与油料作物的潜在影响。逻辑上厄尔尼诺可能影响南美及东南亚油料产量预期，但报道未给出具体产量数据，对豆油短期定价为中性情绪扰动。",
-    "[中性] 印尼计划 2029 年停止进口并出口大豆（[5]），属远期政策规划，时间跨度三年以上，对 2027 年初豆油供需无直接冲击。该消息更多影响长期油脂油料贸易格局预期，短期中性。",
-    "[中性] 大豆价格飙升挤压印尼豆豉生产商（[7]）反映区域大豆价格上行对终端消费的挤压，属需求端负面信号但为中国以外区域。对国内豆油价格影响间接且有限，短期中性。",
-    "[中性] 美国专栏分析美中关税战暂缓难解科技对抗（[8]），提示中美关系仍存不确定性。逻辑上农产品贸易受政治关系影响，若科技对抗升级可能波及大豆贸易流，但当前并无直接影响豆油的实质事件，属需跟踪的中性尾部风险。",
-    "[中性] 多组学与机器学习揭示玉米-大豆带状套作系统产量品质效应（[4]）为农业科研报道，与中国大豆单产技术相关。属长期供给端主题，短期对期货价格无直接定价影响。",
-    "[中性] 同为十四亿人口中印粮食贸易对比（[3]）为宏观粮食安全分析，涉及油料进口结构。属背景性报道，不构成短期豆油交易驱动，仅提供中长期供需叙事参考。"
+    "[利多] 近期多篇报道称中国在2026-12-29至12-30期间采购超过70万吨美国大豆（来源[5][8][9][10]），距2500万吨采购承诺目标推进。美豆采购增加理论上提升美豆需求与价格，进而抬升国内进口大豆成本，对豆油形成成本端支撑；但传导需时间，且采购属贸易履约层面，对豆油当日盘面是预期性利多而非即时供给约束。",
+    "[中性] 美国专栏[7]与搜狐[5]提及特朗普就芯片限制的表态及中美科技对抗，分析指晶片管制未明显冲击两国农产品贸易（[8]）。科技摩擦与农产品贸易相对脱钩，对豆油影响有限；但若后续关税或政策反转，可能扰动汇率与进口成本，属潜在风险而非当前方向驱动。",
+    "[中性] 光大期货12月30日农产品日报[1]为行业常规日评，摘要未披露具体价格或结论数据，仅作市场综述参考，无法据其推断豆油短期方向。",
+    "[中性] 经济日报[2]报道中国粮食供需可承受超强厄尔尼诺冲击，属宏观粮食安全层面的评估；若厄尔尼诺影响后期大豆/油料产量，将构成中期供应变量，但当前无具体产量数字，方向不确定。",
+    "[中性] 印尼计划2029年停止进口并出口大豆（[4]）属长期政策宣示，尚无细则；印尼同时在豆豉生产者层面因大豆价格飙升利润收窄（[6]）。此类区域因素与豆油直接关联弱，属中期题材而非当下驱动。",
+    "[中性] 生物通[3]报道玉米-大豆带状套作系统中烯效唑对大豆的剂量响应研究，属农学研究层面，不构成当前供需与价格变量。",
+    "[利空][推断] 近期反弹伴随1小时/4小时持仓均减少（-8578）而量能放大，结合舆情缺乏强利空出尽或强供应紧缺证据，反弹更可能由空头减仓/假期前调仓驱动，持续性存疑，中期日线仍处均线下方，属于技术性利空未消除。",
+    "[中性] 需强调以上均为对给定搜索结果的逻辑传导描述，部分报道日期已较久（12月25–31日）且多为贸易/宏观面信息，对豆油日内方向仅提供背景，不构成交易信号。"
   ],
   "news_articles": [
-    {
-      "title": "中国买家采购超过70万吨美国大豆，特朗普表态：限制中国芯片有严重后果",
-      "source": "搜狐网",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMXplMzFKUzRkSWtVaTJRaGxMTy1MYTJzRlpCRkNIUFFrWGFDSUkyWEM1eWJjYUFvd2ZEYzJCWmprRFB6QWNwSURHOHdLaHdGX3d3SXNmQXkzOC13YXdJdTJnaE9CQmhpMW1LR0pmdHpOOHNVUTJIM3pkYTNWeEh6ZEpEOFZKV2x4VGpZRA?oc=5",
-      "detail": "2026-12-30 UTC 报道，中国买家采购超过 70 万吨美国大豆，特朗普同时对中国芯片限制发表强硬表态。报道将农产品采购与科技对抗并列，显示中美贸易呈现“农产品缓和、科技紧张”的分化格局。对豆油而言，美豆采购增加意味着进口大豆供应预期改善，成本端存在支撑，但报道未提供具体采购价格与到港时间。",
-      "impact": "利多"
-    },
-    {
-      "title": "据报中国再采购一批美国大豆 分析指晶片出口管制未明显冲击两国农产品贸易",
-      "source": "TVB",
-      "url": "https://news.google.com/rss/articles/CBMi3wNBVV95cUxNTzg4bDNoQ1c5cndNSmx2TmNScEFSdjNPazRMMnNoanM2Y0J6cUI1dWUtcHRjZEc1N0NLN2xQOHFaQUY1RE0xRnBpcnVPR1ExTGVuZjZMcDFpTE9OT2JBczdmcU1hRHFaQkczSzc3SFphU1hCb0VnU1hiWWhxWHpPbWFmLUpfS0RJZzVlWTM1Ti0tR2xWbHRHWVFTeHRESGxpdjExVWpKVEpRTjNHbmxWc3BQYTFkci1qaEZjTEJKdDZNNGVYTjJENk5DSm9wOHVaSGRTU0liOUFINWZvZ0V2UVdsNDhqcDB4aGZwbXVXWi1za0J4ZU1yMjZGejZTWnZiWHlsbVNoVkx2Y3RpOTZLS3VRSmJpVl9kV2tsak5NMDQycks4MDg0SDBsSjhneENQR2tQSmdQdFNWenl1YTZQZDNZd01SZFR2aVJFZGpqNlpORHZ0VEM5R0N1MlZIWEplSUhDTWZVd1VERnY3Z0toZ0RLamtzWExOelliVDQ1dzRkSmhPYTlUWTJxU0dUcUNET2FfSmlNRzJRcF83VTR2cHl1WFJJRGtFRFVZRExMV0tqTFAtQXNKVEpUMzFyWS05UGt0Q19NeFU2YU9GTTdoR3FEa1hoVGpnbnlQS2xwUQ?oc=5",
-      "detail": "2026-12-30 UTC 报道，中国再度采购一批美国大豆，分析指出芯片出口管制未明显冲击两国农产品贸易。这强化了农产品贸易与科技对抗脱钩的叙事，对大豆进口供应预期偏正面。对豆油的影响通过原料成本与压榨节奏间接传导，属温和利多。",
-      "impact": "利多"
-    },
-    {
-      "title": "川習會後 中國首次購入70萬噸美國大豆",
-      "source": "大紀元",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB0aDZMSHNHdUhab1hFOTAwQ09hVWlkMTlWNnFCRU9RVUhEb3J3SDl2eldZQndGZGpJYXNDb3VDSTItc1hBZTZYRzduSE9qN0VoYUZNM2ItRUlCNjUtSlRvSmd30gFnQVVfeXFMTWtSSzZKTGdlb0lMSnloaVNoMk1oQUdITFpIa00wM2RLcFNkOUZrV3Q1Y1E0SE8wTkpRYmhWb0hFNHJ1ZU81N3E2a2JyYTFRQVBINTNQVk9qcWQtR05Ia1VKbVpVUFd0WQ?oc=5",
-      "detail": "2026-12-29 UTC 报道，川习会后中国首次购入约 70 万吨美国大豆。报道将采购定位为中美高层互动后的贸易信号，强调采购规模与时点。对豆油而言，原料端供应预期改善与中美好转情绪均偏利多，但需关注实际装运与到港节奏。",
-      "impact": "利多"
-    },
     {
       "title": "光大期货：12月30日农产品日报",
       "source": "新浪财经",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQWGoxaGtCdU95SXpfY2Q5cGJ3dVNGWFNrX3hranJlMzlCcXJ6XzVnNnEwbUVDQVJQbGhMOGZScEl1UmNXNEtqaGJ6WjBCNVRnTTlnYmx5djB4V0tpaENzbXpJMm42YzVJVENOOWkwSjh3eE1UNjI5cV9wbjQ5LXQyUjh4aWEyZEFWTkVfbA?oc=5",
-      "detail": "2026-12-30 UTC 发布的光大期货农产品日报，为机构常规日度观点汇总。摘要未显示明确方向性结论或具体价格判断。该报道可作为机构跟踪参考，但不构成独立交易信号。",
+      "detail": "光大期货12月30日农产品日报，为油脂油料行业常规日评，摘要未披露具体价格点位与明确结论。此类日报主要用于市场综述与心态参考，对豆油当日方向不具备直接量化驱动。需结合盘面量价与实时盘口核实。",
       "impact": "中性"
     },
     {
       "title": "中国粮食扛得住超强厄尔尼诺冲击",
       "source": "经济日报",
       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1KQndHVFIzamU4amhhT0NFN2h3MUdBMXZ2VnNWa2tQcDRvMEd2aDRiQUs5eGRXZWh0ajU4UlAyYlVKY1AzemQweFNGdzBRYW14RGJCRDZXdVZNVW5qRjdYUmFRMA?oc=5",
-      "detail": "2026-12-30 UTC 报道，文章讨论中国粮食系统应对超强厄尔尼诺的能力。报道聚焦粮食安全与气候韧性，未提供油料作物的具体产量数据。对豆油市场构成宏观天气主题的中性扰动，需后续跟踪实际产区天气。",
-      "impact": "中性"
-    },
-    {
-      "title": "印尼计划2029年停止进口并出口大豆",
-      "source": "每日印尼",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAyWEVzVDFnbHh1TVhMU2xuRDFSdTZIOGtrRzBwLUFmb0FyZ3dnYlZyX2htdXJpdHBwQ3pJU3pJdU5SRnlOYmVQb0txZXJzWHpiejhYNUFkNHdUcmc?oc=5",
-      "detail": "2026-12-25 UTC 报道，印尼计划在 2029 年停止进口大豆并转为出口。该规划时间跨度三年以上，属远期政策方向。对 2027 年初豆油供需无直接冲击，仅影响长期油脂油料贸易格局预期。",
-      "impact": "中性"
-    },
-    {
-      "title": "大豆价格飙升挤压印尼豆豉生产商，利润空间收窄",
-      "source": "IDNFinancials",
-      "url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxQTGFuLS1JTm5YSW9Yd3ZpWjljNTZTRlpxUU9ObnFVMXlFVnd3bG1TTnMwTjQxMFduMEZETjhKVmp6amlFcDFSbTVVUngzRzRSdW9hcGhadWhuS3hHTUV0cGEtLXBmZVpzbnhSSUt5UW1QdkVudnV2NlY4VjN2LW9IeDd3UlZISkxZa29FakF0WXpUYm9zOENSZU5fb0F4NUZPa3NFS0VONVFKcnlYZ1NKN0ZWLU54ZWdBWjIybTBFTjJWalFuSEw5dExoWmNlYVVGN0oyQjVyX3pnQnRQdkpWWVNsZ0ZyUUtGeWhDSEFRLUpVQnE0Nlk5MUFpLXBJSW8xN2VKdm1wMk1QMWoxbW02QTB4eEFnRkxrSDFkQ0pKNHlQcUI0elNHUVVlTnYyZ21TcTBqWnloVXFydUYxdG9NaWYxR3RXM0hVVU5wQTNrVE0waXM?oc=5",
-      "detail": "2026-12-28 UTC 报道，全球大豆价格上行正压缩印尼豆豉生产商利润空间。报道反映东南亚区域大豆成本压力与终端需求受抑。对中国豆油价格属间接中性影响，体现全球大豆价格偏强背景。",
-      "impact": "中性"
-    },
-    {
-      "title": "美国专栏 - 美中关税战暂缓难解科技对抗",
-      "source": "RFI",
-      "url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxPMExhVG9ESExYWVVhTklTX2VMOGIzRWpURE15RHRMN2U2SngxOF9zS2V0LU90eW1XRlFtNXdVNERHZVVuUVRxeEU4VUl2WHpaY2dkdW9VZ29XSTM1S2lyUkFPdUpoSU1PeGgxcFJ5WWxOakN6ZDdtY0ZOWFdTSnJKc01YRlk1Q3ZraDhtRG12aU85YWZkT2s1UkQwQnJDbXU3b0c0Ym94alNmVTdzaHRsT2xWa3BvbmRENW5hamtaZk5lOEVKM0cyd21SaUZ1djkzb2Jvc2h4LXJnejU0cXhDb1E3MTdfSE1uM1lQT3pPXzVEbkJ3Y21zTC12cVd4MUxhdDFBOUttaThWa1NqdjREV2VPTF9BbTB1Z2ZxMmJUNUI3WU95b0VNaldfTEVSSG9KWk1kSngyMUg2dEdWTjdJZWFiam4?oc=5",
-      "detail": "2026-12-25 UTC 报道，分析美中关税战暂缓但科技对抗难解。文章指出农产品贸易与科技领域政策走向分化。对豆油而言属需跟踪的政策尾部风险，若科技对抗升级可能间接波及大豆贸易流。",
+      "detail": "报道评估中国粮食供需在超强厄尔尼诺冲击下的承受能力。厄尔尼诺若影响全球油料作物产量，将对大豆等原料形成中期供应变量；但该文未给出具体产量或价格数值。对豆油属中期题材，当前方向不确定。",
       "impact": "中性"
     },
     {
       "title": "多组学与机器学习揭示玉米-大豆带状套作系统中烯效唑对大豆的剂量依赖响应及产量品质效应",
       "source": "生物通",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4yMVh5ZXdKTFlmemNVcDdyWThUT3pEQlR6YlRxSUNLTU9jMWZkczBEbThHNnI2UWF2Tzk3S3oxQmlyblFHbzhxSHhSdnJpcWhUaTBONC1hV05xVEtSLXJmRDh5SEo0a282MXFNaA?oc=5",
-      "detail": "2026-12-31 UTC 报道，研究揭示玉米-大豆带状套作中烯效唑对大豆产量与品质的剂量依赖效应。属农业科研进展，涉及大豆单产技术。对期货市场属长期供给端主题，短期无直接定价影响。",
+      "detail": "报道玉米-大豆带状套作系统中烯效唑对大豆剂量依赖响应及产量品质影响的研究。属农学研究层面，短期不改变大豆供需平衡表与豆油盘面定价。对交易无直接方向含义。",
       "impact": "中性"
+    },
+    {
+      "title": "印尼计划2029年停止进口并出口大豆",
+      "source": "每日印尼",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAyWEVzVDFnbG14eU1YTFNobjFRS3U2SThrazhzSGYzQjBQQU1ZQ0YzY3FnZ0lqeG5nS2FhNk1tTHNLSnNwN0N3am1VcjV5NnF5eERqeHk?oc=5",
+      "detail": "报道印尼计划至2029年停止大豆进口并转为出口。属长期政策宣示，尚无实施细节与产量数字，对当前豆油供需与价格直接关联弱。主要作为区域供需格局的中期预期扰动。",
+      "impact": "中性"
+    },
+    {
+      "title": "中国买家采购超过70万吨美国大豆，特朗普表态：限制中国芯片有严重后果",
+      "source": "搜狐网",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMXplMzFKUzRkSWtVaTJRaGxMTy1MYTJzRlpCRkNIUFFrWGFDSUkyXEM1eWJjYUFvd2ZEYzJCWmprRFB6QWNwSURHOHdLaHdGX3d3SXNmQXkzOC13YXdJdTJnaE9CQmhpMW1LR0pmdHpOOHNVUTJIM3pkYTNWeEh6ZEpEOFZKV2x4VGpZRA?oc=5",
+      "detail": "报道中国买家采购超过70万吨美国大豆，同时特朗普就芯片限制表态。大豆采购属贸易履约推进，理论上提升美豆需求与进口成本，为豆油成本端提供支撑预期；芯片表态与农产品领域关联有限。需注意其属贸易预期而非即时供给约束。",
+      "impact": "利多"
+    },
+    {
+      "title": "大豆价格飙升挤压印尼豆豉生产商，利润空间收窄",
+      "source": "IDNFinancials",
+      "url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxQTGFuLS1JTm5YSW9Yd3ZpWjljNTZTRlpxUU9ObnFVMXlFVnd3bG1TTnMwTjQxMFduMEZETjhKVmp6amlFcDFSbTVVUngzRzRSdW9hcGhadWhuS3hHTUV0cGEtLXBmZVpzbnhSSUt5UW1QdkVudnV2NlY4VjN2LW9IeDd3UlZISkxZa29FakF0WXpUYm9zOENSZU5fb0F4NUZPa3NFS0VONVFKcnlYZ1NKN0ZWLU54ZWdBWjIybTBFTjJWalFuSEw5dExoWmNlYVVGN0oyQjVyX3pnQnRQdkpWWVNsZ0ZyUUtGeWhDSEFRLUpVQnE0Nlk5MUFpLXBJSW8xN2VKdm1wMk1QMWoxbW02QTB4eEFnRkxrSDFkQ0pKNHlQcUI0elNHUVVlTnYyZ21TcTBqWnloVXFydUYxdG9NaWYxR3RXM0hVVU5wQTNrVE0waXM?oc=5",
+      "detail": "报道大豆价格上涨压缩印尼豆豉生产商利润，间接反映主产/消费区大豆成本处于高位。成本高企对豆油成本端偏支撑，但属区域消费端现象，缺乏具体数值。对豆油方向影响间接且偏中期。",
+      "impact": "中性"
+    },
+    {
+      "title": "美国专栏 - 美中关税战暂缓难解科技对抗",
+      "source": "RFI",
+      "url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxPMExhVG9ESExYWVVhTklTX2VMOGIzRWpURE15RHRMN2U2SngxOF9zS2V0LU90eW1XRlFtNXdVNERHZVVuUVRxeEU4VUl2WHpaY2dkdW9VZ29XSTM1S2lyUkFPdUpoSU1PeGgxcFJ5WWxOakN6ZDdtY0ZOWFdTSnJKc01YRlk1Q3ZraDhtRG12aU85YWZkT2s1UkQwQnJDbXU3b0c0Ym94alNmVTdzaHRsT2xWa3BvbmRENW5hamtaZk5lOEVKM0cyd21SaUZ1djkzb2Jvc2h4LXJnejU0cXhDb1E3MTdfSE1uM1lQT3pPXzVEbkJ3Y21zTC12cVd4MUxhdDFBOUttaThWa1NqdjREV2VPTF9BbTB1Z2ZxMmJUNUI3WU95b0VNaldfTEVSSG9KWk1kSngyMUg2dEdWTjdJZWFiam4?oc=5",
+      "detail": "分析指美中关税战暂缓，但科技对抗持续。关税暂缓整体降低贸易摩擦对农产品进口的扰动，对豆油为中性偏缓和信号；科技对抗主要作用于芯片等领域。该文未提供对油脂的具体量化影响。",
+      "impact": "中性"
+    },
+    {
+      "title": "据报中国再采购一批美国大豆 分析指晶片出口管制未明显冲击两国农产品贸易",
+      "source": "TVB",
+      "url": "https://news.google.com/rss/articles/CBMi3wNBVV95cUxNTzg4bDNoQ1c5cndNSmx2TmNScEFSdjNPazRMMnNoMjN6Y0J6cUI1dWUtcHRjZEc1N0NLN2xQOHFaQUY1RE0xRnBpcnVPR1ExTGVuZjZMcDFpTE9OT2JBczdmcU1hRHFaQkczSzc3SFphU1hCb0VnU1hiWWhxWHpPbWFmLUpfS0RJZzVlWTM1Ti0tR2xWbHRHWVFTeHRESGxpdjExVWpKVEpRTjNHbmxWc3BQYTFkci1qaEZjTEJKdDZNNGVYTjJENk5DSm9wOHVaSGRTU0liOUFINWZvZ0V2UVdsNDhqcDB4aGZwbXVXWi1za0J4ZU1yMjZGejZTWnZiWHlsbVNoVkx2Y3RpOTZLS3VRSmJpVl9kV2tsak5NMDQycks4MDg0SDBsSjhneENQR2tQSmdQdFNWenl1YTZQZDNZd01SZFR2aVJFZGpqNlpORHZ0VEM5R0N1MlZIWEplSUhDTWZVd1VERnY3Z0toZ0RLamtzWExOelliVDQ1dzRkSmhPYTlUWTJxU0dUcUNET2FfSmlNRzJRcF83VTR2cHl1WFJJRGtFRFVZRExMV0tqTFAtQXNKVEpUMzFyWS05UGt0Q19NeFU2YU9GTTdoR3FEa1hoVGpnbnlQS2xwUQ?oc=5",
+      "detail": "报道中国再采购一批美国大豆，并引述分析称晶片出口管制未明显冲击两国农产品贸易。采购推进利于美豆需求与进口成本预期抬升，对豆油成本端偏支撑；晶片管制与农产品相对隔离。属贸易预期层面的中性偏多事件。",
+      "impact": "利多"
+    },
+    {
+      "title": "中国一夜买入逾70万吨美国大豆 距2500万吨采购承诺目标更进一步",
+      "source": "RFI",
+      "url": "https://news.google.com/rss/articles/CBMioANBVV95cUxPUUhMVk1hYlh6SkgtSHNQeXN6VnZvUnpsNHBjOVJtN2NSVHhUU1B5ZldWeHprcXNZX1k0VWo2VktjaDJKOGRSb29RMmNOaHVpY0wtYmdUTXJ6N2ZKb1psMzIzVjh6SmI2ODF5ZGNGQWZ0cFI3eTdLTnRhZ2E2MXd6NHY3TVVUTDlMUFdMOExOWnpKbDNXbU01MGJMaHhvNlE1aktwdi1WTHlNd0hFX0VObUlGZDFVQnAyaTdFZjJJLWR2TlQxc3lNWWVMSkFkNllFWmpTQ0hXX3pZLWlDcEsxOWZocWpic2ctMHN3a1FaalBsd0VqM3o1MFdvd1Z4VjRGVHBpNEl0WDhmNkpBS2VSWGRRMkRUcDBIQzBjbTcxOTBYTVItTTg1bzB6dl9hZHJncnk4eDJrR1NTaXNFQWZKWk9fYUFIejJVWTBlR0E1NUIxNHRPOVd5bk5la3ZBOGdrSmtDMEZvc1VqUUkwV09pRncwT3Fzbi1YMERLc2VGX3M3MzMwZ1pHYVR5UUZxcmk1a21uOXJxeTUyVFgwa3ZtaA?oc=5",
+      "detail": "报道中国一夜买入逾70万吨美国大豆，距2500万吨采购承诺目标更近一步。采购规模增量对美豆需求为正，通过进口成本传导支撑国内豆油成本端。属贸易履约推进的中期偏多预期，缺乏对豆油即时供需的直接约束。",
+      "impact": "利多"
+    },
+    {
+      "title": "川習會後 中國首次購入70萬噸美國大豆",
+      "source": "大紀元",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB0aDZMSHNHdUhab1hFOTAwQ09hVWlkMTlWNnFCRU9RVUhEb3J3SDl2eldZQndGZGpJYXNDb3VDSTItc1hBZTZYRzduSE9qN0VoYUZNM2ItRUlCNjUtSlRvSmd30gFnQVVfeXFMTWtSSzZKTGdlb0lMSnloaVNoMk1oQUdITFpIa00wM2RLcFNkOUZrV3Q1Y1E0SE8wTkpRYmhWb0hFNHJ1ZU81N3E2a2JyYTFRQVBINTNQVk9qcWQtR05Ia1VKbVpVUFd0WQ?oc=5",
+      "detail": "报道川习会后中国首次购入70万吨美国大豆。该笔采购为经贸缓和背景下的美豆需求增量，理论抬升进口成本并对豆油形成成本支撑预期。需注意采购与到港存在时滞，短期盘面更多反映预期。",
+      "impact": "利多"
     }
   ],
   "watch_levels": {
-    "support": 8104.66,
-    "resistance": 8239.2
+    "support": 8170.0,
+    "resistance": 8247.0
   },
   "normalization_warnings": [],
-  "risk_note": "本分析基于给定行情与舆情数据，不构成投资建议。实时基准为 2026-12-31 15:03:47 盘口快照（realtime.price=8216.0，涨跌幅 +0.44%），分析时刻为北京时间 2027-01-01 05:11，距下一交易时段隔元旦假期，存在跳空风险。Y0 为连续合约口径，当前映射 Y2705（mapping_verified=true），但下单前须在交易软件二次确认具体月份合约、保证金与流动性。模型验证状态为 rejected（样本外无优势），历史胜率、盈亏比不构成未来概率。多周期未共振，建议轻仓并严格执行无效条件。",
+  "risk_note": "本分析基于给定的实时盘口（realtime.price=8216，ticktime 2026-12-31 15:03:47，涨跌幅+0.44%，live输入但为假期前上一交易日收盘）、1小时/2小时/4小时与日线K线及给定舆情搜索结果，仅作研究参考，不构成投资建议。Y0为连续合约分析口径，当前映射实际主力Y2705（已验证），次主力Y2703升水142点，下单前须在交易软件二次确认具体月份、盘口与保证金。下一交易日2027-01-04开盘可能跳空，需重新核对实时价、量能与主力合约后再评估挂单与止损。固定日线基准模型样本外状态为rejected（无优势），历史结果不代表未来概率，不应据此重仓或押注方向。市场波动、政策与贸易消息、假期流动性下降均可能导致实际走势与分析不一致。",
   "source": "DeepSeek API",
   "model": "deepseek-v4-flash",
   "thinking_mode": "disabled",
   "reasoning_effort": null,
   "deepseek_mode": "no-thinking",
   "status": "ok",
-  "generated_at_utc": "2026-12-31T21:11:41+00:00",
+  "generated_at_utc": "2027-01-01T05:20:31+00:00",
   "latest_date": "2026-12-31",
   "realtime_price": 8216.0,
   "realtime_note": "实时行情截至 2026-12-31 15:03:47，当前价 8216，涨跌 +0.44%",
   "realtime_input": {
     "status": "live",
-    "fetched_at_utc": "2026-12-31T21:11:19+00:00",
+    "fetched_at_utc": "2027-01-01T05:20:07+00:00",
     "market_trading_day": "2026-12-31",
     "market_tick_time": "15:03:47",
     "source": "Sina Market Center live request",
     "cached_quote_used": false
   },
-  "news_summary": "[1] 光大期货：12月30日农产品日报 - 新浪财经\n来源: 新浪财经\n发布时间UTC: 2026-12-30T01:49:52+00:00\nURL: https://news.google.com/rss/articles/CBMijAFBVV95cUxQWGoxaGtCdU95SXpfY2Q5cGJ3dVNGWFNrX3hranJlMzlCcXJ6XzVnNnEwbUVDQVJQbGhMOGZScEl1UmNXNEtqaGJ6WjBCNVRnTTlnYmx5djB4V0tpaENzbXpJMm42YzVJVENOOWkwSjh3eE1UNjI5cV9wbjQ5LXQyUjh4aWEyZEFWTkVfbA?oc=5\n摘要: 光大期货：12月30日农产品日报 新浪财经\n\n[2] 中国粮食扛得住超强厄尔尼诺冲击 - http://www.jingjiribao.cn/\n来源: http://www.jingjiribao.cn/\n发布时间UTC: 2026-12-30T22:45:44+00:00\nURL: https://news.google.com/rss/articles/CBMiY0FVX3lxTE1KQndHVFIzamU4amhhT0NFN2h3MUdBMXZ2VnNWa2tQcDRvMEd2aDRiQUs5eGRXZWh0ajU4UlAyYlVKY1AzemQweFNGdzBRYW14RGJCRDZXdVZNVW5qRjdYUmFRMA?oc=5\n摘要: 中国粮食扛得住超强厄尔尼诺冲击 http://www.jingjiribao.cn/\n\n[3] 同为十四亿人口，中国口粮自给并进口饲料油料，印度为何出口粮食 - 新浪财经\n来源: 新浪财经\n发布时间UTC: 2026-12-27T00:44:14+00:00\nURL: https://news.google.com/rss/articles/CBMib0FVX3lxTE92MjhpSUlyZ3JVQVRTTjkyUXhCWWpXUTI0MkF0YlUweUlzZlVtYzFQWWhqQTNOYlN1dTBXWTNKTk00UHVDVzVEWXRkYnpyZ0hjMWRqbnNqVlNWa2xMblJGT3RHc0p5RHBESG1YbUNONA?oc=5\n摘要: 同为十四亿人口，中国口粮自给并进口饲料油料，印度为何出口粮食 新浪财经\n\n[4] 多组学与机器学习揭示玉米-大豆带状套作系统中烯效唑对大豆的剂量依赖响应及产量品质效应 - 生物通\n来源: 生物通\n发布时间UTC: 2026-12-31T17:57:09+00:00\nURL: https://news.google.com/rss/articles/CBMibEFVX3lxTE4yMVh5ZXdKTFlmemNVcDdyWThUT3pEQlR6YlRxSUNLTU9jMWZkczBEbThHNnI2UWF2Tzk3S3oxQmlyblFHbzhxSHhSdnJpcWhUaTBONC1hV05xVEtSLXJmRDh5SEo0a282MXFNaA?oc=5\n摘要: 多组学与机器学习揭示玉米-大豆带状套作系统中烯效唑对大豆的剂量依赖响应及产量品质效应 生物通\n\n[5] 印尼计划2029年停止进口并出口大豆 - 每日印尼\n来源: 每日印尼\n发布时间UTC: 2026-12-25T06:56:00+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTFAyWEVzVDFnbHh1TVhMU2xuRDFSdTZIOGtrRzBwLUFmb0FyZ3dnYlZyX2htdXJpdHBwQ3pJU3pJdU5SRnlOYmVQb0txZXJzWHpiejhYNUFkNHdUcmc?oc=5\n摘要: 印尼计划2029年停止进口并出口大豆 每日印尼\n\n[6] 中国买家采购超过70万吨美国大豆，特朗普表态：限制中国芯片有严重后果 - 搜狐网\n来源: 搜狐网\n发布时间UTC: 2026-12-30T07:12:27+00:00\nURL: https://news.google.com/rss/articles/CBMijAFBVV95cUxNMXplMzFKUzRkSWtVaTJRaGxMTy1MYTJzRlpCRkNIUFFrWGFDSUkyWEM1eWJjYUFvd2ZEYzJCWmprRFB6QWNwSURHOHdLaHdGX3d3SXNmQXkzOC13YXdJdTJnaE9CQmhpMW1LR0pmdHpOOHNVUTJIM3pkYTNWeEh6ZEpEOFZKV2x4VGpZRA?oc=5\n摘要: 中国买家采购超过70万吨美国大豆，特朗普表态：限制中国芯片有严重后果 搜狐网\n\n[7] 大豆价格飙升挤压印尼豆豉生产商，利润空间收窄 - IDNFinancials\n来源: IDNFinancials\n发布时间UTC: 2026-12-28T01:00:00+00:00\nURL: https://news.google.com/rss/articles/CBMi0wJBVV95cUxQTGFuLS1JTm5YSW9Yd3ZpWjljNTZTRlpxUU9ObnFVMXlFVnd3bG1TTnMwTjQxMFduMEZETjhKVmp6amlFcDFSbTVVUngzRzRSdW9hcGhadWhuS3hHTUV0cGEtLXBmZVpzbnhSSUt5UW1QdkVudnV2NlY4VjN2LW9IeDd3UlZISkxZa29FakF0WXpUYm9zOENSZU5fb0F4NUZPa3NFS0VONVFKcnlYZ1NKN0ZWLU54ZWdBWjIybTBFTjJWalFuSEw5dExoWmNlYVVGN0oyQjVyX3pnQnRQdkpWWVNsZ0ZyUUtGeWhDSEFRLUpVQnE0Nlk5MUFpLXBJSW8xN2VKdm1wMk1QMWoxbW02QTB4eEFnRkxrSDFkQ0pKNHlQcUI0elNHUVVlTnYyZ21TcTBqWnloVXFydUYxdG9NaWYxR3RXM0hVVU5wQTNrVE0waXM?oc=5\n摘要: 大豆价格飙升挤压印尼豆豉生产商，利润空间收窄 IDNFinancials\n\n[8] 美国专栏 - 美中关税战暂缓难解科技对抗 - RFI\n来源: RFI\n发布时间UTC: 2026-12-25T10:55:23+00:00\nURL: https://news.google.com/rss/articles/CBMixAJBVV95cUxPMExhVG9ESExYWVVhTklTX2VMOGIzRWpURE15RHRMN2U2SngxOF9zS2V0LU90eW1XRlFtNXdVNERHZVVuUVRxeEU4VUl2WHpaY2dkdW9VZ29XSTM1S2lyUkFPdUpoSU1PeGgxcFJ5WWxOakN6ZDdtY0ZOWFdTSnJKc01YRlk1Q3ZraDhtRG12aU85YWZkT2s1UkQwQnJDbXU3b0c0Ym94alNmVTdzaHRsT2xWa3BvbmRENW5hamtaZk5lOEVKM0cyd21SaUZ1djkzb2Jvc2h4LXJnejU0cXhDb1E3MTdfSE1uM1lQT3pPXzVEbkJ3Y21zTC12cVd4MUxhdDFBOUttaThWa1NqdjREV2VPTF9BbTB1Z2ZxMmJUNUI3WU95b0VNaldfTEVSSG9KWk1kSngyMUg2dEdWTjdJZWFiam4?oc=5\n摘要: 美国专栏 - 美中关税战暂缓难解科技对抗 RFI\n\n[9] 据报中国再采购一批美国大豆 分析指晶片出口管制未明显冲击两国农产品贸易 - TVB\n来源: TVB\n发布时间UTC: 2026-12-30T08:58:00+00:00\nURL: https://news.google.com/rss/articles/CBMi3wNBVV95cUxNTzg4bDNoQ1c5cndNSmx2TmNScEFSdjNPazRMMnNoanM2Y0J6cUI1dWUtcHRjZEc1N0NLN2xQOHFaQUY1RE0xRnBpcnVPR1ExTGVuZjZMcDFpTE9OT2JBczdmcU1hRHFaQkczSzc3SFphU1hCb0VnU1hiWWhxWHpPbWFmLUpfS0RJZzVlWTM1Ti0tR2xWbHRHWVFTeHRESGxpdjExVWpKVEpRTjNHbmxWc3BQYTFkci1qaEZjTEJKdDZNNGVYTjJENk5DSm9wOHVaSGRTU0liOUFINWZvZ0V2UVdsNDhqcDB4aGZwbXVXWi1za0J4ZU1yMjZGejZTWnZiWHlsbVNoVkx2Y3RpOTZLS3VRSmJpVl9kV2tsak5NMDQycks4MDg0SDBsSjhneENQR2tQSmdQdFNWenl1YTZQZDNZd01SZFR2aVJFZGpqNlpORHZ0VEM5R0N1MlZIWEplSUhDTWZVd1VERnY3Z0toZ0RLamtzWExOelliVDQ1dzRkSmhPYTlUWTJxU0dUcUNET2FfSmlNRzJRcF83VTR2cHl1WFJJRGtFRFVZRExMV0tqTFAtQXNKVEpUMzFyWS05UGt0Q19NeFU2YU9GTTdoR3FEa1hoVGpnbnlQS2xwUQ?oc=5\n摘要: 据报中国再采购一批美国大豆 分析指晶片出口管制未明显冲击两国农产品贸易 TVB\n\n[10] 川習會後 中國首次購入70萬噸美國大豆 - 大紀元\n来源: 大紀元\n发布时间UTC: 2026-12-29T19:10:00+00:00\nURL: https://news.google.com/rss/articles/CBMiYkFVX3lxTFB0aDZMSHNHdUhab1hFOTAwQ09hVWlkMTlWNnFCRU9RVUhEb3J3SDl2eldZQndGZGpJYXNDb3VDSTItc1hBZTZYRzduSE9qN0VoYUZNM2ItRUlCNjUtSlRvSmd30gFnQVVfeXFMTWtSSzZKTGdlb0lMSnloaVNoMk1oQUdITFpIa00wM2RLcFNkOUZrV3Q1Y1E0SE8wTkpRYmhWb0hFNHJ1ZU81N3E2a2JyYTFRQVBINTNQVk9qcWQtR05Ia1VKbVpVUFd0WQ?oc=5\n摘要: 川習會後 中國首次購入70萬噸美國大豆 大紀元",
+  "news_summary": "[1] 光大期货：12月30日农产品日报 - 新浪财经\n来源: 新浪财经\n发布时间UTC: 2026-12-30T01:49:52+00:00\nURL: https://news.google.com/rss/articles/CBMijAFBVV95cUxQWGoxaGtCdU95SXpfY2Q5cGJ3dVNGWFNrX3hranJlMzlCcXJ6XzVnNnEwbUVDQVJQbGhMOGZScEl1UmNXNEtqaGJ6WjBCNVRnTTlnYmx5djB4V0tpaENzbXpJMm42YzVJVENOOWkwSjh3eE1UNjI5cV9wbjQ5LXQyUjh4aWEyZEFWTkVfbA?oc=5\n摘要: 光大期货：12月30日农产品日报 新浪财经\n\n[2] 中国粮食扛得住超强厄尔尼诺冲击 - http://www.jingjiribao.cn/\n来源: http://www.jingjiribao.cn/\n发布时间UTC: 2026-12-30T22:45:44+00:00\nURL: https://news.google.com/rss/articles/CBMiY0FVX3lxTE1KQndHVFIzamU4amhhT0NFN2h3MUdBMXZ2VnNWa2tQcDRvMEd2aDRiQUs5eGRXZWh0ajU4UlAyYlVKY1AzemQweFNGdzBRYW14RGJCRDZXdVZNVW5qRjdYUmFRMA?oc=5\n摘要: 中国粮食扛得住超强厄尔尼诺冲击 http://www.jingjiribao.cn/\n\n[3] 多组学与机器学习揭示玉米-大豆带状套作系统中烯效唑对大豆的剂量依赖响应及产量品质效应 - 生物通\n来源: 生物通\n发布时间UTC: 2026-12-31T18:51:38+00:00\nURL: https://news.google.com/rss/articles/CBMibEFVX3lxTE4yMVh5ZXdKTFlmemNVcDdyWThUT3pEQlR6YlRxSUNLTU9jMWZkczBEbThHNnI2UWF2Tzk3S3oxQmlyblFHbzhxSHhSdnJpcWhUaTBONC1hV05xVEtSLXJmRDh5SEo0a282MXFNaA?oc=5\n摘要: 多组学与机器学习揭示玉米-大豆带状套作系统中烯效唑对大豆的剂量依赖响应及产量品质效应 生物通\n\n[4] 印尼计划2029年停止进口并出口大豆 - 每日印尼\n来源: 每日印尼\n发布时间UTC: 2026-12-25T06:56:00+00:00\nURL: https://news.google.com/rss/articles/CBMiW0FVX3lxTFAyWEVzVDFnbHh1TVhMU2xuRDFSdTZIOGtrRzBwLUFmb0FyZ3dnYlZyX2htdXJpdHBwQ3pJU3pJdU5SRnlOYmVQb0txZXJzWHpiejhYNUFkNHdUcmc?oc=5\n摘要: 印尼计划2029年停止进口并出口大豆 每日印尼\n\n[5] 中国买家采购超过70万吨美国大豆，特朗普表态：限制中国芯片有严重后果 - 搜狐网\n来源: 搜狐网\n发布时间UTC: 2026-12-30T07:12:27+00:00\nURL: https://news.google.com/rss/articles/CBMijAFBVV95cUxNMXplMzFKUzRkSWtVaTJRaGxMTy1MYTJzRlpCRkNIUFFrWGFDSUkyWEM1eWJjYUFvd2ZEYzJCWmprRFB6QWNwSURHOHdLaHdGX3d3SXNmQXkzOC13YXdJdTJnaE9CQmhpMW1LR0pmdHpOOHNVUTJIM3pkYTNWeEh6ZEpEOFZKV2x4VGpZRA?oc=5\n摘要: 中国买家采购超过70万吨美国大豆，特朗普表态：限制中国芯片有严重后果 搜狐网\n\n[6] 大豆价格飙升挤压印尼豆豉生产商，利润空间收窄 - IDNFinancials\n来源: IDNFinancials\n发布时间UTC: 2026-12-28T01:00:00+00:00\nURL: https://news.google.com/rss/articles/CBMi0wJBVV95cUxQTGFuLS1JTm5YSW9Yd3ZpWjljNTZTRlpxUU9ObnFVMXlFVnd3bG1TTnMwTjQxMFduMEZETjhKVmp6amlFcDFSbTVVUngzRzRSdW9hcGhadWhuS3hHTUV0cGEtLXBmZVpzbnhSSUt5UW1QdkVudnV2NlY4VjN2LW9IeDd3UlZISkxZa29FakF0WXpUYm9zOENSZU5fb0F4NUZPa3NFS0VONVFKcnlYZ1NKN0ZWLU54ZWdBWjIybTBFTjJWalFuSEw5dExoWmNlYVVGN0oyQjVyX3pnQnRQdkpWWVNsZ0ZyUUtGeWhDSEFRLUpVQnE0Nlk5MUFpLXBJSW8xN2VKdm1wMk1QMWoxbW02QTB4eEFnRkxrSDFkQ0pKNHlQcUI0elNHUVVlTnYyZ21TcTBqWnloVXFydUYxdG9NaWYxR3RXM0hVVU5wQTNrVE0waXM?oc=5\n摘要: 大豆价格飙升挤压印尼豆豉生产商，利润空间收窄 IDNFinancials\n\n[7] 美国专栏 - 美中关税战暂缓难解科技对抗 - RFI\n来源: RFI\n发布时间UTC: 2026-12-25T10:55:23+00:00\nURL: https://news.google.com/rss/articles/CBMixAJBVV95cUxPMExhVG9ESExYWVVhTklTX2VMOGIzRWpURE15RHRMN2U2SngxOF9zS2V0LU90eW1XRlFtNXdVNERHZVVuUVRxeEU4VUl2WHpaY2dkdW9VZ29XSTM1S2lyUkFPdUpoSU1PeGgxcFJ5WWxOakN6ZDdtY0ZOWFdTSnJKc01YRlk1Q3ZraDhtRG12aU85YWZkT2s1UkQwQnJDbXU3b0c0Ym94alNmVTdzaHRsT2xWa3BvbmRENW5hamtaZk5lOEVKM0cyd21SaUZ1djkzb2Jvc2h4LXJnejU0cXhDb1E3MTdfSE1uM1lQT3pPXzVEbkJ3Y21zTC12cVd4MUxhdDFBOUttaThWa1NqdjREV2VPTF9BbTB1Z2ZxMmJUNUI3WU95b0VNaldfTEVSSG9KWk1kSngyMUg2dEdWTjdJZWFiam4?oc=5\n摘要: 美国专栏 - 美中关税战暂缓难解科技对抗 RFI\n\n[8] 据报中国再采购一批美国大豆 分析指晶片出口管制未明显冲击两国农产品贸易 - TVB\n来源: TVB\n发布时间UTC: 2026-12-30T08:58:00+00:00\nURL: https://news.google.com/rss/articles/CBMi3wNBVV95cUxNTzg4bDNoQ1c5cndNSmx2TmNScEFSdjNPazRMMnNoanM2Y0J6cUI1dWUtcHRjZEc1N0NLN2xQOHFaQUY1RE0xRnBpcnVPR1ExTGVuZjZMcDFpTE9OT2JBczdmcU1hRHFaQkczSzc3SFphU1hCb0VnU1hiWWhxWHpPbWFmLUpfS0RJZzVlWTM1Ti0tR2xWbHRHWVFTeHRESGxpdjExVWpKVEpRTjNHbmxWc3BQYTFkci1qaEZjTEJKdDZNNGVYTjJENk5DSm9wOHVaSGRTU0liOUFINWZvZ0V2UVdsNDhqcDB4aGZwbXVXWi1za0J4ZU1yMjZGejZTWnZiWHlsbVNoVkx2Y3RpOTZLS3VRSmJpVl9kV2tsak5NMDQycks4MDg0SDBsSjhneENQR2tQSmdQdFNWenl1YTZQZDNZd01SZFR2aVJFZGpqNlpORHZ0VEM5R0N1MlZIWEplSUhDTWZVd1VERnY3Z0toZ0RLamtzWExOelliVDQ1dzRkSmhPYTlUWTJxU0dUcUNET2FfSmlNRzJRcF83VTR2cHl1WFJJRGtFRFVZRExMV0tqTFAtQXNKVEpUMzFyWS05UGt0Q19NeFU2YU9GTTdoR3FEa1hoVGpnbnlQS2xwUQ?oc=5\n摘要: 据报中国再采购一批美国大豆 分析指晶片出口管制未明显冲击两国农产品贸易 TVB\n\n[9] 中国一夜买入逾70万吨美国大豆 距2500万吨采购承诺目标更进一步 - RFI\n来源: RFI\n发布时间UTC: 2026-12-29T21:34:32+00:00\nURL: https://news.google.com/rss/articles/CBMioANBVV95cUxPUUhMVk1hYlh6SkgtSHNQeXN6VnZvUnpsNHBjOVJtN2NSVHhUU1B5ZldWeHprcXNZX1k0VWo2VktjaDJKOGRSb29RMmNOaHVpY0wtYmdUTXJ6N2ZKb1psMzIzVjh6SmI2ODF5ZGNGQWZ0cFI3eTdLTnRhZ2E2MXd6NHY3TVVUTDlMUFdMOExOWnpKbDNXbU01MGJMaHhvNlE1aktwdi1WTHlNd0hFX0VObUlGZDFVQnAyaTdFZjJJLWR2TlQxc3lNWWVMSkFkNllFWmpTQ0hXX3pZLWlDcEsxOWZocWpic2ctMHN3a1FaalBsd0VqM3o1MFdvd1Z4VjRGVHBpNEl0WDhmNkpBS2VSWGRRMkRUcDBIQzBjbTcxOTBYTVItTTg1bzB6dl9hZHJncnk4eDJrR1NTaXNFQWZKWk9fYUFIejJVWTBlR0E1NUIxNHRPOVd5bk5la3ZBOGdrSmtDMEZvc1VqUUkwV09pRncwT3Fzbi1YMERLc2VGX3M3MzMwZ1pHYVR5UUZxcmk1a21uOXJxeTUyVFgwa3ZtaA?oc=5\n摘要: 中国一夜买入逾70万吨美国大豆 距2500万吨采购承诺目标更进一步 RFI\n\n[10] 川習會後 中國首次購入70萬噸美國大豆 - 大紀元\n来源: 大紀元\n发布时间UTC: 2026-12-29T19:10:00+00:00\nURL: https://news.google.com/rss/articles/CBMiYkFVX3lxTFB0aDZMSHNHdUhab1hFOTAwQ09hVWlkMTlWNnFCRU9RVUhEb3J3SDl2eldZQndGZGpJYXNDb3VDSTItc1hBZTZYRzduSE9qN0VoYUZNM2ItRUlCNjUtSlRvSmd30gFnQVVfeXFMTWtSSzZKTGdlb0lMSnloaVNoMk1oQUdITFpIa00wM2RLcFNkOUZrV3Q1Y1E0SE8wTkpRYmhWb0hFNHJ1ZU81N3E2a2JyYTFRQVBINTNQVk9qcWQtR05Ia1VKbVpVUFd0WQ?oc=5\n摘要: 川習會後 中國首次購入70萬噸美國大豆 大紀元",
   "symbol": "Y0",
   "instrument_name": "豆油",
-  "api_latency_seconds": 21.5,
+  "api_latency_seconds": 24.1,
   "token_usage": {
-    "prompt_tokens": 16295,
-    "completion_tokens": 6700,
-    "total_tokens": 22995,
+    "prompt_tokens": 16572,
+    "completion_tokens": 6789,
+    "total_tokens": 23361,
     "prompt_tokens_details": {
-      "cached_tokens": 640
+      "cached_tokens": 896
     },
     "completion_tokens_details": {
       "reasoning_tokens": 0,
       "safety_tokens": 0
     },
-    "prompt_cache_hit_tokens": 640,
-    "prompt_cache_miss_tokens": 15655
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 15676
   },
   "integrity": {
     "version": "deterministic-integrity-v2",
-    "checked_at_utc": "2026-12-31T21:11:41+00:00",
+    "checked_at_utc": "2027-01-01T05:20:31+00:00",
     "score": 100,
     "status": "passed",
     "label": "通过",
     "execution_allowed": true,
-    "evidence_confidence": 62,
+    "evidence_confidence": 55,
     "issues": [],
     "facts": {
       "realtime_price": 8216.0,
       "realtime_fetch_status": "live",
-      "realtime_fetched_at_utc": "2026-12-31T21:11:19+00:00",
+      "realtime_fetched_at_utc": "2027-01-01T05:20:07+00:00",
       "realtime_market_tick_time": "15:03:47",
       "daily_rsi14": 43.16,
       "one_hour_boll_position": "中轨上方",
@@ -194,16 +207,16 @@
   "analysis_pipeline": "live-quote-plus-cached-bars-v2",
   "input_freshness": {
     "realtime_fetch_status": "live",
-    "realtime_fetched_at_utc": "2026-12-31T21:11:19+00:00",
+    "realtime_fetched_at_utc": "2027-01-01T05:20:07+00:00",
     "realtime_market_trading_day": "2026-12-31",
     "realtime_market_tick_time": "15:03:47",
     "realtime_source": "Sina Market Center live request",
     "realtime_fetch_error": null,
     "cached_realtime_available_but_not_used": true,
-    "daily_updated_at_utc": "2026-12-31T18:59:46+00:00",
+    "daily_updated_at_utc": "2027-01-01T05:04:50+00:00",
     "daily_fetch_status": "live",
-    "intraday_updated_at_utc": "2026-12-31T18:59:45+00:00",
-    "news_updated_at_utc": "2026-12-31T18:59:43+00:00",
-    "contract_bridge_updated_at_utc": "2026-12-31T18:59:43+00:00"
+    "intraday_updated_at_utc": "2027-01-01T05:04:50+00:00",
+    "news_updated_at_utc": "2027-01-01T05:04:46+00:00",
+    "contract_bridge_updated_at_utc": "2027-01-01T05:04:47+00:00"
   }
 }
